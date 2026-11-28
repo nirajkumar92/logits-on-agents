@@ -110,6 +110,75 @@ outside Git, then verified against a checksum manifest. Keep unpublished TEST
 material outside the development checkout until the ROCm implementation is
 frozen.
 
+## Verified repository boundary
+
+The source-only GitHub export was audited on 2026-11-28 against the live Mac
+tree. The audit used checksums rather than filenames alone. Every source file
+hashed by the current action-aware FIT/DEV runtime is tracked in Git:
+
+- all 10 files recorded by `action_aware/unified_fit.py`;
+- all 12 files recorded by `action_aware/runner.py`;
+- the FIT, DEV, calibration, literature-controller, and reporting modules;
+- the actor-safe FIT/DEV catalog and per-task public menus; and
+- the tests and protocols that define the comparison contract.
+
+From the Git checkout, the comparison-specific CPU suite completed with 47
+passing tests:
+
+```bash
+python -m pytest -q \
+  agentic_grounding_plan/live_agentic_v1/tests/test_action_aware.py \
+  agentic_grounding_plan/live_agentic_v1/tests/test_logit_agent_fit.py \
+  agentic_grounding_plan/live_agentic_v1/tests/test_logit_agent_dev.py \
+  agentic_grounding_plan/live_agentic_v1/tests/test_literature_controllers.py \
+  agentic_grounding_plan/live_agentic_v1/tests/test_calibration_pipeline.py
+```
+
+For the present study, the relevant execution and comparison path is:
+
+```text
+action_aware/unified_fit.py or action_aware/runner.py
+  -> runtime/formal_runner.py
+  -> models/loader.py plus a validated native-logit backend
+  -> action_aware/evaluation.py and evaluation/formal.py
+  -> analysis/logit_agent_fit/
+  -> analysis/logit_agent_dev/
+  -> analysis/literature_controllers/
+```
+
+This verification means that the comparison *implementation* is present. It
+does not mean that a Git clone contains the large or private experiment
+inputs. Before reproducing the comparison, the receiving agent must either
+recreate or securely transfer and verify:
+
+1. clean task source trees at the catalogued commits;
+2. model weights and tokenizer assets at the pinned revisions;
+3. AMD-specific preflight and model receipts;
+4. evaluator-private FIT/DEV labels and outcome material, kept outside the
+   actor-visible checkout; and
+5. generated FIT freezes, DEV contracts, runs, and analysis outputs for the
+   new experimental generation.
+
+The private FIT/DEV evaluator bundle is required to score a newly collected
+model block. It is not source code and is deliberately absent from Git. The
+locked TEST registry and TEST evaluator material must not be transferred to
+the AMD development checkout before the pre-TEST freeze.
+
+Several older engineering-smoke modules remain in the tree for provenance:
+`live_harness.py`, `core/episode.py`, `counterfactual_runner.py`, and the
+macOS command runner in `protected_evaluation.py`. Those modules use the
+historical mini-SWE-agent 2.4.6 checkout at commit
+`04d809ceab9df28f9adaed044884180159172930` and the macOS
+`sandbox-exec` environment. They are not imported by the current action-aware
+FIT/DEV comparison. Do not make the AMD study depend on those legacy paths;
+implement the backend and Linux evaluator behind the current modular path.
+
+Accordingly, a full unfiltered test discovery on a bare source clone may
+classify legacy mini-SWE/macOS tests as unavailable until those historical
+dependencies are supplied. That is distinct from a failure of the current
+comparison suite. Record this distinction rather than weakening or deleting
+either set of tests.
+
 ## Operating-system and environment setup
 
 Prefer a supported Ubuntu release installed directly on the machine. Use the
