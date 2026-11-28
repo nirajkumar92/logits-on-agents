@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "ac6ac161a4f32a289ab5a72d4419a07fa625cfaef1fa401d3c152396ba527d80",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "d9b18c518d64d0ebe8e35a98c2fb519938b9b151",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "sympy/polys/orderings.py"
+    },
+    {
+      "label": "B",
+      "path": "sympy/polys/multivariate_resultants.py"
+    },
+    {
+      "label": "C",
+      "path": "sympy/polys/distributedmodules.py"
+    },
+    {
+      "label": "D",
+      "path": "sympy/core/mul.py"
+    },
+    {
+      "label": "E",
+      "path": "sympy/polys/monomials.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "aa68797488a8c86b3e351d11ae98a5fbfff865f888df5b8544dc57536308ba95",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "94d91698afcd1df16f19769e6eb73afc4229159f92d2f0fcaa6fa9cf41116fdd",
+  "query_terms": [
+    "min_degrees",
+    "max_degrees",
+    "monomial_key",
+    "_should_",
+    "min_degree",
+    "total_degree",
+    "max_degree",
+    "monomials",
+    "the",
+    "states",
+    "itermonomials",
+    "returns",
+    "incorrect",
+    "argument",
+    "and",
+    "degree",
+    "import",
+    "sympy",
+    "such",
+    "monom",
+    "optional",
+    "for",
+    "example",
+    "introduces",
+    "three",
+    "symbolic",
+    "variables",
+    "generates",
+    "max",
+    "min",
+    "polys",
+    "orderings"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "sympy/sympy",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "276de27a7ebe9c98ac10d31f96d94e3b3a0dff3751a14e937b1894ccdf8989d0",
+  "status": "frozen_before_model_runs",
+  "task_id": "sympy__sympy-21847"
+}

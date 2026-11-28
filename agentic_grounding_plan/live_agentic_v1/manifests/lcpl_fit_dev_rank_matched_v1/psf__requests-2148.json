@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "889f4b0342669b1690b9ee613ec4acfcaedc225126f597f5855b8275c89cedf4",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "fe693c492242ae532211e0c173324f09ca8cf227",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "requests/compat.py"
+    },
+    {
+      "label": "B",
+      "path": "requests/models.py"
+    },
+    {
+      "label": "C",
+      "path": "requests/api.py"
+    },
+    {
+      "label": "D",
+      "path": "docs/conf.py"
+    },
+    {
+      "label": "E",
+      "path": "setup.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "69401fd15729991f46c0419c3f8988833af0ff16f6125292a1909ee7e9a0c163",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "68364fcb5e168c51619a74fe0026d874a7f62dda4c796e61c9f9a9c808c56a6d",
+  "query_terms": [
+    "python2",
+    "py2",
+    "decode_content",
+    "urllib3",
+    "_read_chunked",
+    "_safe_read",
+    "dir_parse",
+    "_content",
+    "iter_content",
+    "content_chunk_size",
+    "chunk_size",
+    "_fp",
+    "chunk_left",
+    "_sock",
+    "x86_64",
+    "requests",
+    "file",
+    "home",
+    "rtdean",
+    "line",
+    "pyenv",
+    "versions",
+    "lib",
+    "self",
+    "packages",
+    "socket",
+    "site",
+    "egg",
+    "read",
+    "amt",
+    "exception",
+    "not"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "psf/requests",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "23ee056be7f8165eb430ba588c2ba9121d516814547bc4b894a017b57ffccddc",
+  "status": "frozen_before_model_runs",
+  "task_id": "psf__requests-2148"
+}

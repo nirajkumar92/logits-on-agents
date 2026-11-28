@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "f6a45502ca5920c9134ce7d5ba76021618e4b32a772ce0c1b595e5127837b89f",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "7ca279e33aebb60168d35e6be4ed059f4a68f2c1",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "doc/usage/extensions/example_numpy.py"
+    },
+    {
+      "label": "B",
+      "path": "sphinx/ext/autodoc/__init__.py"
+    },
+    {
+      "label": "C",
+      "path": "sphinx/ext/napoleon/__init__.py"
+    },
+    {
+      "label": "D",
+      "path": "sphinx/ext/autosummary/__init__.py"
+    },
+    {
+      "label": "E",
+      "path": "sphinx/ext/autodoc/importer.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "a4a749963bfa8359474c0c6a7130e6c0145fc5af266f9544ab0ece53264dcc7f",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "64b48d0a4dd2c91fcf57fbf3840cf0773f4e3526021eca853acc5fab3ccf196e",
+  "query_terms": [
+    "attr1",
+    "attr2",
+    "the",
+    "docstring",
+    "autodoc",
+    "treated",
+    "undocumented",
+    "bar",
+    "members",
+    "sphinx",
+    "annotation",
+    "member",
+    "superclass",
+    "example",
+    "class",
+    "foo",
+    "autoclass",
+    "shown",
+    "version",
+    "describe",
+    "bug",
+    "reproduce",
+    "int",
+    "str",
+    "index",
+    "rst",
+    "inherited",
+    "not",
+    "documented",
+    "will",
+    "give",
+    "undoc"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "sphinx-doc/sphinx",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "5c76593ba735ff725a7b867a386308e13347bffa95a111a29bc057cab93e9d69",
+  "status": "frozen_before_model_runs",
+  "task_id": "sphinx-doc__sphinx-8801"
+}

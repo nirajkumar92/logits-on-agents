@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "09a63f737b70743bb1d50a96b1d7ca64c7ce11ded534f39815055da4cb440fd4",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "7b9596b974fb0ad1868b10c8c2174e10b72be403",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "django/db/backends/base/creation.py"
+    },
+    {
+      "label": "B",
+      "path": "django/db/backends/base/base.py"
+    },
+    {
+      "label": "C",
+      "path": "django/db/backends/oracle/base.py"
+    },
+    {
+      "label": "D",
+      "path": "django/db/backends/mysql/base.py"
+    },
+    {
+      "label": "E",
+      "path": "django/db/backends/mysql/client.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "18fbfb7a20131669a0568b5e93a90c0667bb3dcbd498fee3d732244de5511693",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "17f122a29f0213a2188323d692afe53022c387b592887312462f5b64ee2cbdfa",
+  "query_terms": [
+    "python3",
+    "setup_databases",
+    "_execute",
+    "django_admin_log",
+    "run_from_argv",
+    "chunk_size",
+    "execute_sql",
+    "__init__",
+    "chunked_fetch",
+    "psycopg2",
+    "n_flag",
+    "change_message",
+    "django_ad",
+    "_execute_with_wrappers",
+    "execute_from_command_line",
+    "run_tests",
+    "serialize_db_to_string",
+    "get_objects",
+    "__exit__",
+    "dj_exc_value",
+    "with_traceback",
+    "exc_value",
+    "fetch_command",
+    "cmd_options",
+    "test_runner",
+    "test_labels",
+    "old_config",
+    "settings_dict",
+    "create_test_db",
+    "_test_serialized_contents",
+    "_iterator",
+    "_iterable_class"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "django/django",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "e170e6a4712ee692b1e1a3a99a8445fd5323c00d7066679a330e570534f5c02a",
+  "status": "frozen_before_model_runs",
+  "task_id": "django__django-13448"
+}

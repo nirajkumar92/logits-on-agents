@@ -1,0 +1,73 @@
+{
+  "artifact_sha256": "e6298dcc26b7cbb0337850ff452a2ffe7c20af4ec3279db1ac144cc8e393a97f",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "src/_pytest/python_api.py"
+    },
+    {
+      "label": "B",
+      "path": "src/_pytest/capture.py"
+    },
+    {
+      "label": "C",
+      "path": "src/_pytest/python.py"
+    },
+    {
+      "label": "D",
+      "path": "src/_pytest/pytester.py"
+    },
+    {
+      "label": "E",
+      "path": "doc/en/conf.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "f850d4fa16e1ba1412167688eda8af1a043c00809ffb303ec6767ee7ba7dd4f0",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "7757789a50241137ed7228f2ffefc2eb41894ac79ce25871635a53d05a3caf23",
+  "query_terms": [
+    "the",
+    "fixture",
+    "scope",
+    "pytest",
+    "fixtures",
+    "display",
+    "useful",
+    "show",
+    "scopes",
+    "currently",
+    "way",
+    "learn",
+    "look",
+    "docs",
+    "documented",
+    "source"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "pytest-dev/pytest",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "3e12514e9889559817e541153ab63b0c5fa2c0ad00677eceba21e3712f74b6a6",
+  "status": "frozen_before_model_runs",
+  "task_id": "pytest-dev__pytest-5221"
+}

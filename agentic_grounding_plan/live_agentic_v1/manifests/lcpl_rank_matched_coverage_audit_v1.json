@@ -1,0 +1,155 @@
+{
+  "analysis_pooling_policy": "report separately from outcome-blind top-five; never pool estimates",
+  "artifact_sha256": "8ab4c49fe64d2f30af3a42d1caf16139ba7bc640f14cc7ebc1eaffd20b5b90ee",
+  "artifact_type": "aggregate_pre_model_strict_rank_matched_coverage_audit",
+  "authorized_task_count": 160,
+  "by_repo": {
+    "astropy/astropy": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 1,
+      "exclusion_reason_counts": {},
+      "task_count": 1
+    },
+    "django/django": {
+      "eligibility_rate": 0.935064935064935,
+      "eligible_count": 72,
+      "exclusion_reason_counts": {
+        "gold_rank_exceeds_frozen_cap": 5
+      },
+      "task_count": 77
+    },
+    "matplotlib/matplotlib": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 10,
+      "exclusion_reason_counts": {},
+      "task_count": 10
+    },
+    "mwaskom/seaborn": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 1,
+      "exclusion_reason_counts": {},
+      "task_count": 1
+    },
+    "psf/requests": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 2,
+      "exclusion_reason_counts": {},
+      "task_count": 2
+    },
+    "pydata/xarray": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 1,
+      "exclusion_reason_counts": {},
+      "task_count": 1
+    },
+    "pylint-dev/pylint": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 1,
+      "exclusion_reason_counts": {},
+      "task_count": 1
+    },
+    "pytest-dev/pytest": {
+      "eligibility_rate": 0.875,
+      "eligible_count": 7,
+      "exclusion_reason_counts": {
+        "gold_rank_exceeds_frozen_cap": 1
+      },
+      "task_count": 8
+    },
+    "scikit-learn/scikit-learn": {
+      "eligibility_rate": 0.9166666666666666,
+      "eligible_count": 11,
+      "exclusion_reason_counts": {
+        "gold_rank_exceeds_frozen_cap": 1
+      },
+      "task_count": 12
+    },
+    "sphinx-doc/sphinx": {
+      "eligibility_rate": 1.0,
+      "eligible_count": 8,
+      "exclusion_reason_counts": {},
+      "task_count": 8
+    },
+    "sympy/sympy": {
+      "eligibility_rate": 0.8717948717948718,
+      "eligible_count": 34,
+      "exclusion_reason_counts": {
+        "gold_rank_exceeds_frozen_cap": 5
+      },
+      "task_count": 39
+    }
+  },
+  "by_split": {
+    "dev": {
+      "eligibility_rate": 0.9666666666666667,
+      "eligible_count": 58,
+      "exclusion_reason_counts": {
+        "gold_rank_exceeds_frozen_cap": 2
+      },
+      "task_count": 60
+    },
+    "fit": {
+      "eligibility_rate": 0.9,
+      "eligible_count": 90,
+      "exclusion_reason_counts": {
+        "gold_rank_exceeds_frozen_cap": 10
+      },
+      "task_count": 100
+    }
+  },
+  "candidate_role_filter": "production",
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "exact_stratum_non_gold_count_summary": {
+    "count": 160,
+    "maximum": 666,
+    "median": 229.0,
+    "minimum": 15
+  },
+  "formal_menu_written": false,
+  "frozen_design": {
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "required_non_gold_pool_size": 12,
+    "separate_private_distractor_and_label_salts_required_at_materialization": true
+  },
+  "gold_rank_histogram": {
+    "1": 52,
+    "11-20": 18,
+    "2-5": 55,
+    "21-50": 12,
+    "6-10": 11,
+    ">50": 12
+  },
+  "gold_rank_summary": {
+    "count": 160,
+    "maximum": 381,
+    "median": 3.0,
+    "minimum": 1
+  },
+  "metadata_file_sha256": "db15b7195d9cd229e80bf2f600ff55775ff204ba99f61bd4f83c1ad972437ccb",
+  "overall": {
+    "eligibility_rate": 0.925,
+    "eligible_count": 148,
+    "exclusion_reason_counts": {
+      "gold_rank_exceeds_frozen_cap": 12
+    },
+    "task_count": 160
+  },
+  "reason_counts": {
+    "eligible": 148,
+    "gold_rank_exceeds_frozen_cap": 12
+  },
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "lcpl-strict-rank-matched-coverage-audit-v1",
+  "source_caveat": "pre-restoration trees used only for coverage; formal menus use fresh read-only archive extractions from the sealed clean-source catalog",
+  "status": "diagnostic_only_before_clean_source_catalog_and_model_inference",
+  "task_level_gold_data_present": false,
+  "test_or_reserve_task_count": 0,
+  "v2_manifest_artifact_sha256": "4303f948aa26b268c85ccf49747d1e964e6dee7348c146b1643052912124c5e1",
+  "v2_manifest_file_sha256": "bbf27d1c767db477b992973d4e9412619c9f8239f6b9e4a0a9fca919aaa7dcb4"
+}

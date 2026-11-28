@@ -1,0 +1,304 @@
+{
+  "artifact_sha256": "b41da80cdcf8da9600ce96a4098d791c8de7d3ceaaf3a7f405b78786472b7b4d",
+  "complete": true,
+  "created_utc": "2026-11-22T16:24:05.784611+00:00",
+  "inference_backend": "local MLX/MLX-LM; native full-vocabulary logits",
+  "missing": {},
+  "models": {
+    "gemma2-2b": {
+      "architectures": [
+        "Gemma2ForCausalLM"
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 945,
+          "sha256": "20744a7fa9cb5766c8afc61ef7bc7d4b32bca2f3d3064b1382123792eff380d5"
+        },
+        "config.json": {
+          "bytes": 982,
+          "sha256": "41c1077a8a8b14f3e016c0000365aae99fb9eb128596c8378a178f717dca1640"
+        },
+        "model.safetensors": {
+          "bytes": 1470988882,
+          "sha256": "f87c0f8cfa7bea0d01266bd04fae9b60babfa21a57eefbbaf5354321a0dabbf2"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 46678,
+          "sha256": "cb1ab8d56b40451421668d828f8650cbf17c2d901d6f43a16f9a0f3ab49e42c9"
+        },
+        "special_tokens_map.json": {
+          "bytes": 555,
+          "sha256": "db82f8bd9b25d14f9c788e6bde64de84d42f1c2538f1c245ba6cb3e872d14b18"
+        },
+        "tokenizer.json": {
+          "bytes": 17525357,
+          "sha256": "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922"
+        },
+        "tokenizer.model": {
+          "bytes": 4241003,
+          "sha256": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2"
+        },
+        "tokenizer_config.json": {
+          "bytes": 46916,
+          "sha256": "f3a9ecd05833ba49de8432fff27b66bb061ad6a69d17df158de03dc07420e02a"
+        }
+      },
+      "local_path": "/Users/nirajkumar/agent hallucination/agentic_grounding_plan/live_agentic_v1/models/gemma2-2b-it-4bit",
+      "model_key": "gemma2-2b",
+      "model_type": "gemma2",
+      "quantization": {
+        "bits": 4,
+        "group_size": 64
+      },
+      "repository": "mlx-community/gemma-2-2b-it-4bit",
+      "revision": "2c715097ff9c081a6ac1e5cd239e2ac756b5bd99",
+      "total_relevant_bytes": 1492851318,
+      "weights_sha256": {
+        "model.safetensors": "f87c0f8cfa7bea0d01266bd04fae9b60babfa21a57eefbbaf5354321a0dabbf2"
+      }
+    },
+    "gemma3-1b": {
+      "architectures": [
+        "Gemma3ForCausalLM"
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 1168,
+          "sha256": "e5e386a15842bcb652756d50f6dab90f655332166b0d27f7170ee7f322384c6f"
+        },
+        "added_tokens.json": {
+          "bytes": 35,
+          "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+        },
+        "config.json": {
+          "bytes": 1098,
+          "sha256": "8a92da3198f0d46af9d13b81f70950d3a673ddc2b2569fc3ea0d029cc3f9bf9e"
+        },
+        "model.safetensors": {
+          "bytes": 732577304,
+          "sha256": "229f1dfe07d60d4af01e7b2e356b3d33f00c2c1c1b02394d7b3a70e6700405de"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 50542,
+          "sha256": "b479eca1f14de16218fc5f45aa270d008944cd3f261f78e90f9b718c8857faef"
+        },
+        "preprocessor_config.json": {
+          "bytes": 570,
+          "sha256": "f688d6bb20c5017601c4011de7ca656da8485b540b05013efdaf986c0fcc918d"
+        },
+        "special_tokens_map.json": {
+          "bytes": 662,
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+        },
+        "tokenizer.json": {
+          "bytes": 33384568,
+          "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+        },
+        "tokenizer.model": {
+          "bytes": 4689074,
+          "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1156999,
+          "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+        }
+      },
+      "local_path": "/Users/nirajkumar/agent hallucination/agentic_grounding_plan/live_agentic_v1/models/gemma3-1b-it-4bit",
+      "model_key": "gemma3-1b",
+      "model_type": "gemma3_text",
+      "quantization": {
+        "bits": 4,
+        "group_size": 64
+      },
+      "repository": "mlx-community/gemma-3-1b-it-4bit",
+      "revision": "2d44e83dc9e80843d22fb941d3d699a0b1351aa6",
+      "total_relevant_bytes": 771862020,
+      "weights_sha256": {
+        "model.safetensors": "229f1dfe07d60d4af01e7b2e356b3d33f00c2c1c1b02394d7b3a70e6700405de"
+      }
+    },
+    "gemma3-4b": {
+      "architectures": [
+        "Gemma3ForConditionalGeneration"
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 1230,
+          "sha256": "4da5f99f92dd6511619d66f799da3f438809ad13b0a8e286e0f1356962872d50"
+        },
+        "added_tokens.json": {
+          "bytes": 35,
+          "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+        },
+        "config.json": {
+          "bytes": 928,
+          "sha256": "1ec76c3aa6640ad351da97962d9d02672490ad5363aad5b791517d0e605e0058"
+        },
+        "model.safetensors": {
+          "bytes": 2560876251,
+          "sha256": "4992b5af91dcece8eb3911dd02c4196a7bb88c5379918f19a0b1e1be93f64ac6"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 79914,
+          "sha256": "d4d8fb0c387778633df070716187884efce2ace932802e88005d11ad5d3f554a"
+        },
+        "special_tokens_map.json": {
+          "bytes": 662,
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+        },
+        "tokenizer.json": {
+          "bytes": 33384568,
+          "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+        },
+        "tokenizer.model": {
+          "bytes": 4689074,
+          "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+        },
+        "tokenizer_config.json": {
+          "bytes": 1156999,
+          "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+        }
+      },
+      "local_path": "/Users/nirajkumar/agent hallucination/agentic_grounding_plan/live_agentic_v1/models/gemma3-text-4b-it-4bit",
+      "model_key": "gemma3-4b",
+      "model_type": "gemma3",
+      "quantization": {
+        "bits": 4,
+        "group_size": 64
+      },
+      "repository": "mlx-community/gemma-3-text-4b-it-4bit",
+      "revision": "4f665a4c50ecfe4ecdc34056ab52fe3e3c4abf9e",
+      "total_relevant_bytes": 2600189661,
+      "weights_sha256": {
+        "model.safetensors": "4992b5af91dcece8eb3911dd02c4196a7bb88c5379918f19a0b1e1be93f64ac6"
+      }
+    },
+    "ministral3-3b": {
+      "architectures": [
+        "Mistral3ForConditionalGeneration"
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 1188,
+          "sha256": "722c04e9b9ec6f8b34568790a7ce3b6f076fb7e3590753722a46482c49477d10"
+        },
+        "chat_template.jinja": {
+          "bytes": 7759,
+          "sha256": "c101a09b4ff42e8ed714cb67cd7144176e169b7d7be45d62e1e13326a5d7afd7"
+        },
+        "config.json": {
+          "bytes": 1690,
+          "sha256": "234ef6a1445a46a4e0d71a9e93828e81d219e4b5d0451b509bbc495197fa3b50"
+        },
+        "generation_config.json": {
+          "bytes": 131,
+          "sha256": "e0923390059f84a9180b00e5501778acc45ea9856cd7f2fd68208b360927c677"
+        },
+        "model-00001-of-00002.safetensors": {
+          "bytes": 5347994192,
+          "sha256": "02b10b1f890fe153c25d903f463b2ef30940738b4782ad2753900e39f1200127"
+        },
+        "model-00002-of-00002.safetensors": {
+          "bytes": 1510049261,
+          "sha256": "25f7ae4164a2d91111c1c9e4fe2b3bc925ab28465ffeaf4c500898139b79f667"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 23968,
+          "sha256": "8b58e29de91fe708f87dfa2e5bdd52d210411a4c6aff86cf6df3ddd47e51d8e5"
+        },
+        "tokenizer.json": {
+          "bytes": 17077402,
+          "sha256": "286acad9b0e27fce778ac429763536accf618ccb6ed72963b6f94685e531c5c7"
+        },
+        "tokenizer_config.json": {
+          "bytes": 21188,
+          "sha256": "54b6ee53caf87c338527472386b6adcc4253bf48b93cc9c27fe1d25db4ff36fc"
+        }
+      },
+      "local_path": "/Users/nirajkumar/agent hallucination/agentic_grounding_plan/live_agentic_v1/models/ministral3-3b-instruct-2512",
+      "model_key": "ministral3-3b",
+      "model_type": "mistral3",
+      "quantization": {
+        "activation_scheme": "static",
+        "dequantize": false,
+        "modules_to_not_convert": [
+          "model.vision_tower",
+          "model.multi_modal_projector",
+          "lm_head",
+          "model.vision_tower",
+          "model.multi_modal_projector",
+          "lm_head"
+        ],
+        "quant_method": "fp8",
+        "weight_block_size": null
+      },
+      "repository": "mlx-community/Ministral-3-3B-Instruct-2512",
+      "revision": "059c2ffba1e15d3508907349ec158819ecf8eeee",
+      "total_relevant_bytes": 6875176779,
+      "weights_sha256": {
+        "model-00001-of-00002.safetensors": "02b10b1f890fe153c25d903f463b2ef30940738b4782ad2753900e39f1200127",
+        "model-00002-of-00002.safetensors": "25f7ae4164a2d91111c1c9e4fe2b3bc925ab28465ffeaf4c500898139b79f667"
+      }
+    },
+    "mistral7b": {
+      "architectures": [
+        "MistralForCausalLM"
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 612,
+          "sha256": "22112370a61fd1cb3b22946979100f3b74fd3d45f6c445393ebd7a8d744f70d6"
+        },
+        "config.json": {
+          "bytes": 721,
+          "sha256": "efc145d2f53d6d6ef2639be0556b4ecf6faac6cf8a7199ad2b7bb5ebcf443bdd"
+        },
+        "model.safetensors": {
+          "bytes": 4077480215,
+          "sha256": "d7182d886f93a9efa73d6d556ee33ffe839a4e09e15965eeef46f295ab5b503d"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 52381,
+          "sha256": "525940738b16d210fdfd692a24752d050c15a50cbe208dd82b06204d640d687b"
+        },
+        "special_tokens_map.json": {
+          "bytes": 414,
+          "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0"
+        },
+        "tokenizer.json": {
+          "bytes": 1961548,
+          "sha256": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49"
+        },
+        "tokenizer.model": {
+          "bytes": 587404,
+          "sha256": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89"
+        },
+        "tokenizer_config.json": {
+          "bytes": 138039,
+          "sha256": "e8fbcfef34d855dba2c7f1d91a2c5470cf493d00ecfd06488ce21e45325bc8ae"
+        }
+      },
+      "local_path": "/Users/nirajkumar/agent hallucination/agentic_grounding_plan/live_agentic_v1/models/mistral7b-instruct-v03-4bit",
+      "model_key": "mistral7b",
+      "model_type": "mistral",
+      "quantization": {
+        "bits": 4,
+        "group_size": 64
+      },
+      "repository": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "revision": "a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "total_relevant_bytes": 4080221334,
+      "weights_sha256": {
+        "model.safetensors": "d7182d886f93a9efa73d6d556ee33ffe839a4e09e15965eeef46f295ab5b503d"
+      }
+    }
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "runtime": {
+    "huggingface-hub": "2.2.0",
+    "mlx": "0.32.3",
+    "mlx-lm": "0.32.0",
+    "transformers": "5.19.0"
+  },
+  "schema_version": "live-agent-model-manifest-v1"
+}

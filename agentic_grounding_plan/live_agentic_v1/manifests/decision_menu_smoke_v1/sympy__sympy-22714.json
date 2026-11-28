@@ -1,0 +1,73 @@
+{
+  "artifact_sha256": "d41da9b927dfa0590126ef467a7f8f1617821cffc43ab58e424d12ca29d450c6",
+  "artifact_type": "public_canonical_patch_file_localization_menu",
+  "base_commit": "3ff4717b6aef6086e78f01cdfa06f64ae23aed7e",
+  "candidate_count": 5,
+  "candidates": [
+    {
+      "label": "A",
+      "path": "release/fabfile.py"
+    },
+    {
+      "label": "B",
+      "path": "sympy/parsing/ast_parser.py"
+    },
+    {
+      "label": "C",
+      "path": "sympy/parsing/tests/test_sympy_parser.py"
+    },
+    {
+      "label": "D",
+      "path": "sympy/geometry/point.py"
+    },
+    {
+      "label": "E",
+      "path": "sympy/parsing/sympy_parser.py"
+    }
+  ],
+  "construction": "one private gold source path plus four public lexical distractors",
+  "endpoint": "canonical patch file localization proxy for next-action usefulness",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "8f4d48e9d985d6bbdd7b61fbdf1342c381f26da9849ebd45c4b78252fdaf1f11",
+  "query_terms": [
+    "python3",
+    "point2d",
+    "parse_expr",
+    "sympy_parser",
+    "local_dict",
+    "eval_expr",
+    "__new__",
+    "global_dict",
+    "file",
+    "line",
+    "evaluate",
+    "sympy",
+    "integer",
+    "home",
+    "avinash",
+    "local",
+    "lib",
+    "site",
+    "packages",
+    "false",
+    "imaginary",
+    "coordinates",
+    "are",
+    "not",
+    "permitted",
+    "parsing",
+    "valueerror",
+    "point",
+    "python",
+    "module",
+    "sympify",
+    "expr"
+  ],
+  "repo": "sympy/sympy",
+  "retriever_version": "public-lexical-file-retriever-v1",
+  "schema_version": "live-agent-decision-menu-v1",
+  "source_exact_sha256": "c953f479f99bc2d4abebbca1a1e5b186ce5c61113d46c10b5871dbec947f095a",
+  "status": "frozen_before_model_runs",
+  "task_id": "sympy__sympy-22714"
+}

@@ -1,0 +1,74 @@
+{
+  "artifact_sha256": "29359b8ad966f1c5f817ffc63f015cb411a614e44816db36207f64e6b31dae52",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "sympy/printing/latex.py"
+    },
+    {
+      "label": "B",
+      "path": "sympy/core/add.py"
+    },
+    {
+      "label": "C",
+      "path": "sympy/tensor/tensor.py"
+    },
+    {
+      "label": "D",
+      "path": "sympy/core/function.py"
+    },
+    {
+      "label": "E",
+      "path": "sympy/core/expr.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "08ac15fcc7ebdea80cd6c31af3281285bbcd6acee5d58c72261e3c5dbeedc515",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "4f94567f78115b16d9a730e4732c2162c94ee2b5457b6bd6e363a708c3294613",
+  "query_terms": [
+    "kind",
+    "derivative",
+    "sympy",
+    "import",
+    "wrong",
+    "attribute",
+    "the",
+    "integral",
+    "matrixsymbol",
+    "playing",
+    "around",
+    "correct",
+    "abc",
+    "matrixkind",
+    "numberkind",
+    "one",
+    "undefinedkind"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "sympy/sympy",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "b30d4d9349c60f8f1ea7b70ee92f2bd179fc2ebe74110748f9e4739f28b166a7",
+  "status": "frozen_before_model_runs",
+  "task_id": "sympy__sympy-21614"
+}

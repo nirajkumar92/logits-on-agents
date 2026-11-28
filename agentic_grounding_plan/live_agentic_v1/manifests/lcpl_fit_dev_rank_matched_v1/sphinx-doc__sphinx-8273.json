@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "1526977f95eb2c392765b6374ba6a87f9bf8cceecea5af808646949859561bba",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "88b81a06eb635a1596617f8971fa97a84c069e93",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "sphinx/writers/manpage.py"
+    },
+    {
+      "label": "B",
+      "path": "sphinx/ext/apidoc.py"
+    },
+    {
+      "label": "C",
+      "path": "sphinx/domains/c.py"
+    },
+    {
+      "label": "D",
+      "path": "sphinx/builders/manpage.py"
+    },
+    {
+      "label": "E",
+      "path": "sphinx/writers/texinfo.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "a6b36eb43bc50ed812178687885ca28f9a82c191f56a027802eec22290029a01",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "c63e79c877ce61e4cddf038732ad39441669750070e821125b28b056294693db",
+  "query_terms": [
+    "man1",
+    "man3",
+    "man",
+    "the",
+    "section",
+    "page",
+    "directories",
+    "pages",
+    "directory",
+    "build",
+    "manpath",
+    "generated",
+    "are",
+    "etc",
+    "describe",
+    "you",
+    "within",
+    "generate",
+    "current",
+    "generation",
+    "not",
+    "conform",
+    "search",
+    "functionality",
+    "currently",
+    "all",
+    "placed",
+    "single",
+    "level",
+    "dir",
+    "unfortunately",
+    "cannot"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "sphinx-doc/sphinx",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "8dbdc2bdd232dbb5f18d7fa336d349aebb3e03f21ed5c0f48eaa6511ada58046",
+  "status": "frozen_before_model_runs",
+  "task_id": "sphinx-doc__sphinx-8273"
+}

@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "a0d7b08d1e8b70165186b50424e6a07f08a89ff298003a017d9b394ba9b620fe",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "c33557d120eefe3148ebfcf2e758ff2357966000",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "lib/matplotlib/artist.py"
+    },
+    {
+      "label": "B",
+      "path": "lib/matplotlib/contour.py"
+    },
+    {
+      "label": "C",
+      "path": "lib/matplotlib/colors.py"
+    },
+    {
+      "label": "D",
+      "path": "lib/matplotlib/backend_bases.py"
+    },
+    {
+      "label": "E",
+      "path": "lib/matplotlib/cm.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "32ffd0db0f171b6f3a3745ef1a7941eabbbf46e8e1a4495c0cbef868cbe81ad9",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "5f633b51d4b95f87893a9bcd2c0b531415ec0e6326145acfd7cde3af7019570f",
+  "query_terms": [
+    "format_cursor_data",
+    "rdbu_r",
+    "matplotlib",
+    "norm",
+    "boundarynorm",
+    "import",
+    "not",
+    "invertible",
+    "bug",
+    "crashes",
+    "plt",
+    "mpl",
+    "colors",
+    "and",
+    "file",
+    "users",
+    "jklymak",
+    "lib",
+    "line",
+    "inverse",
+    "valueerror",
+    "scalar",
+    "mappable",
+    "boundarnorm",
+    "summary",
+    "you",
+    "python",
+    "pyplot",
+    "numpy",
+    "fig",
+    "subplots",
+    "linspace"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "matplotlib/matplotlib",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "0571d570efd890e5cc0490ff7e0ebbb299be60feac1b0aec15891e274ce35d14",
+  "status": "frozen_before_model_runs",
+  "task_id": "matplotlib__matplotlib-22835"
+}

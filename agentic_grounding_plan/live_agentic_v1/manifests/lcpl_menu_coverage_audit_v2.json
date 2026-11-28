@@ -1,0 +1,141 @@
+{
+  "artifact_sha256": "8bd7258efc762e8fa58d8ace39a39935d275f88fbecbbd8dcc77d95c585bede6",
+  "artifact_type": "aggregate_pre_model_outcome_blind_top5_coverage_audit",
+  "authorized_task_count": 160,
+  "by_patch_multiplicity": {
+    "single": {
+      "coverage_rate": 0.55,
+      "exactly_one_gold_top5_count": 88,
+      "multiple_gold_top5_count": 0,
+      "task_count": 160,
+      "zero_gold_top5_count": 72
+    }
+  },
+  "by_repo": {
+    "astropy/astropy": {
+      "coverage_rate": 1.0,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 0
+    },
+    "django/django": {
+      "coverage_rate": 0.5714285714285714,
+      "exactly_one_gold_top5_count": 44,
+      "multiple_gold_top5_count": 0,
+      "task_count": 77,
+      "zero_gold_top5_count": 33
+    },
+    "matplotlib/matplotlib": {
+      "coverage_rate": 0.8,
+      "exactly_one_gold_top5_count": 8,
+      "multiple_gold_top5_count": 0,
+      "task_count": 10,
+      "zero_gold_top5_count": 2
+    },
+    "mwaskom/seaborn": {
+      "coverage_rate": 0.0,
+      "exactly_one_gold_top5_count": 0,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 1
+    },
+    "psf/requests": {
+      "coverage_rate": 0.5,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 2,
+      "zero_gold_top5_count": 1
+    },
+    "pydata/xarray": {
+      "coverage_rate": 0.0,
+      "exactly_one_gold_top5_count": 0,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 1
+    },
+    "pylint-dev/pylint": {
+      "coverage_rate": 1.0,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 0
+    },
+    "pytest-dev/pytest": {
+      "coverage_rate": 0.5,
+      "exactly_one_gold_top5_count": 4,
+      "multiple_gold_top5_count": 0,
+      "task_count": 8,
+      "zero_gold_top5_count": 4
+    },
+    "scikit-learn/scikit-learn": {
+      "coverage_rate": 0.5833333333333334,
+      "exactly_one_gold_top5_count": 7,
+      "multiple_gold_top5_count": 0,
+      "task_count": 12,
+      "zero_gold_top5_count": 5
+    },
+    "sphinx-doc/sphinx": {
+      "coverage_rate": 0.5,
+      "exactly_one_gold_top5_count": 4,
+      "multiple_gold_top5_count": 0,
+      "task_count": 8,
+      "zero_gold_top5_count": 4
+    },
+    "sympy/sympy": {
+      "coverage_rate": 0.46153846153846156,
+      "exactly_one_gold_top5_count": 18,
+      "multiple_gold_top5_count": 0,
+      "task_count": 39,
+      "zero_gold_top5_count": 21
+    }
+  },
+  "by_split": {
+    "dev": {
+      "coverage_rate": 0.6166666666666667,
+      "exactly_one_gold_top5_count": 37,
+      "multiple_gold_top5_count": 0,
+      "task_count": 60,
+      "zero_gold_top5_count": 23
+    },
+    "fit": {
+      "coverage_rate": 0.51,
+      "exactly_one_gold_top5_count": 51,
+      "multiple_gold_top5_count": 0,
+      "task_count": 100,
+      "zero_gold_top5_count": 49
+    }
+  },
+  "construction": "public_only_lexical_top5_frozen_before_private_exactly_one_gold_gate_v2",
+  "formal_menu_written": false,
+  "metadata_file_sha256": "db15b7195d9cd229e80bf2f600ff55775ff204ba99f61bd4f83c1ad972437ccb",
+  "minimum_gold_rank_histogram": {
+    "1": 36,
+    "11-20": 19,
+    "2-5": 52,
+    "21-50": 16,
+    "6-10": 18,
+    ">50": 19
+  },
+  "minimum_gold_rank_summary": {
+    "count": 160,
+    "maximum": 544,
+    "median": 4.0,
+    "minimum": 1
+  },
+  "overall": {
+    "coverage_rate": 0.55,
+    "exactly_one_gold_top5_count": 88,
+    "multiple_gold_top5_count": 0,
+    "task_count": 160,
+    "zero_gold_top5_count": 72
+  },
+  "retriever_version": "public-lexical-file-retriever-v2-outcome-blind-top5",
+  "schema_version": "lcpl-outcome-blind-top5-coverage-audit-v1",
+  "source_caveat": "pre-restoration trees used only for ranking coverage; retriever skips __pycache__ and .pyc is not an allowed source suffix; formal menus use fresh read-only archive extractions",
+  "status": "diagnostic_only_before_clean_source_catalog_and_model_inference",
+  "task_level_gold_data_present": false,
+  "test_or_reserve_task_count": 0,
+  "v2_manifest_artifact_sha256": "4303f948aa26b268c85ccf49747d1e964e6dee7348c146b1643052912124c5e1",
+  "v2_manifest_file_sha256": "bbf27d1c767db477b992973d4e9412619c9f8239f6b9e4a0a9fca919aaa7dcb4"
+}

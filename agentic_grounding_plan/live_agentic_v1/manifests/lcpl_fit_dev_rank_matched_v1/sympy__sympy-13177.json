@@ -1,0 +1,73 @@
+{
+  "artifact_sha256": "33bd436f80df777cee8b4235cc88017c627d16e243a3437878fff7a2659d32ba",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "662cfb818e865f580e18b59efbb3540c34232beb",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "sympy/core/mod.py"
+    },
+    {
+      "label": "B",
+      "path": "sympy/polys/distributedmodules.py"
+    },
+    {
+      "label": "C",
+      "path": "sympy/simplify/simplify.py"
+    },
+    {
+      "label": "D",
+      "path": "sympy/core/basic.py"
+    },
+    {
+      "label": "E",
+      "path": "sympy/series/order.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "9b4faf1e025487e37bf7b0f54eec03da950e4b4a13b00747bed8671bb509e7fb",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "87606cc9637d96389f734158730fbac91b86b9eb28ea313993d59d333ee8b3d7",
+  "query_terms": [
+    "is_integer",
+    "is_pow",
+    "mod",
+    "not",
+    "base",
+    "and",
+    "the",
+    "integer",
+    "always",
+    "tested",
+    "eval",
+    "logic",
+    "exp",
+    "return",
+    "zero",
+    "but"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "sympy/sympy",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "cdd7437f71c97bd26e858b486cd0d339559e5668b8d889495ea66aef3f7fd893",
+  "status": "frozen_before_model_runs",
+  "task_id": "sympy__sympy-13177"
+}

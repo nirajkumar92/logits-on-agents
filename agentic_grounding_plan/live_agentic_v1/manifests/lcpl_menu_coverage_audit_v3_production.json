@@ -1,0 +1,143 @@
+{
+  "artifact_sha256": "e8d4caad5f0f9c10c64cb40a06741393dbf1bd750d754ec5ab8a6cbe22a5110f",
+  "artifact_type": "aggregate_pre_model_outcome_blind_top5_coverage_audit",
+  "authorized_task_count": 160,
+  "by_patch_multiplicity": {
+    "single": {
+      "coverage_rate": 0.66875,
+      "exactly_one_gold_top5_count": 107,
+      "multiple_gold_top5_count": 0,
+      "task_count": 160,
+      "zero_gold_top5_count": 53
+    }
+  },
+  "by_repo": {
+    "astropy/astropy": {
+      "coverage_rate": 1.0,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 0
+    },
+    "django/django": {
+      "coverage_rate": 0.7532467532467533,
+      "exactly_one_gold_top5_count": 58,
+      "multiple_gold_top5_count": 0,
+      "task_count": 77,
+      "zero_gold_top5_count": 19
+    },
+    "matplotlib/matplotlib": {
+      "coverage_rate": 0.8,
+      "exactly_one_gold_top5_count": 8,
+      "multiple_gold_top5_count": 0,
+      "task_count": 10,
+      "zero_gold_top5_count": 2
+    },
+    "mwaskom/seaborn": {
+      "coverage_rate": 0.0,
+      "exactly_one_gold_top5_count": 0,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 1
+    },
+    "psf/requests": {
+      "coverage_rate": 0.5,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 2,
+      "zero_gold_top5_count": 1
+    },
+    "pydata/xarray": {
+      "coverage_rate": 1.0,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 0
+    },
+    "pylint-dev/pylint": {
+      "coverage_rate": 1.0,
+      "exactly_one_gold_top5_count": 1,
+      "multiple_gold_top5_count": 0,
+      "task_count": 1,
+      "zero_gold_top5_count": 0
+    },
+    "pytest-dev/pytest": {
+      "coverage_rate": 0.75,
+      "exactly_one_gold_top5_count": 6,
+      "multiple_gold_top5_count": 0,
+      "task_count": 8,
+      "zero_gold_top5_count": 2
+    },
+    "scikit-learn/scikit-learn": {
+      "coverage_rate": 0.6666666666666666,
+      "exactly_one_gold_top5_count": 8,
+      "multiple_gold_top5_count": 0,
+      "task_count": 12,
+      "zero_gold_top5_count": 4
+    },
+    "sphinx-doc/sphinx": {
+      "coverage_rate": 0.625,
+      "exactly_one_gold_top5_count": 5,
+      "multiple_gold_top5_count": 0,
+      "task_count": 8,
+      "zero_gold_top5_count": 3
+    },
+    "sympy/sympy": {
+      "coverage_rate": 0.46153846153846156,
+      "exactly_one_gold_top5_count": 18,
+      "multiple_gold_top5_count": 0,
+      "task_count": 39,
+      "zero_gold_top5_count": 21
+    }
+  },
+  "by_split": {
+    "dev": {
+      "coverage_rate": 0.7166666666666667,
+      "exactly_one_gold_top5_count": 43,
+      "multiple_gold_top5_count": 0,
+      "task_count": 60,
+      "zero_gold_top5_count": 17
+    },
+    "fit": {
+      "coverage_rate": 0.64,
+      "exactly_one_gold_top5_count": 64,
+      "multiple_gold_top5_count": 0,
+      "task_count": 100,
+      "zero_gold_top5_count": 36
+    }
+  },
+  "candidate_role_filter": "production",
+  "construction": "public_only_production_lexical_top5_frozen_before_private_exactly_one_gold_gate_v3",
+  "formal_menu_written": false,
+  "metadata_file_sha256": "db15b7195d9cd229e80bf2f600ff55775ff204ba99f61bd4f83c1ad972437ccb",
+  "minimum_gold_rank_histogram": {
+    "1": 52,
+    "11-20": 18,
+    "2-5": 55,
+    "21-50": 12,
+    "6-10": 11,
+    ">50": 12
+  },
+  "minimum_gold_rank_summary": {
+    "count": 160,
+    "maximum": 381,
+    "median": 3.0,
+    "minimum": 1
+  },
+  "overall": {
+    "coverage_rate": 0.66875,
+    "exactly_one_gold_top5_count": 107,
+    "multiple_gold_top5_count": 0,
+    "task_count": 160,
+    "zero_gold_top5_count": 53
+  },
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "lcpl-outcome-blind-production-top5-coverage-audit-v2",
+  "source_caveat": "pre-restoration trees used only for ranking coverage; retriever skips __pycache__ and .pyc is not an allowed source suffix; formal menus use fresh read-only archive extractions",
+  "status": "diagnostic_only_before_clean_source_catalog_and_model_inference",
+  "supersedes_non_production_top5_audit_artifact_sha256": "8bd7258efc762e8fa58d8ace39a39935d275f88fbecbbd8dcc77d95c585bede6",
+  "task_level_gold_data_present": false,
+  "test_or_reserve_task_count": 0,
+  "v2_manifest_artifact_sha256": "4303f948aa26b268c85ccf49747d1e964e6dee7348c146b1643052912124c5e1",
+  "v2_manifest_file_sha256": "bbf27d1c767db477b992973d4e9412619c9f8239f6b9e4a0a9fca919aaa7dcb4"
+}

@@ -1,0 +1,85 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Python environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials and machine configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Model weights and large inference assets
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx_data
+*.bin
+*.tflite
+*.mlmodel
+*.npz
+model_assets/
+
+# Downloaded repositories and source caches
+agentic_grounding_plan/live_agentic_v1/clean_source_cache_v2/
+agentic_grounding_plan/live_agentic_v1/source_cache_v2/
+agentic_grounding_plan/live_agentic_v1/clean_source_smoke/
+
+# Protected material, mutable runs, and generated scientific outputs
+agentic_grounding_plan/live_agentic_v1/protected_evaluator/
+agentic_grounding_plan/live_agentic_v1/runs/
+agentic_grounding_plan/live_agentic_v1/checkpoints/
+agentic_grounding_plan/live_agentic_v1/freezes/
+agentic_grounding_plan/live_agentic_v1/calibration_outputs/
+agentic_grounding_plan/live_agentic_v1/analysis_outputs/
+agentic_grounding_plan/live_agentic_v1/faithfulness_outputs/
+agentic_grounding_plan/live_agentic_v1/paper_outputs/
+agentic_grounding_plan/live_agentic_v1/preflights/
+
+# Outcome-blind master registries include locked TEST task material. The AMD
+# development checkout receives only the actor-safe FIT/DEV catalog; transfer
+# the TEST registry separately after the implementation freeze.
+agentic_grounding_plan/live_agentic_v1/manifests/task_manifest.json
+agentic_grounding_plan/live_agentic_v1/manifests/task_manifest_v2.json
+agentic_grounding_plan/live_agentic_v1/manifests/V2_ALLOCATION.md
+
+# Legacy local experiments and environments are not part of the source repo
+agentic_grounding_plan/pilot/
+agentic_grounding_plan/study/
+agentic_grounding_plan/runs/
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.pdf
+*.synctex.gz
+*.toc
+*.xdv
+*.status.json
+
+# Temporary working material
+tmp/
+temp/

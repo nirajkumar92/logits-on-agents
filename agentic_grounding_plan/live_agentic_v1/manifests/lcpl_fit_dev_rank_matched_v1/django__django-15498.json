@@ -1,0 +1,73 @@
+{
+  "artifact_sha256": "38a065a05d5d7d02d1609b76d13bc2f11385f73027101d1131e0d5affcee69e5",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "d90e34c61b27fba2527834806639eebbcfab9631",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "django/forms/fields.py"
+    },
+    {
+      "label": "B",
+      "path": "django/views/static.py"
+    },
+    {
+      "label": "C",
+      "path": "django/middleware/csrf.py"
+    },
+    {
+      "label": "D",
+      "path": "django/forms/models.py"
+    },
+    {
+      "label": "E",
+      "path": "django/forms/forms.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "a2445c5337691b986007473e3d14108962c77382c6cc104779d51df8d434c0f1",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "0ddde8ac9b3c8e785d0503528c1ccd39c907d10342598647467cbb2755df4473",
+  "query_terms": [
+    "d6aff369ad3",
+    "since",
+    "empty",
+    "string",
+    "for",
+    "modified",
+    "header",
+    "fix",
+    "handling",
+    "description",
+    "used",
+    "ignored",
+    "but",
+    "now",
+    "raises",
+    "exception"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "django/django",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "65b4502917747efa43acf6847d1f65c6e71d96ede9109f9907d575cc44c9394b",
+  "status": "frozen_before_model_runs",
+  "task_id": "django__django-15498"
+}

@@ -1,0 +1,77 @@
+{
+  "artifact_sha256": "ed98d49a0a64d2be5cc35e2626a2c47a86fc3662e66c8241a588715e4a872a11",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "ab864967e71c950a15771bb6c3723636026ba876",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "sympy/core/power.py"
+    },
+    {
+      "label": "B",
+      "path": "sympy/utilities/lambdify.py"
+    },
+    {
+      "label": "C",
+      "path": "sympy/combinatorics/permutations.py"
+    },
+    {
+      "label": "D",
+      "path": "sympy/physics/secondquant.py"
+    },
+    {
+      "label": "E",
+      "path": "sympy/core/mul.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "7d54d27a960f23a0dff2e8b887b2e9bc5561c032ede0af9cab4409585132a1bd",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "5a69447265f953407032672d66a3aecc9d5bb108a32faf21cfb17c602ff0edbd",
+  "query_terms": [
+    "ceiling",
+    "sympy",
+    "sympify",
+    "simplify",
+    "evaluate",
+    "out",
+    "false",
+    "behavior",
+    "python",
+    "true",
+    "inconsistent",
+    "for",
+    "way",
+    "ensure",
+    "the",
+    "consistent",
+    "even",
+    "though",
+    "equal",
+    "parsing"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "sympy/sympy",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "c42870f270ec3649b5f3da0ce8027a37559a498e1e0ef0b77bc1fe190bfd1eac",
+  "status": "frozen_before_model_runs",
+  "task_id": "sympy__sympy-20322"
+}

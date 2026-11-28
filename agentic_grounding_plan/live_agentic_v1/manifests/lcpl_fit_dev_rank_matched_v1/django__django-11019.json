@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "7c0aeb4ce48b7aa8cb859e1da9d2e99fffee521be6944a511b7d5dd39b1e1c0d",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "93e892bb645b16ebaf287beb5fe7f3ffe8d10408",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "django/forms/boundfield.py"
+    },
+    {
+      "label": "B",
+      "path": "django/forms/forms.py"
+    },
+    {
+      "label": "C",
+      "path": "django/forms/fields.py"
+    },
+    {
+      "label": "D",
+      "path": "django/forms/widgets.py"
+    },
+    {
+      "label": "E",
+      "path": "django/http/request.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "97836fb90a308ca10eba969189929684fa4af67249016c029a3eb8609946b3dd",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "6c115c1a1ddb2009474173bcadad5c119e71f74b84dac03ffff0652f856185e3",
+  "query_terms": [
+    "background_color",
+    "text",
+    "editor",
+    "the",
+    "media",
+    "forms",
+    "color",
+    "picker",
+    "class",
+    "extras",
+    "widget",
+    "django",
+    "files",
+    "order",
+    "form",
+    "colorpicker",
+    "simpletextwidget",
+    "charfield",
+    "mediaorderconflictwarning",
+    "fancytextwidget",
+    "myform",
+    "final",
+    "css",
+    "and",
+    "wrong",
+    "merging",
+    "more",
+    "objects",
+    "can",
+    "throw",
+    "unnecessary",
+    "mediaorderconflictwarnings"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "django/django",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "efafc2d4ad0719c31273969b45953d98002e9bc8b003010dd121460c8735fab2",
+  "status": "frozen_before_model_runs",
+  "task_id": "django__django-11019"
+}

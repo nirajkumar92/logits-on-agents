@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "b2f9c98c3a60154c76e0233b77332807020d57ea7ebd796a0d1394a8a75f6228",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "e90702074e68e20dc8e5df5013ee3ecf22139c3e",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "pylint/lint/base_options.py"
+    },
+    {
+      "label": "B",
+      "path": "pylint/config/config_initialization.py"
+    },
+    {
+      "label": "C",
+      "path": "pylint/reporters/text.py"
+    },
+    {
+      "label": "D",
+      "path": "pylint/checkers/format.py"
+    },
+    {
+      "label": "E",
+      "path": "pylint/config/arguments_manager.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "0d843b0d64fa53b13e17e9a97e955a44cda41938a99d03c5b438da162a686c42",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "27506bae0378e23877d5fb50f2724af79df7596bfd7e64c40db0ec72805747cf",
+  "query_terms": [
+    "_no",
+    "response_",
+    "python3",
+    "a2295a4",
+    "category",
+    "pylint",
+    "the",
+    "template",
+    "msg",
+    "redacted",
+    "version",
+    "convention",
+    "default",
+    "configuration",
+    "module",
+    "shell",
+    "message",
+    "bug",
+    "config",
+    "file",
+    "found",
+    "site",
+    "packages",
+    "reporters",
+    "text",
+    "userwarning",
+    "don",
+    "recognize",
+    "argument",
+    "are",
+    "you",
+    "sure"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "pylint-dev/pylint",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "fd3d85d1ea31fc0c69353d2007145ff0a49bab34cfed32f2724d4dd4c7a914c1",
+  "status": "frozen_before_model_runs",
+  "task_id": "pylint-dev__pylint-7993"
+}

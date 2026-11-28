@@ -1,0 +1,73 @@
+{
+  "artifact_sha256": "b7a82cd24545fba2fd23f5943d5421c785fb1b2f68983eeb48b2a503ed507bce",
+  "artifact_type": "public_canonical_patch_file_localization_menu",
+  "base_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+  "candidate_count": 5,
+  "candidates": [
+    {
+      "label": "A",
+      "path": "django/db/models/sql/compiler.py"
+    },
+    {
+      "label": "B",
+      "path": "tests/queries/tests.py"
+    },
+    {
+      "label": "C",
+      "path": "django/db/models/query.py"
+    },
+    {
+      "label": "D",
+      "path": "tests/known_related_objects/tests.py"
+    },
+    {
+      "label": "E",
+      "path": "tests/model_forms/tests.py"
+    }
+  ],
+  "construction": "one private gold source path plus four public lexical distractors",
+  "endpoint": "canonical patch file localization proxy for next-action usefulness",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "2e22f169145221375db1ae4ede3f1bb6fdd7894b642afb9bbf58081c606894b0",
+  "query_terms": [
+    "test_wrong_select_related",
+    "tournament_pool",
+    "known_related_objects",
+    "select_related",
+    "pool__tournament__pool",
+    "tournament",
+    "tests",
+    "self",
+    "object",
+    "poolstyle",
+    "filteredrelation",
+    "existingrelatedinstancestests",
+    "assertequal",
+    "pool",
+    "multi",
+    "level",
+    "may",
+    "set",
+    "wrong",
+    "related",
+    "description",
+    "add",
+    "def",
+    "assertnumqueries",
+    "list",
+    "objects",
+    "annotate",
+    "fail",
+    "most",
+    "recent",
+    "call",
+    "last"
+  ],
+  "repo": "django/django",
+  "retriever_version": "public-lexical-file-retriever-v1",
+  "schema_version": "live-agent-decision-menu-v1",
+  "source_exact_sha256": "3d6d17718e58134d1ccaf148f970594cfaa9c7dd248ea4d6abf202c1018eafa1",
+  "status": "frozen_before_model_runs",
+  "task_id": "django__django-16408"
+}

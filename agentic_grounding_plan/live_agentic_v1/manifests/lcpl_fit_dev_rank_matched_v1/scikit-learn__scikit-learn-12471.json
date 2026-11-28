@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "a4400e3c7f16e0d8973ddda6bac6e4cabd13ec5888db75ccf054153eeec5b004",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "02dc9ed680e7f53f1b0d410dcdd37341c7958eb1",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "sklearn/ensemble/forest.py"
+    },
+    {
+      "label": "B",
+      "path": "sklearn/compose/_column_transformer.py"
+    },
+    {
+      "label": "C",
+      "path": "sklearn/preprocessing/_encoders.py"
+    },
+    {
+      "label": "D",
+      "path": "sklearn/model_selection/_split.py"
+    },
+    {
+      "label": "E",
+      "path": "sklearn/feature_extraction/text.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "03f804419bc5ad19d4b0850adbd4bd8f8f89b6289f5964196d7d8340b6cc6a1f",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "20df1c9b7a5d2546ea810066ddfde4ff94e69d23084cd0ac43d95be23752053c",
+  "query_terms": [
+    "categories_",
+    "handle_unknown",
+    "enc_test",
+    "x86_64",
+    "have_cblas",
+    "cblas_libs",
+    "lib_dirs",
+    "dev0",
+    "the",
+    "onehotencoder",
+    "array",
+    "and",
+    "strings",
+    "you",
+    "transform",
+    "ignore",
+    "unknown",
+    "valueerror",
+    "fit",
+    "numpy",
+    "ohe",
+    "python",
+    "are",
+    "entries",
+    "your",
+    "labels",
+    "arrays",
+    "not",
+    "for",
+    "want",
+    "import",
+    "sklearn"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "scikit-learn/scikit-learn",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "be5752d86206fc3f91ae89e5db699932bf52fe0cebeef938c332af9224a897f9",
+  "status": "frozen_before_model_runs",
+  "task_id": "scikit-learn__scikit-learn-12471"
+}

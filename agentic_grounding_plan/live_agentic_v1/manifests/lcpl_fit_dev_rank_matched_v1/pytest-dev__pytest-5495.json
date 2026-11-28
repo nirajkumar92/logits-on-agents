@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "4d1d98f6a6b707b67fb5419e001cdcd4a1f537b8bef51d2fc71b46242cc45395",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "1aefb24b37c30fba8fd79a744829ca16e252f340",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "src/_pytest/config/argparsing.py"
+    },
+    {
+      "label": "B",
+      "path": "src/_pytest/mark/__init__.py"
+    },
+    {
+      "label": "C",
+      "path": "src/_pytest/mark/structures.py"
+    },
+    {
+      "label": "D",
+      "path": "src/_pytest/assertion/util.py"
+    },
+    {
+      "label": "E",
+      "path": "src/_pytest/assertion/__init__.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "d9b39bda09fe679a55ea4a13b8ecd29dc9254c6e15e7c6403bbab3f10da96346",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "335421f7964c21193a8c352db84c8d1948fac7cb8f870bd2d6f857c91332f733",
+  "query_terms": [
+    "test_b",
+    "assert",
+    "confusing",
+    "assertion",
+    "rewriting",
+    "byte",
+    "strings",
+    "the",
+    "def",
+    "assertionerror",
+    "right",
+    "contains",
+    "more",
+    "items",
+    "first",
+    "extra",
+    "item",
+    "full",
+    "diff",
+    "here",
+    "message",
+    "comparison",
+    "for",
+    "ascii",
+    "ordinal",
+    "became",
+    "clear",
+    "another",
+    "example",
+    "not",
+    "sure",
+    "what"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "pytest-dev/pytest",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "a283c93b08d083ffd77e4602457a605379254ad8c1e701ca87bb941770b4e1af",
+  "status": "frozen_before_model_runs",
+  "task_id": "pytest-dev__pytest-5495"
+}

@@ -1,0 +1,89 @@
+{
+  "artifact_sha256": "eea316d815871ecb7268040b992e847ebf9a03e35a77573a3e58637519e1693c",
+  "artifact_type": "public_rank_matched_canonical_patch_file_localization_menu",
+  "base_commit": "b64db05b9cedd96905d637a2d824cbbf428e40e7",
+  "candidate_count": 5,
+  "candidate_replacement_after_private_check": false,
+  "candidate_role_filter": "production",
+  "candidates": [
+    {
+      "label": "A",
+      "path": "django/contrib/gis/db/models/functions.py"
+    },
+    {
+      "label": "B",
+      "path": "django/db/models/fields/related.py"
+    },
+    {
+      "label": "C",
+      "path": "django/contrib/admin/templatetags/admin_list.py"
+    },
+    {
+      "label": "D",
+      "path": "django/contrib/gis/db/models/fields.py"
+    },
+    {
+      "label": "E",
+      "path": "django/contrib/admin/views/autocomplete.py"
+    }
+  ],
+  "construction": "private_gold_conditioned_strict_production_rank_type_matched_v1",
+  "construction_conditioning": "explicitly_gold_conditioned_rank_matched",
+  "construction_diagnostics_artifact_sha256": "9126f30e82a521c4130598c4becc7715529b367710a3f3fe59d0c561902cd11c",
+  "endpoint": "rank-matched canonical patch file localization proxy",
+  "no_post_model_item_filtering": true,
+  "private_localization_material_present": false,
+  "public_problem_sha256": "1b904159e732bdd60114e919ef960bb89f645abf72dad8ca4ecb0897e11bea66",
+  "query_terms": [
+    "to_field_name",
+    "serialize_result",
+    "object_list",
+    "page_obj",
+    "has_next",
+    "get_urls",
+    "admin_site",
+    "as_view",
+    "model_admin",
+    "source_field",
+    "process_request",
+    "has_perm",
+    "get_queryset",
+    "get_context_data",
+    "obj",
+    "self",
+    "the",
+    "context",
+    "autocompletejsonview",
+    "autocomplete",
+    "return",
+    "str",
+    "results",
+    "and",
+    "get",
+    "def",
+    "customautocompletejsonview",
+    "for",
+    "jsonresponse",
+    "notes",
+    "more",
+    "fields"
+  ],
+  "rank_matched_design": {
+    "distractor_pool_size": 12,
+    "distractor_salt_commitment_sha256": "a232b08159c88b7952d239ce92351f08c82f7148208c0d32a88cfe5a3691ef48",
+    "exact_match_fields": [
+      "path_role",
+      "suffix",
+      "depth_bucket"
+    ],
+    "gold_rank_cap": 50,
+    "label_salt_commitment_sha256": "0bc94358b39f70d81fa2f05c09c16f00266a9803ce2a64e1f3d6c94b82239895",
+    "selected_distractor_count": 4
+  },
+  "repo": "django/django",
+  "retriever_version": "public-lexical-file-retriever-v3-outcome-blind-production-top5",
+  "schema_version": "live-agent-decision-menu-v2",
+  "source_exact_sha256": "2676dbb491e98a2fa2eec9c5ce6a66f929c11a795876c7034e0d54f2bbcc89e6",
+  "status": "frozen_before_model_runs",
+  "task_id": "django__django-14752"
+}

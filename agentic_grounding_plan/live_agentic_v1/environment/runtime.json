@@ -1,0 +1,9 @@
+{
+  "architecture": "arm64",
+  "backend": "MLX/MLX-LM on Apple Metal",
+  "operating_system": "macOS 27.0.1",
+  "python_implementation": "CPython",
+  "python_version": "3.12.14",
+  "requirements_lock": "requirements.lock",
+  "validated_test_count": 201
+}
