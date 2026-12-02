@@ -1,15 +1,20 @@
-\section{Complete Windows HIP locked-test comparisons}
+\section{Complete Windows HIP Locked-Test Comparisons}
 \label{app:amd-test-methods}
+
 All policy denominators are 64 issues per model. The fixed budget is 18 reads;
-a frozen numerical threshold can yield another read count. In the trigger table,
-A denotes a DEV-admissible rule, D a nondeployable DEV diagnostic, and N a
-source-native rule. A dash indicates that DEV did not freeze an applicable
-threshold. Ranking is computed on scoreable notes for note-dependent methods,
-but policy accuracy always uses all 64 issues. The complete machine-readable
-tables also record AUPRC, uncertainty intervals, recoveries, and harms.
+a frozen numerical threshold can yield another read count. In the trigger
+table, A denotes a \DEV{}-admissible rule, D a nondeployable \DEV{} diagnostic,
+and N a source-native rule. A dash indicates that \DEV{} did not freeze an
+applicable threshold. Ranking is computed on scoreable notes for note-dependent
+methods, but policy accuracy always uses all 64 issues. The complete
+machine-readable tables also record average precision, uncertainty intervals,
+recoveries, and harms.
 
 \begin{table*}[t]
-\caption{All prespecified initial-error scores and frozen trigger policies on AMD TEST. Cells for calibrated policies show status: reads/correct/real-minus-neutral; fixed-budget cells show correct/real-minus-neutral at 18 reads. AUROC measures initial-error ranking, not final policy gain.}
+\caption{All prespecified initial-error scores and frozen trigger policies on
+Windows HIP \TEST{}. Cells for calibrated policies show reads/correct/real-minus-
+neutral; fixed-budget cells show correct/real-minus-neutral at 18 reads. AUROC
+measures initial-error ranking, not final policy gain.}
 \label{tab:amd-test-all-triggers}
 \centering
 \scriptsize
@@ -18,38 +23,40 @@ tables also record AUPRC, uncertainty intervals, recoveries, and harms.
 \toprule
 Method & M AUROC & M frozen & M 18 reads & G AUROC & G frozen & G 18 reads \\
 \midrule
-action\_margin\_beta3 & 0.852 & D: 24/52/-1 & 52/-1 & 0.832 & A: 20/58/+1 & 58/+1 \\
-ces\_action & 0.737 & D: 17/52/-1 & 52/-1 & 0.792 & --- & 58/+1 \\
-ces\_inverse & 0.269 & --- & 52/+0 & 0.208 & --- & 57/+0 \\
-ces\_unsup & 0.731 & D: 17/52/-1 & 52/-1 & 0.792 & --- & 58/+1 \\
-choice\_h & 0.883 & D: 18/52/-1 & 52/-1 & 0.867 & A: 18/58/+1 & 58/+1 \\
-choice\_h\_no\_note & 0.881 & A: 12/52/+0 & 52/-1 & 0.912 & A: 18/59/+2 & 59/+2 \\
-choice\_one\_minus\_margin & 0.861 & D: 21/52/-1 & 52/-1 & 0.860 & A: 20/58/+1 & 58/+1 \\
-context\_plus\_logit\_ridge & 0.757 & D: 14/52/+0 & 52/+0 & 0.749 & --- & 60/+3 \\
-context\_ridge & 0.638 & A: 11/52/+0 & 52/+0 & 0.672 & --- & 59/+2 \\
-egb\_action\_entropy & 0.883 & D: 18/52/-1 & 52/-1 & 0.867 & A: 18/58/+1 & 58/+1 \\
-entropy\_max & 0.573 & A: 9/52/-1 & 52/-1 & 0.812 & --- & 59/+2 \\
-entropy\_mean & 0.770 & A: 16/52/-1 & 52/-1 & 0.749 & A: 19/58/+1 & 58/+1 \\
-flare\_min\_token\_probability & 0.592 & --- & 52/-1 & 0.672 & --- & 59/+2 \\
-jev\_inverse\_pmax & 0.864 & D: 18/52/-1 & 52/-1 & 0.867 & A: 18/58/+1 & 58/+1 \\
-knowno\_conformal\_set & --- & N: 22/52/-1 & --- & --- & N: 11/58/+1 & --- \\
-logit\_ridge & 0.839 & --- & 52/+0 & 0.717 & --- & 59/+2 \\
-logit\_ridge\_without\_ces & 0.840 & --- & 52/+0 & 0.684 & --- & 59/+2 \\
-note\_influence\_js & 0.590 & A: 12/52/-1 & 52/-1 & 0.910 & A: 18/59/+2 & 59/+2 \\
-note\_length\_control & 0.329 & D: 11/52/-1 & 52/-1 & 0.574 & D: 23/58/+1 & 58/+1 \\
-rotation\_js & 0.766 & --- & 52/+0 & 0.784 & A: 21/58/+1 & 58/+1 \\
-selected\_nll\_mean & 0.753 & A: 14/52/+0 & 52/+0 & 0.707 & --- & 58/+1 \\
-targ\_entropy\_k20 & 0.751 & --- & 52/-1 & 0.717 & A: 22/59/+2 & 59/+2 \\
-targ\_margin\_beta3\_k20 & 0.766 & A: 13/52/-1 & 52/-1 & 0.672 & D: 20/58/+1 & 58/+1 \\
-uala\_entropy & 0.317 & A: 11/52/-1 & 52/-1 & 0.569 & A: 27/58/+1 & 58/+1 \\
-uala\_logsum & 0.351 & A: 12/52/-1 & 52/-1 & 0.579 & A: 27/58/+1 & 58/+1 \\
-uala\_minimum & 0.414 & A: 11/52/-1 & 52/-1 & 0.652 & A: 15/58/+1 & 59/+2 \\
+Action margin, temperature 3 & 0.852 & D: 24/52/$-1$ & 52/$-1$ & 0.832 & A: 20/58/$+1$ & 58/$+1$ \\
+CES-A & 0.737 & D: 17/52/$-1$ & 52/$-1$ & 0.792 & --- & 58/$+1$ \\
+Inverse CES-U & 0.269 & --- & 52/$+0$ & 0.208 & --- & 57/$+0$ \\
+CES-U & 0.731 & D: 17/52/$-1$ & 52/$-1$ & 0.792 & --- & 58/$+1$ \\
+Action entropy after note & \best{0.883} & D: 18/52/$-1$ & 52/$-1$ & 0.867 & A: 18/58/$+1$ & 58/$+1$ \\
+Action entropy before note & 0.881 & A: 12/52/$+0$ & 52/$-1$ & \best{0.912} & A: 18/59/$+2$ & 59/$+2$ \\
+One minus action margin & 0.861 & D: 21/52/$-1$ & 52/$-1$ & 0.860 & A: 20/58/$+1$ & 58/$+1$ \\
+Context + action-logit ridge & 0.757 & D: 14/52/$+0$ & 52/$+0$ & 0.749 & --- & 60/$+3$ \\
+Context-only ridge & 0.638 & A: 11/52/$+0$ & 52/$+0$ & 0.672 & --- & 59/$+2$ \\
+EGB-style action entropy & \best{0.883} & D: 18/52/$-1$ & 52/$-1$ & 0.867 & A: 18/58/$+1$ & 58/$+1$ \\
+Maximum token entropy & 0.573 & A: 9/52/$-1$ & 52/$-1$ & 0.812 & --- & 59/$+2$ \\
+Mean token entropy & 0.770 & A: 16/52/$-1$ & 52/$-1$ & 0.749 & A: 19/58/$+1$ & 58/$+1$ \\
+FLARE least-token confidence & 0.592 & --- & 52/$-1$ & 0.672 & --- & 59/$+2$ \\
+Jev-style inverse maximum probability & 0.864 & D: 18/52/$-1$ & 52/$-1$ & 0.867 & A: 18/58/$+1$ & 58/$+1$ \\
+KnowNo conformal set & --- & N: 22/52/$-1$ & --- & --- & N: 11/58/$+1$ & --- \\
+Learned logit ridge & 0.839 & --- & 52/$+0$ & 0.717 & --- & 59/$+2$ \\
+Learned logit ridge, excluding CES & 0.840 & --- & 52/$+0$ & 0.684 & --- & 59/$+2$ \\
+Decision-note influence & 0.590 & A: 12/52/$-1$ & 52/$-1$ & 0.910 & A: 18/59/$+2$ & 59/$+2$ \\
+Note length control & 0.329 & D: 11/52/$-1$ & 52/$-1$ & 0.574 & D: 23/58/$+1$ & 58/$+1$ \\
+Label-rotation instability & 0.766 & --- & 52/$+0$ & 0.784 & A: 21/58/$+1$ & 58/$+1$ \\
+Mean emitted-token NLL & 0.753 & A: 14/52/$+0$ & 52/$+0$ & 0.707 & --- & 58/$+1$ \\
+TARG prefix entropy & 0.751 & --- & 52/$-1$ & 0.717 & A: 22/59/$+2$ & 59/$+2$ \\
+TARG prefix margin & 0.766 & A: 13/52/$-1$ & 52/$-1$ & 0.672 & D: 20/58/$+1$ & 58/$+1$ \\
+UALA positional entropy & 0.317 & A: 11/52/$-1$ & 52/$-1$ & 0.569 & A: 27/58/$+1$ & 58/$+1$ \\
+UALA positional log-sum & 0.351 & A: 12/52/$-1$ & 52/$-1$ & 0.579 & A: 27/58/$+1$ & 58/$+1$ \\
+UALA minimum & 0.414 & A: 11/52/$-1$ & 52/$-1$ & 0.652 & A: 15/58/$+1$ & 59/$+2$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
-\caption{Prespecified source-native literature rules, separate from the harmonized DEV-selected threshold grid. Each cell gives reads/correct/real-minus-neutral.}
+\caption{Prespecified source-native literature rules, separate from the
+harmonized \DEV{}-selected threshold grid. Each cell gives reads/correct/real-
+minus-neutral.}
 \label{tab:amd-test-source-native}
 \centering
 \scriptsize
@@ -58,44 +65,49 @@ uala\_minimum & 0.414 & A: 11/52/-1 & 52/-1 & 0.652 & A: 15/58/+1 & 59/+2 \\
 \toprule
 Source-native rule & Mistral & Gemma \\
 \midrule
-knowno\_conformal\_set & 22/52/-1 & 11/58/+1 \\
-uala\_entropy & 6/52/-1 & 14/58/+1 \\
-uala\_logsum & 4/52/-1 & 14/58/+1 \\
+KnowNo conformal set & 22/52/$-1$ & 11/58/$+1$ \\
+UALA positional entropy & 6/52/$-1$ & 14/58/$+1$ \\
+UALA positional log-sum & 4/52/$-1$ & 14/58/$+1$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
-\caption{All frozen source selectors on AMD TEST, with one file read on each of 64 issues and the direct revised answer always accepted. Each cell gives benchmark file selected/correct answer/real-minus-neutral. The corrected correctness-target rows were frozen after DEV and before TEST.}
+\caption{All frozen source selectors on Windows HIP \TEST{}, with one file
+read on each of 64 issues and the direct revised answer always accepted. Each
+cell gives benchmark file selected/correct answer/real-minus-neutral. The
+corrected correctness-target rows were frozen after \DEV{} and before \TEST{}.}
 \label{tab:amd-test-all-sources}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{p{0.65\textwidth}cc}
 \toprule
-Source selector and FIT target & Mistral & Gemma \\
+Source selector and \FIT{} target & Mistral & Gemma \\
 \midrule
-corrected\_context\_only: corrected correctness & 47/56/+3 & 48/60/+3 \\
-corrected\_context\_plus\_action\_logits: corrected correctness & 51/57/+4 & 26/60/+3 \\
-fixed: hash\_random & 7/49/-4 & 17/58/+1 \\
-fixed: initial\_top1 & 52/52/-1 & 57/60/+3 \\
-fixed: least\_likely & 0/50/-3 & 0/57/+0 \\
-fixed: runner\_up & 10/53/+0 & 5/59/+2 \\
-pre\_action\_logits: canonical\_path & 52/52/-1 & 57/60/+3 \\
-pre\_action\_logits: relative\_agent\_mass & 52/52/-1 & 57/60/+3 \\
-pre\_action\_logits: relative\_information\_mass & 52/52/-1 & 0/57/+0 \\
-pre\_context: canonical\_path & 48/57/+4 & 48/60/+3 \\
-pre\_context: relative\_agent\_mass & 47/57/+4 & 44/59/+2 \\
-pre\_context: relative\_information\_mass & 47/57/+4 & 19/58/+1 \\
-pre\_context\_plus\_action\_logits: canonical\_path & 54/53/+0 & 57/60/+3 \\
-pre\_context\_plus\_action\_logits: relative\_agent\_mass & 54/53/+0 & 33/59/+2 \\
-pre\_context\_plus\_action\_logits: relative\_information\_mass & 54/53/+0 & 7/57/+0 \\
+Context only; correctness target & 47/56/$+3$ & 48/60/$+3$ \\
+Context + action logits; correctness target & 51/57/$+4$ & 26/60/$+3$ \\
+Deterministic random source & 7/49/$-4$ & 17/58/$+1$ \\
+Initial top-ranked source & 52/52/$-1$ & 57/60/$+3$ \\
+Least-likely source & 0/50/$-3$ & 0/57/$+0$ \\
+Runner-up source & 10/53/$+0$ & 5/59/$+2$ \\
+Action logits; benchmark-file target & 52/52/$-1$ & 57/60/$+3$ \\
+Action logits; relative agent-mass target & 52/52/$-1$ & 57/60/$+3$ \\
+Action logits; relative information-mass target & 52/52/$-1$ & 0/57/$+0$ \\
+Context; benchmark-file target & 48/57/$+4$ & 48/60/$+3$ \\
+Context; relative agent-mass target & 47/57/$+4$ & 44/59/$+2$ \\
+Context; relative information-mass target & 47/57/$+4$ & 19/58/$+1$ \\
+Context + action logits; benchmark-file target & 54/53/$+0$ & 57/60/$+3$ \\
+Context + action logits; relative agent-mass target & 54/53/$+0$ & 33/59/$+2$ \\
+Context + action logits; relative information-mass target & 54/53/$+0$ & 7/57/$+0$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
-\caption{All frozen post-read acceptance gates on AMD TEST. Every issue reads the initial top-ranked file. Each cell gives accepted revisions/correct answers/real-minus-neutral.}
+\caption{All frozen post-read acceptance gates on Windows HIP \TEST{}. Every
+issue reads the initial top-ranked file. Each cell gives accepted revisions/
+correct answers/real-minus-neutral.}
 \label{tab:amd-test-all-gates}
 \centering
 \scriptsize
@@ -104,14 +116,14 @@ pre\_context\_plus\_action\_logits: relative\_information\_mass & 54/53/+0 & 7/5
 \toprule
 Acceptance gate & Mistral & Gemma \\
 \midrule
-combined\_agent\_\_paired\_information\_cross\_gate & 4/52/+0 & 10/58/+1 \\
-combined\_logits & 22/52/-1 & 28/58/+1 \\
-context\_only & 43/52/-1 & 55/60/+3 \\
-context\_plus\_combined\_logits & 37/52/-1 & 28/58/+1 \\
-paired\_evidence\_contrast & 12/52/+0 & 13/58/+1 \\
-paired\_switch\_lve & 64/52/-1 & 64/60/+3 \\
-post\_real\_agent\_\_paired\_information\_cross\_gate & 8/52/+0 & 9/58/+1 \\
-post\_real\_logits & 54/52/-1 & 50/60/+3 \\
+Combined intervention and factual-value gate & 4/52/$+0$ & 10/58/$+1$ \\
+Combined-logit gate & 22/52/$-1$ & 28/58/$+1$ \\
+Context-only gate & 43/52/$-1$ & 55/60/$+3$ \\
+Context + combined-logit gate & 37/52/$-1$ & 28/58/$+1$ \\
+Paired evidence-contrast gate & 12/52/$+0$ & 13/58/$+1$ \\
+Always switch to the real branch & 64/52/$-1$ & 64/60/$+3$ \\
+Post-real intervention plus factual-value gate & 8/52/$+0$ & 9/58/$+1$ \\
+Post-real logit gate & 54/52/$-1$ & 50/60/$+3$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
