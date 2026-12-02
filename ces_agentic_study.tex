@@ -3209,6 +3209,18 @@ control for the second model call. We compare reconstructible signals from
 the published methods, not their full retrieval systems or reported task
 performance.
 
+\paragraph{Selective escalation and model routing.}
+Model cascades allocate expensive calls using predictions of relative model
+quality \cite{dekoninck2025cascade}. Recent step-level agent handoff and
+escalation-signal evaluations make the same practical distinction between
+detecting a weak answer and predicting that a stronger model will improve it
+\cite{younesi2026stepgate,pishehvar2026escalation}. Our measured intervention
+is different: the agent obtains one repository observation and may revise its
+own bounded file choice. The matched neutral continuation tests whether that
+observation helps beyond another call. We do not infer a model-handoff gain
+from the error-ranking results; a routed agent would require its own paired,
+cost-aware evaluation.
+
 \paragraph{Decision models and agent harnesses.}
 ReAct and Toolformer establish the broader pattern of interleaving model
 predictions with environment actions \cite{react,toolformer}. Jev and related
@@ -3353,6 +3365,17 @@ intervention claim for this controller. Error risk, source value, and revision
 value are different random variables. A method may estimate the first well
 while failing on the latter two. Reporting only AUROC would hide that failure;
 reporting only the nearly flat policy would hide the useful warning signal.
+
+A natural follow-up for the two HIP checkpoints is a different harness and
+outcome: full software repair with a sequential coding agent. A risk score
+could decide when to request an independent check or another model, but its
+target would be the \emph{incremental benefit of that specific escalation},
+not merely initial error. Free-form shell commands have no natural five-file
+action menu, so the decision score and its cost would need to be defined and
+validated anew. Calibration, budget selection, and final evaluation would
+require distinct issues, with accuracy--cost and risk--coverage curves that
+include the scoring overhead. The present \TEST{} labels have been opened;
+another analysis of these issues could only be exploratory.
 
 \section{Limitations}
 
@@ -4280,6 +4303,23 @@ K.~Zhu et al.
 \newblock JevAgentHarness: Benchmarking, deploying and training decision
 models that share control with LLMs.
 \newblock arXiv:2610.21412, 2026.
+
+\bibitem[Dekoninck et al.(2025)]{dekoninck2025cascade}
+J.~Dekoninck, M.~Baader, and M.~Vechev.
+\newblock A unified approach to routing and cascading for LLMs.
+\newblock In \emph{ICML}, 2025.
+
+\bibitem[Younesi(2026)]{younesi2026stepgate}
+A.~Younesi.
+\newblock Do I need the cloud? Uncertainty-aware step-level handoff for small
+language model agents.
+\newblock arXiv:2610.07816, 2026.
+
+\bibitem[Pishehvar et al.(2026)]{pishehvar2026escalation}
+R.~Pishehvar, A.~Morandi, and M.~Viswanathan.
+\newblock Evaluating escalation signals for LLM routing: Targets, controls,
+and five ways to fool yourself.
+\newblock arXiv:2610.07354, 2026.
 
 \end{thebibliography}
 
