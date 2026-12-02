@@ -1,0 +1,117 @@
+\section{Complete Windows HIP locked-test comparisons}
+\label{app:amd-test-methods}
+All policy denominators are 64 issues per model. The fixed budget is 18 reads;
+a frozen numerical threshold can yield another read count. In the trigger table,
+A denotes a DEV-admissible rule, D a nondeployable DEV diagnostic, and N a
+source-native rule. A dash indicates that DEV did not freeze an applicable
+threshold. Ranking is computed on scoreable notes for note-dependent methods,
+but policy accuracy always uses all 64 issues. The complete machine-readable
+tables also record AUPRC, uncertainty intervals, recoveries, and harms.
+
+\begin{table*}[t]
+\caption{All prespecified initial-error scores and frozen trigger policies on AMD TEST. Cells for calibrated policies show status: reads/correct/real-minus-neutral; fixed-budget cells show correct/real-minus-neutral at 18 reads. AUROC measures initial-error ranking, not final policy gain.}
+\label{tab:amd-test-all-triggers}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.24\textwidth}cccccc}
+\toprule
+Method & M AUROC & M frozen & M 18 reads & G AUROC & G frozen & G 18 reads \\
+\midrule
+action\_margin\_beta3 & 0.852 & D: 24/52/-1 & 52/-1 & 0.832 & A: 20/58/+1 & 58/+1 \\
+ces\_action & 0.737 & D: 17/52/-1 & 52/-1 & 0.792 & --- & 58/+1 \\
+ces\_inverse & 0.269 & --- & 52/+0 & 0.208 & --- & 57/+0 \\
+ces\_unsup & 0.731 & D: 17/52/-1 & 52/-1 & 0.792 & --- & 58/+1 \\
+choice\_h & 0.883 & D: 18/52/-1 & 52/-1 & 0.867 & A: 18/58/+1 & 58/+1 \\
+choice\_h\_no\_note & 0.881 & A: 12/52/+0 & 52/-1 & 0.912 & A: 18/59/+2 & 59/+2 \\
+choice\_one\_minus\_margin & 0.861 & D: 21/52/-1 & 52/-1 & 0.860 & A: 20/58/+1 & 58/+1 \\
+context\_plus\_logit\_ridge & 0.757 & D: 14/52/+0 & 52/+0 & 0.749 & --- & 60/+3 \\
+context\_ridge & 0.638 & A: 11/52/+0 & 52/+0 & 0.672 & --- & 59/+2 \\
+egb\_action\_entropy & 0.883 & D: 18/52/-1 & 52/-1 & 0.867 & A: 18/58/+1 & 58/+1 \\
+entropy\_max & 0.573 & A: 9/52/-1 & 52/-1 & 0.812 & --- & 59/+2 \\
+entropy\_mean & 0.770 & A: 16/52/-1 & 52/-1 & 0.749 & A: 19/58/+1 & 58/+1 \\
+flare\_min\_token\_probability & 0.592 & --- & 52/-1 & 0.672 & --- & 59/+2 \\
+jev\_inverse\_pmax & 0.864 & D: 18/52/-1 & 52/-1 & 0.867 & A: 18/58/+1 & 58/+1 \\
+knowno\_conformal\_set & --- & N: 22/52/-1 & --- & --- & N: 11/58/+1 & --- \\
+logit\_ridge & 0.839 & --- & 52/+0 & 0.717 & --- & 59/+2 \\
+logit\_ridge\_without\_ces & 0.840 & --- & 52/+0 & 0.684 & --- & 59/+2 \\
+note\_influence\_js & 0.590 & A: 12/52/-1 & 52/-1 & 0.910 & A: 18/59/+2 & 59/+2 \\
+note\_length\_control & 0.329 & D: 11/52/-1 & 52/-1 & 0.574 & D: 23/58/+1 & 58/+1 \\
+rotation\_js & 0.766 & --- & 52/+0 & 0.784 & A: 21/58/+1 & 58/+1 \\
+selected\_nll\_mean & 0.753 & A: 14/52/+0 & 52/+0 & 0.707 & --- & 58/+1 \\
+targ\_entropy\_k20 & 0.751 & --- & 52/-1 & 0.717 & A: 22/59/+2 & 59/+2 \\
+targ\_margin\_beta3\_k20 & 0.766 & A: 13/52/-1 & 52/-1 & 0.672 & D: 20/58/+1 & 58/+1 \\
+uala\_entropy & 0.317 & A: 11/52/-1 & 52/-1 & 0.569 & A: 27/58/+1 & 58/+1 \\
+uala\_logsum & 0.351 & A: 12/52/-1 & 52/-1 & 0.579 & A: 27/58/+1 & 58/+1 \\
+uala\_minimum & 0.414 & A: 11/52/-1 & 52/-1 & 0.652 & A: 15/58/+1 & 59/+2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Prespecified source-native literature rules, separate from the harmonized DEV-selected threshold grid. Each cell gives reads/correct/real-minus-neutral.}
+\label{tab:amd-test-source-native}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.65\textwidth}cc}
+\toprule
+Source-native rule & Mistral & Gemma \\
+\midrule
+knowno\_conformal\_set & 22/52/-1 & 11/58/+1 \\
+uala\_entropy & 6/52/-1 & 14/58/+1 \\
+uala\_logsum & 4/52/-1 & 14/58/+1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{All frozen source selectors on AMD TEST, with one file read on each of 64 issues and the direct revised answer always accepted. Each cell gives benchmark file selected/correct answer/real-minus-neutral. The corrected correctness-target rows were frozen after DEV and before TEST.}
+\label{tab:amd-test-all-sources}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.65\textwidth}cc}
+\toprule
+Source selector and FIT target & Mistral & Gemma \\
+\midrule
+corrected\_context\_only: corrected correctness & 47/56/+3 & 48/60/+3 \\
+corrected\_context\_plus\_action\_logits: corrected correctness & 51/57/+4 & 26/60/+3 \\
+fixed: hash\_random & 7/49/-4 & 17/58/+1 \\
+fixed: initial\_top1 & 52/52/-1 & 57/60/+3 \\
+fixed: least\_likely & 0/50/-3 & 0/57/+0 \\
+fixed: runner\_up & 10/53/+0 & 5/59/+2 \\
+pre\_action\_logits: canonical\_path & 52/52/-1 & 57/60/+3 \\
+pre\_action\_logits: relative\_agent\_mass & 52/52/-1 & 57/60/+3 \\
+pre\_action\_logits: relative\_information\_mass & 52/52/-1 & 0/57/+0 \\
+pre\_context: canonical\_path & 48/57/+4 & 48/60/+3 \\
+pre\_context: relative\_agent\_mass & 47/57/+4 & 44/59/+2 \\
+pre\_context: relative\_information\_mass & 47/57/+4 & 19/58/+1 \\
+pre\_context\_plus\_action\_logits: canonical\_path & 54/53/+0 & 57/60/+3 \\
+pre\_context\_plus\_action\_logits: relative\_agent\_mass & 54/53/+0 & 33/59/+2 \\
+pre\_context\_plus\_action\_logits: relative\_information\_mass & 54/53/+0 & 7/57/+0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{All frozen post-read acceptance gates on AMD TEST. Every issue reads the initial top-ranked file. Each cell gives accepted revisions/correct answers/real-minus-neutral.}
+\label{tab:amd-test-all-gates}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.65\textwidth}cc}
+\toprule
+Acceptance gate & Mistral & Gemma \\
+\midrule
+combined\_agent\_\_paired\_information\_cross\_gate & 4/52/+0 & 10/58/+1 \\
+combined\_logits & 22/52/-1 & 28/58/+1 \\
+context\_only & 43/52/-1 & 55/60/+3 \\
+context\_plus\_combined\_logits & 37/52/-1 & 28/58/+1 \\
+paired\_evidence\_contrast & 12/52/+0 & 13/58/+1 \\
+paired\_switch\_lve & 64/52/-1 & 64/60/+3 \\
+post\_real\_agent\_\_paired\_information\_cross\_gate & 8/52/+0 & 9/58/+1 \\
+post\_real\_logits & 54/52/-1 & 50/60/+3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -114,9 +114,11 @@ real-versus-neutral gain of five has an interval including zero. The complete
 logit-only policy inspects 48 cases but leaves accuracy at 199/290, equal to
 no guidance. These component gains are development evidence; the acquisition
 implementation was corrected after development outcomes were visible. A
-separate 24B/31B Windows HIP extension has completed calibration and
-development analysis. Locked test will determine whether the local signals
-improve a complete policy.
+separate 24B/31B Windows HIP extension was evaluated on 64 locked test
+issues per model. Its frozen complete policy gains zero and one correct
+decisions, respectively, over no guidance; adding action logits to its
+public-context source selector changes no final outcomes. Strong error
+ranking alone does not establish an effective end-to-end intervention.
 \end{abstract}
 
 \section{Introduction}
@@ -1885,8 +1887,8 @@ Both Windows models have completed the same 58 held-out development issues,
 including all five candidate-file branches and matched neutral controls.
 Initial localization is correct on 43 issues for Mistral and 49 for Gemma.
 These are separate model results; they do not add two independent issue sets
-to the five-model analysis. Development is used for selection, so the effects
-below require confirmation against protected test outcomes, which remain unopened.
+to the five-model analysis. Development was used for selection, so its effects
+require confirmation against the protected test results reported below.
 
 \begin{table*}[t]
 \caption{Windows HIP Q8 development components on 58 issues per model.
@@ -1986,8 +1988,218 @@ The combined selector gains two Gemma decisions beyond the context-only
 composition, but its matched-neutral policy gains the same two. Thus the
 complete large-model development result does not yet show a net benefit
 from repository facts themselves. Mistral remains at its initial accuracy.
-The prospective test must evaluate both the final-answer gain and the
+The locked test evaluates both the final-answer gain and the
 real-minus-neutral contrast under these sealed choices.
+
+\subsection{Locked large-model test}
+\label{sec:amd-test}
+
+The 70 reserved issues yielded 64 admitted public menus and six source or
+menu construction failures before any model call. The latter were neither
+replaced nor filtered using outcomes. Both Windows models completed all 64
+admitted issues, with a real and an exactly token-matched neutral continuation
+for each of five candidate files. We verified the 128 complete issue records,
+640 file branches, 3,200 matched label rotations, unchanged source trees,
+and the pre-test method freeze before opening the separate private answer
+archive. The private labels were then checked against the original public
+menus, and every recorded binary outcome and probability on the correct file
+was independently recomputed from the sealed decisions.
+
+Table~\ref{tab:amd-test-components} separates three questions that are easily
+conflated. On all 64 issues, note-free action entropy ranks initial errors
+with AUROC .881 for Mistral and .912 for Gemma. Calibrated token entropy is
+lower (.731 on 60 scoreable Mistral notes and .792 on 64 Gemma notes).
+The four unscoreable Mistral notes remain in every policy denominator; the
+note-free rule requires none of them. Applying its \DEV{}-selected numerical
+threshold without retuning inspects 12 Mistral and 18 Gemma issues. With the
+initial top-ranked file and unconditional acceptance, it repairs two Gemma
+answers and no Mistral answers. This is a trigger component, not the complete
+policy.
+
+\begin{table*}[t]
+\caption{Distinct large-model \TEST{} component checks on the 64 admitted
+issues per model. Source rows read one file on every issue and always use
+the revised answer. The acceptance row also reads every issue but fixes the
+initial top-ranked file. The trigger row fixes that same file and always
+accepts when triggered. These rows cannot be added to obtain a policy effect.}
+\label{tab:amd-test-components}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{0.54\textwidth}cc}
+\toprule
+Quantity or fixed component & Mistral 24B Q8 & Gemma 31B Q8 \\
+\midrule
+Initial decision correct & 52/64 & 57/64 \\
+Initial-error AUROC: calibrated token entropy (scoreable notes) & .731 (60) & .792 (64) \\
+Initial-error AUROC: note-free action entropy & .881 (64) & .912 (64) \\
+Frozen action-entropy trigger: reads; correct after top-file revision & 12; 52/64 & 18; 59/64 \\
+Always inspect, corrected public-context file selector: correct & 56/64 & 60/64 \\
+Always inspect, corrected context plus action-logit selector: correct & 57/64 & 60/64 \\
+Always inspect initial top file, paired acceptance gate: correct & 52/64 & 58/64 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The corrected source selector adds one Mistral answer over public context
+under the always-inspect diagnostic (57 versus 56), while both Gemma
+selectors yield 60. The selector was trained on change in answer correctness,
+not on predicting the benchmark patch file. This distinction matters for
+Gemma: the combined selector chooses that file on 26 issues versus 48 for
+public context, despite identical final-answer counts. Real evidence beats
+the matched neutral branch by three decisions for each Gemma selector; the
+combined selector's three differences occur when it selected the benchmark
+file. Source choice and final-answer correctness are thus different
+measurements, and neither always-inspect result is an estimate of the
+deployable one-read policy.
+
+Table~\ref{tab:amd-test-policy} applies the exact pre-test composition. Its
+public-context row changes only the source selector: both rows share the
+same action-entropy trigger and the same paired post-read logit gate. This is
+an incremental test of \emph{action logits in acquisition}, not a wholly
+logit-free agent. Both selectors finish on the same correct issues in each
+model, with no discordant final outcomes. The combined policy remains at
+52/64 for Mistral; for Gemma it moves from 57/64 to 58/64. Gemma's one
+recovery also exceeds the matched-neutral policy by one decision, but the
+repository-stratified 95\% interval for either effect is [0, 4.69]
+percentage points. Omitting the 13 SymPy issues removes the gain. Mistral
+has no observed recovery or harm under the frozen policy. Its fixed-benchmark
+bootstrap interval consequently collapses to zero; this does not bound the
+effect on new repositories. No large-model per-method winner is inferred
+from the many secondary rows.
+
+\begin{table*}[t]
+\caption{Frozen large-model \TEST{} policy on 64 issues per model.
+Neutral applies the identical read and acceptance schedule to the matched
+neutral branch. $\Delta I$ is correct decisions beyond no guidance;
+$\Delta P$ is correct decisions beyond neutral text. The two acquisition
+rows use the same frozen trigger and acceptance gate.}
+\label{tab:amd-test-policy}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Policy or source selector & Reads & Accepted & Correct & Neutral &
+$\Delta I$ & $\Delta P$ \\
+\midrule
+Mistral 24B & No guidance & 0 & 0 & 52/64 & 52/64 & 0 & 0 \\
+ & Always inspect initial top file & 64 & 64 & 52/64 & 53/64 & 0 & $-1$ \\
+ & Frozen trigger and gate, public-context source & 12 & 6 & 52/64 & 52/64 & 0 & 0 \\
+ & Frozen trigger and gate, context plus action logits & 12 & 4 & 52/64 & 52/64 & 0 & 0 \\
+\midrule
+Gemma 31B & No guidance & 0 & 0 & 57/64 & 57/64 & 0 & 0 \\
+ & Always inspect initial top file & 64 & 64 & 60/64 & 57/64 & $+3$ & $+3$ \\
+ & Frozen trigger and gate, public-context source & 18 & 12 & 58/64 & 57/64 & $+1$ & $+1$ \\
+ & Frozen trigger and gate, context plus action logits & 18 & 13 & 58/64 & 57/64 & $+1$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The pre-inspection trigger filters most source-selector differences. Public
+context and context plus action logits choose different files on four
+Mistral issues and 27 Gemma issues in the full set, but on only two and five
+of the issues actually inspected. The gate then accepts different revisions
+on two and one issues, respectively, without changing any final correctness.
+This traces the gap between a strong error diagnostic, an occasionally useful
+source-ranking component, and a complete policy whose incremental logit
+benefit is absent on these 64 issues. Figure~\ref{fig:amd-test-gap} displays
+that distinction. The full calibrated and common-budget results for all
+26 prespecified trigger families, 15 source-selector variants per model,
+and eight acceptance gates per model are retained in the local analysis
+tables; no family was selected again using \TEST{} outcomes.
+Collecting the full five-source counterfactual record averaged 236 seconds
+per Mistral issue and 396 seconds per Gemma issue on the serial HIP server.
+These times include ten real or neutral file continuations per issue; they
+are not the latency of a deployed one-read policy. The paired acceptance
+signal also entails an extra neutral scoring pass. We have not timed an
+online implementation that runs only the selected branch, so these results
+support an outcome comparison rather than a deployment-speed claim.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=4.5cm,ymin=0.5,ymax=1.0,
+  ybar,bar width=10pt,enlarge x limits=0.27,
+  symbolic x coords={Mistral,Gemma},xtick=data,
+  ylabel={Initial-error AUROC},
+  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=2},
+  tick label style={font=\small}]
+\addplot+[fill=blue!55,draw=blue!75!black]
+  coordinates {(Mistral,0.731) (Gemma,0.792)};
+\addplot+[fill=orange!70,draw=orange!80!black]
+  coordinates {(Mistral,0.881) (Gemma,0.912)};
+\legend{Token CES,Note-free action entropy}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=4.5cm,ymin=0,ymax=4,
+  ybar,bar width=8pt,enlarge x limits=0.27,
+  symbolic x coords={Mistral,Gemma},xtick=data,
+  ytick={0,1,2,3,4},ylabel={Correct decisions gained over initial},
+  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=2},
+  tick label style={font=\small}]
+\addplot+[fill=gray!50,draw=gray!75!black]
+  coordinates {(Mistral,0) (Gemma,3)};
+\addplot+[fill=teal!55,draw=teal!75!black]
+  coordinates {(Mistral,0) (Gemma,1)};
+\addplot+[fill=orange!70,draw=orange!80!black]
+  coordinates {(Mistral,0) (Gemma,1)};
+\legend{Always top file,Context source,Context + logits}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Error discrimination does not imply an end-to-end gain. Left:
+outcome-blind initial scores evaluated against held-out errors; Mistral
+token CES has 60 scoreable notes, while all other plotted scores cover
+64 issues. Right: always inspecting the initial top file is a separate
+component diagnostic with 64 reads; the two frozen-policy bars use 12
+Mistral and 18 Gemma reads. The context-source bar shares the logit trigger
+and gate with the context-plus-logit bar.}
+\label{fig:amd-test-gap}
+\end{figure*}
+
+\paragraph{What the diagnostic signal identifies.}
+The flat Mistral policy does not mean that the five-file menu contained no
+useful evidence. Among its 12 initial errors, eight can be repaired by at
+least one saved real-file branch, and seven have a real-branch correction
+that the matched neutral branch does not produce. Gemma has five
+hindsight-repairable errors among seven, all with such a factual contrast.
+An evaluator that knew the correct answer could retain initial successes
+and reach 60/64 for Mistral and 62/64 for Gemma. This is an
+outcome-informed upper bound, not a deployable source selector.
+
+Note-free action entropy is therefore a credible \emph{error} diagnostic,
+but its relation to \emph{repairability} is much weaker. The initial top
+file repairs none of Mistral's 12 errors. For Gemma it repairs three of
+seven; within those seven errors, action entropy ranks the three
+repairable cases with AUROC .25. That conditional analysis is exploratory
+and too small for a stable estimate, yet it shows why the higher .912
+initial-error AUROC cannot stand in for expected intervention value.
+Similarly, a frozen post-read logit score perfectly ranks Gemma's three
+top-file recoveries over the other issues, but these are exactly its three
+changed top-file answers and no top-file change is harmful. A simple
+change flag would give the same ranking, so this split cannot establish
+that the gate distinguishes a good revision from a bad one.
+
+The full counterfactual branch set exposes that missing safety test without
+creating new independent issues. Across Mistral's 320 correlated file branches,
+there are 11 recoveries and 13 harms; the frozen paired gate would accept
+two recoveries and no harms. Across Gemma's branches there are seven
+recoveries and one harm; the gate would accept two recoveries and that
+harm. These are descriptive counterfactual counts, not a branch-level
+significance test. Together they locate the bottleneck more precisely:
+logits reveal uncertainty, while choosing a repairable source and retaining
+its benefit under a safe gate remain unresolved.
+
+
 
 % The earlier one-model Results draft is retained below, excluded from the
 % compiled manuscript, until the TEST section is finalized. Its substantive
@@ -2731,14 +2943,18 @@ one read, and an agent cannot search again after an unhelpful excerpt. Results
 may not transfer to web research, embodied agents, or long conversations.
 
 The five primary models are small, instruction-tuned, and quantized for local
-MLX inference. Their \TEST{} outcomes are pending. The 24B and 31B Q8 Windows
-HIP models extend the size range, with \FIT{} and \DEV{} results now available.
+MLX inference. Their \TEST{} outcomes are not part of this local AMD revision.
+The 24B and 31B Q8 Windows HIP models extend the size range and have completed
+the locked \TEST{} block.
 Model family, quantization, and backend change with size, so these results
 cannot isolate a scaling effect. Their initial \FIT{} accuracies of 72/90
 and 80/90 leave only 18 and 10 errors to repair, respectively; limited
 headroom makes a large absolute policy gain unlikely even if a diagnostic
-score ranks those errors well. Prospective large-model test outcomes and a task with
-more plausible source choices would improve external validity.
+score ranks those errors well. On the admitted \TEST{} issues, the corresponding
+initial accuracies are 52/64 and 57/64; the latter leaves only seven errors
+to repair. The one-decision Gemma gain disappears when its SymPy repository
+is omitted. A task with more plausible source choices would improve external
+validity.
 
 The proposed method was developed after patterns from the earlier selected-
 file experiment were visible. In addition, the all-candidate acquisition code
@@ -2747,8 +2963,10 @@ analysis plan specified $E_r-I$. We corrected that implementation after the
 expanded \DEV{} outcomes were available, using only the already fixed feature
 sets, ridge penalty, and sealed \FIT{} branches. The probability-mass result is
 retained as a sensitivity analysis. This timing means that even the corrected
-positive acquisition result is method-development evidence. Only the unopened
-\TEST{} split can confirm it.
+positive acquisition result is method-development evidence. The locked
+large-model \TEST{} block provides an independent check of the frozen
+composition, while the five-model primary \TEST{} block is not yet
+incorporated here.
 
 Matched neutral text controls prompt length and another chance to answer, but
 its semantics and fluency differ from source code. A real-minus-neutral gain
@@ -2778,11 +2996,17 @@ controller nevertheless remains at 199/290 correct, exactly the no-guidance
 baseline. The selected-policy intervals and component gains are development
 evidence, with an implementation correction disclosed for acquisition.
 
-The locked \TEST{} evaluation will determine whether those component signals
-replicate and whether their composition improves final decisions over no
-guidance and context-only control. A useful agent policy must pass that
-end-to-end test and its matched-neutral comparison. Error discrimination
-alone is not enough.
+The locked large-model \TEST{} evaluation strengthens the distinction:
+note-free action entropy ranks initial errors well, but the frozen complete
+policy gains no Mistral decisions and one Gemma decision on 64 issues each.
+The Gemma gain is information-specific yet uncertain, and adding action logits
+to the public-context source selector changes no final outcomes. An
+outcome-informed five-file oracle could repair eight Mistral and five Gemma
+initial errors, locating the bottleneck in selection and acceptance rather
+than the absence of potentially useful evidence. The primary
+five-model \TEST{} evaluation is not yet incorporated here. A useful agent policy must
+pass an end-to-end test and its matched-neutral comparison; error
+discrimination alone is not enough.
 
 \appendix
 
@@ -2790,10 +3014,9 @@ alone is not enough.
 
 \begin{table*}[h]
 \caption{Current experimental status. All expanded \FIT{} and \DEV{} blocks
-for the five smaller models are complete. The two Windows HIP models have
-completed \FIT{} and \DEV{}. The smaller-model policy and runtime are frozen, and
-outcome-blind \TEST{} collection has begun. No protected \TEST{} label or
-outcome appears in this draft.}
+for the five smaller models are complete. Both Windows HIP models have
+completed their separate locked \TEST{} evaluation. Smaller-model
+\TEST{} outcomes are outside this local AMD revision.}
 \label{tab:status}
 \centering
 \small
@@ -2807,23 +3030,25 @@ All-candidate \DEV{} & Five & Complete: 290 model--issue decisions & Method comp
 Windows HIP all-candidate \FIT{} & Two & Complete: 180 model--issue decisions & Separate large-model calibration and diagnostics \\
 Windows HIP all-candidate \DEV{} & Two & Complete: 116 model--issue decisions & Large-model method selection before TEST \\
 Windows HIP acquisition alignment & Two & FIT refit and DEV evaluation complete & Correctness target restored; mass target retained as sensitivity \\
-Windows HIP locked \TEST{} & Two & Policy and public inputs sealed; actor collection running; outcomes unopened & Prospective large-model evaluation \\
+Windows HIP locked \TEST{} & Two & Complete: 128 model--issue evaluations on 64 admitted issues & Prospective large-model evaluation \\
 Acquisition-target alignment & Five & Complete; no new inference & Restores the specified $E_r-I$ target; retains the mass proxy as sensitivity \\
 Cross-model selection freeze & Five & Complete & Fixes trigger, selector, gate, controls, and fail-closed actions \\
 Locked \TEST{} catalog & Five & Complete: 64 admitted, six pre-model failures & Accounts for all 70 primary issues without replacement \\
-Locked \TEST{} collection & Five & Initial states and global policy seal complete; branch collection running; outcomes unopened & One prospective evaluation under globally sealed actions \\
+Locked \TEST{} collection & Five & Outcomes tracked separately on the Mac; not incorporated here & One prospective evaluation under globally sealed actions \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 The main five-model tables contain every smaller-model development checkpoint.
-The Windows HIP extension now includes \FIT{} and \DEV{} results. The completed
-development tables select and explain the policy; they do not estimate its
-final performance.
+The Windows HIP extension now includes \FIT{}, \DEV{}, and locked \TEST{}
+results. Its development tables select and explain the policy; the separate
+test table estimates its final performance.
 The collection order prevents an early test outcome from changing a later
 action, and the six construction failures remain part of the benchmark
 accounting. The title-level conclusion remains conditional on the single
 locked \TEST{} evaluation.
+
+\input{amd_locked_test_tables.tex}
 
 \section{Earlier Four-Model Selected-File Study}
 \label{sec:earlier-fixed-source}
