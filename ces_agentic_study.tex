@@ -1366,6 +1366,60 @@ HIP & Gemma 31B & 57/64 & .792 & \best{.912} & .672 \\
 \end{tabular}
 \end{table*}
 
+\paragraph{Error triage at a fixed review budget.}
+AUROC describes all pairwise rankings, whereas a monitor must decide how many
+decisions to flag. Table~\ref{tab:amd-review-budget} gives a retrospective
+operating-point view for the two HIP checkpoints. At each stated budget we
+rank the 64 locked-test issues by a score measured before the initial choice
+and flag the highest-scoring issues. These budgets are descriptive; they were
+not DEV-selected thresholds, and a flag is not a corrected answer.
+
+\begin{table*}[t]
+\caption{Retrospective initial-error triage on the two HIP locked-test blocks.
+Each cell is \emph{errors caught / correct decisions flagged}; each model has
+64 issues. Nominal 10\%, 20\%, and 30\% review budgets correspond to 7, 13,
+and 20 flags after rounding up. Action entropy is note-free. Inverse maximum
+probability and inverse top-two margin use the same five-action distribution
+and therefore require no additional scoring passes beyond that distribution.
+The public-context score is the FIT-trained context-only model. CES-U uses the
+FIT entropy reference; Mistral has 60 scoreable notes, with four unscoreable
+issues ranked below finite scores while remaining in the 64-issue denominator.
+No TEST score was refitted and no human correction is assumed.}
+\label{tab:amd-review-budget}
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{llrrr}
+\toprule
+Model & Pre-decision risk score & 7 flags & 13 flags & 20 flags \\
+\midrule
+Mistral 24B & Action entropy & 3 / 4 & 7 / 6 & 9 / 11 \\
+& $1-\max p(a)$ & 5 / 2 & 8 / 5 & 8 / 12 \\
+& $1-$(top-two margin) & 5 / 2 & 7 / 6 & 8 / 12 \\
+& CES-U & 3 / 4 & 5 / 8 & 7 / 13 \\
+& Public context & 4 / 3 & 4 / 9 & 5 / 15 \\
+\addlinespace
+Gemma 31B & Action entropy & 4 / 3 & 6 / 7 & 6 / 14 \\
+& $1-\max p(a)$ & 2 / 5 & 4 / 9 & 6 / 14 \\
+& $1-$(top-two margin) & 2 / 5 & 4 / 9 & 5 / 15 \\
+& CES-U & 1 / 6 & 2 / 11 & 5 / 15 \\
+& Public context & 1 / 6 & 2 / 11 & 4 / 16 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+At 13 flags per model, action entropy finds 13 of the 19 initial errors across
+the two model--issue blocks (68\% error recall). Half of its 26 alerts point
+to errors, compared with a 19/128 (15\%) initial-error prevalence. Random
+selection at the same count would find 3.9 errors in expectation. The two
+models share the same issues, so 19 is a count of model--issue errors, not 19
+independent problems. Entropy is not uniformly best at a fixed budget:
+inverse maximum probability finds eight Mistral errors to entropy's seven at
+13 flags, whereas entropy finds six Gemma errors to inverse maximum
+probability's four. The defensible operational result is that the bounded
+action distribution provides useful error triage; the choice of scalar score
+and a deployable threshold require separate calibration.
+
 \begin{table*}[t]
 \caption{One shared controller recipe on all seven checkpoints. The trigger is
 note-free action entropy, the source selector combines public context and
