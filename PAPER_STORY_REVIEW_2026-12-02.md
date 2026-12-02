@@ -2,6 +2,11 @@
 
 This is a local editorial and study-design review of the combined seven-model manuscript. It does not change any frozen LCPL result or authorize a new formal run.
 
+The local manuscript revision now opens Results with the three locked-TEST
+answers and keeps the policy-freeze explanation immediately before the
+seven-model tables. Detailed FIT and DEV findings have moved to the appendix;
+their positive component results remain visible there with their limitations.
+
 ## The defensible result now
 
 The central result is a separation of three targets: initial decision error, benefit from a particular observation, and whether to accept a revision. On the common 64-issue locked LCPL test, note-free action entropy beats CES-U and the public-context error model on all seven served checkpoints. The equal-model AUROCs are 0.809, 0.583, and 0.626, respectively. These are descriptive means over correlated models on the same issues. The shared reading controller moves 336/448 initial correct decisions to 337/448 final correct decisions, with six recoveries and five harms; real evidence exceeds matched neutral text by two decisions. This is a diagnostic finding and a negative intervention finding under one five-file, one-read protocol.
@@ -18,7 +23,7 @@ The current shared policy is a no-refit harmonized analysis: its exact compositi
 4. **Could public issue difficulty explain the signal?** Keep the context-only baseline. On a new harness, compare against prompt length, step count, repository, and simple confidence or margin scores under the same prediction time.
 5. **How prospective is the result?** Do not tune a new intervention on opened LCPL TEST labels or call a post-hoc route a held-out win.
 
-ICML 2027 explicitly recognizes rigorous [Negative Results](https://icml.cc/Conferences/2027/ContributionTypes) and [Datasets, Evaluations, and Benchmarks](https://icml.cc/Conferences/2027/ContributionTypes) as contribution types. The latter fits best if the paper's primary contribution remains the staged evaluation and the measured gap between diagnosis and control. A strong negative-results paper would need to show that the failure is broad and informative, rather than one weak controller on one task. The [2027 call](https://icml.cc/Conferences/2027/CallForPapers) limits the main text to eight pages and requires an AI disclosure statement; the present compiled draft is 38 pages including appendices and needs a separate main-text compression pass before submission.
+ICML 2027 explicitly recognizes rigorous [Negative Results](https://icml.cc/Conferences/2027/ContributionTypes) and [Datasets, Evaluations, and Benchmarks](https://icml.cc/Conferences/2027/ContributionTypes) as contribution types. The latter fits best if the paper's primary contribution remains the staged evaluation and the measured gap between diagnosis and control. A strong negative-results paper would need to show that the failure is broad and informative, rather than one weak controller on one task. The [2027 call](https://icml.cc/Conferences/2027/CallForPapers) limits the main text to eight pages and requires an AI disclosure statement; the present compiled draft is 37 pages including appendices and needs a separate main-text compression pass before submission.
 
 ## Only two AMD models in the next experiment
 

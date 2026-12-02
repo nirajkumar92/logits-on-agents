@@ -1219,124 +1219,1012 @@ table is retained in Appendix~\ref{sec:equal-budget}.
 \section{Results}
 \label{sec:results}
 
-\subsection{Reading guide: FIT calibrates, DEV selects, TEST evaluates}
+\subsection{Reading guide: TEST determines the result}
 
-The three splits answer different questions, and we keep them separate in
-this section. For each model, the 90 \FIT{} issues construct its CES reference,
-fit the ridge coefficients, and supply the finite threshold grid. Those data
-are used to define methods; they are not used to claim that an agent improved.
-The complete calibration definitions and sample-size checks appear in
-Sections~\ref{sec:controller} and~\ref{sec:experiments}, with numerical
-reference and stability diagnostics in Appendices~\ref{sec:ces-variants}
-and~\ref{sec:calibration-size}.
+The 90 \FIT{} issues per model define references, coefficients, and threshold
+grids; \DEV{} chooses among those rules. We report the locked \TEST{} outcomes
+first because they determine whether any method actually improves decisions.
+The detailed \FIT{} and \DEV{} analyses, including promising components that
+did not reproduce, appear in Appendix~\ref{sec:dev-details} and
+Appendix~\ref{sec:amd-fit-dev}. They are method-development evidence.
 
-We first report \DEV{} because it explains why the policy was chosen. Each of
-the five primary models is evaluated on the same 58 development issues,
-giving 290 model--issue decisions, 1,450 matched candidate pairs, and 2,900
-post-inspection continuations. The models make 199 initial decisions correctly
-(68.6\%). \DEV{} is held out from \FIT{}, but it still has a selection role;
-its selected-policy intervals are therefore descriptive rather than
-selection-adjusted.
-
-We then report the locked \TEST{} result. Six of the 70 intended issues fail
+Six of the 70 intended \TEST{} issues fail
 the public rank cap before any model is run and are recorded as construction
 failures without replacement. The remaining 64 issues are shared by all seven
 models. The five-model MLX block contains 320 model--issue decisions and the
 two-model HIP block contains 128; together they supply 2,240 candidate-file
 branches and 4,480 real or neutral continuations. Every admitted issue remains
 in every policy denominator. The models make 336 of 448 initial decisions
-correctly. Thus \FIT{} defines each score, \DEV{} supplies model-specific
-thresholds and fitted components, and \TEST{} evaluates them without refitting.
+correctly. We apply the calibrated rules to these records without refitting.
 
-\subsection{DEV overview: useful components, flat complete policy}
+\subsection{Locked TEST: the three questions}
 
-Table~\ref{tab:dev-results-map} states the development result in plain
-language before the detailed comparisons. The central distinction is between
-predicting an error and improving the agent. Action logits do the first well;
-some acquisition and acceptance components are promising; the complete policy
-does not yet improve accuracy.
+Table~\ref{tab:three-question-results} answers the questions in the
+Introduction before presenting component analyses. The strongest result
+concerns diagnosis. Source choice and revision acceptance remain unresolved
+as control problems.
 
 \begin{table*}[t]
-\caption{What the completed five-model \DEV{} experiment shows. Counts are
-paired changes over 290 model--issue decisions. $\Delta I$ is the change from
-no guidance; $\Delta P$ is the real-evidence result minus the token-matched
-neutral result. Component rows inspect every issue or use a common batch
-budget and are not complete deployment policies.}
-\label{tab:dev-results-map}
+\caption{The three answers on locked \TEST{}. Component rows do not share an
+intervention schedule and their effects cannot be added. The seven-model
+shared policy is a no-refit harmonized sensitivity: its exact recipe was
+frozen for HIP, then applied to the already sealed MLX records.}
+\label{tab:three-question-results}
 \centering
 \small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{0.21\textwidth}p{0.47\textwidth}p{0.20\textwidth}@{}}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.68\textwidth}@{}}
 \toprule
-Question & Five-model development result & Interpretation \\
+Question & Locked \TEST{} result \\
 \midrule
-Can logits identify an initial error? & Note-free action entropy has macro
-AUROC .783; canonical CES has .528. & Strong diagnostic signal in action
-logits, not in CES. \\
-Which issues should be inspected? & At a common 15-read-per-model budget,
-decision-note influence gives $\Delta I=+6$ and $\Delta P=+6$. The deployable
-MLX-selected trigger is emitted-token NLL, with $+1/+1$ on 48 reads. & Ranking value
-does not guarantee a transferable threshold. \\
-Which file should be inspected? & The correctness-trained context-plus-logit
-selector gives $+12/+7$, compared with $+4/0$ for context alone. & Promising
-incremental value, but the target alignment was corrected after \DEV{} was
-visible; locked \TEST{} does not reproduce it. \\
-Should the revised answer be used? & The selected real--neutral logit gate
-gives $+9/+5$, with 12 recoveries and three harms. & Positive total effect;
-the evidence-specific interval still includes zero. \\
-Does the complete controller help? & The logit-only policy inspects 48 cases,
-accepts 32 revisions, and remains at 199/290 correct: $\Delta I=0$ and
-$\Delta P=+1$. & No end-to-end improvement on \DEV{}. \\
+1. Is the initial choice wrong? & Note-free action entropy has mean error
+AUROC .809 across seven checkpoints, versus .583 for CES-U and .626 for public
+context; it leads both on every model. \textbf{Strong diagnostic signal for
+this bounded decision.} \\
+2. Should the agent read, and which file? & With trigger and acceptance gate
+held fixed, adding action logits to public-context source choice adds one
+correct decision across 448 model--issue evaluations. \textbf{No reliable
+source-selection gain.} \\
+3. Should the revision be kept? & The gate-only MLX component loses three
+decisions on 320 evaluations; the HIP top-file gate gains zero and one. Under
+the full shared policy, real evidence exceeds matched neutral text by two
+decisions
+across 448 evaluations. \textbf{No consistent acceptance gain.} \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+The complete shared controller repairs six errors, harms five correct
+decisions, and moves from 336/448 to 337/448. Its real-evidence result is two
+decisions above the matched-neutral continuation. These totals are reported
+separately from the three component questions because their effects cannot
+be added together. Tables~\ref{tab:joint-test-diagnostic} and
+\ref{tab:joint-test-policy} give the per-model locked outcomes.
+
+\subsection{Policy selection and cross-platform comparison}
+
+The two compute platforms originally made their \DEV{} choices independently.
+The prospective MLX composition used emitted-token NLL as its trigger,
+action logits as its source selector, and a paired logit gate. The HIP study
+instead froze a note-free action-entropy trigger, a context-plus-action-logit
+source selector, and the same paired evidence-contrast gate. Comparing those
+two recipes as though they were one intervention would be misleading.
+
+We therefore use the HIP recipe for the headline cross-platform comparison:
+note-free action entropy decides whether to inspect, the FIT-fitted
+context-plus-action-logit model selects one file, and the paired
+real-versus-neutral logit model decides whether to keep the revision. The
+formula is identical for all seven checkpoints. Numerical thresholds and
+coefficients remain model-specific, as required by calibration; if \DEV{}
+found no admissible action-entropy threshold, the model performs no read. The
+public-context ablation changes only the source selector while holding the
+trigger and gate fixed.
+
+This harmonization has an important evidential boundary. The recipe was
+sealed before HIP \TEST{}, but it was not the originally selected MLX
+composition. Applying it to the already sealed MLX records is therefore a
+no-refit cross-platform sensitivity, not a second prospective Mac test. We
+retain the original prospective MLX policy result for protocol transparency,
+but it is not mixed into the shared-policy headline numbers.
+
+The locked collection followed this freeze. Of the 70 primary \TEST{}
+issues, 64 satisfy the rank-matched candidate-set requirements before any
+model is run. Six fail the prespecified public-retrieval rank cap. They remain
+reported as construction failures and are neither replaced by reserve issues
+nor removed after observing model behavior. For every admitted issue, the
+harness first saved the initial state for all five models, then sealed every
+trigger and source-selection schedule, and only afterward generated the real
+and token-matched neutral branches. Protected correct-file labels are opened
+only after branch collection is complete. Before label opening, an
+outcome-blind integrity check re-extracted every source excerpt and verified 320 initial
+records, 320 policies, 320 branch bundles, 1,600 candidate branches, and
+16,000 rotation-scoring records. It found no missing pair or partial branch.
+The analysis implementation and software versions were then sealed; the
+protected evaluator was run once.
+
+The evaluation asks the same three questions on each platform. Does the shared
+composition improve on no guidance? Is any gain larger for real evidence than
+for matched neutral text? And, with trigger and gate fixed, does adding action
+logits to the public-context source selector change final correctness? The
+answer is not allowed to rely on AUROC or on a favorable component table when
+the complete policy is flat.
+
+\subsection{Seven-model diagnostic and complete-policy outcomes}
+\label{sec:joint-test}
+
+The common result is easy to state. Note-free action entropy is a strong error
+score on both backends, but the shared controller produces only a one-decision
+gain over 448 model--issue evaluations. Tables~\ref{tab:joint-test-diagnostic}
+and~\ref{tab:joint-test-policy} put the two platforms under the same
+definitions and denominators.
+
+\begin{table*}[t]
+\caption{Initial-error ranking on the common locked \TEST{} issues. Every row
+has 64 issues. CES-U uses the model-specific \FIT{} entropy reference; Mistral
+24B has 60 scoreable decision notes, while the policy denominator remains 64.
+Action entropy is computed before the free-form note. Context uses only public
+issue and candidate-menu features. The final row is an equal-model descriptive
+mean, not a pooled significance test. Bold marks the largest AUROC in each row.}
+\label{tab:joint-test-diagnostic}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Backend & Model & Initial & CES-U & Action $H$ & Context \\
+\midrule
+MLX & Gemma 3 1B & 29/64 & .411 & \best{.748} & .710 \\
+MLX & Gemma 2 2B & 44/64 & .490 & \best{.774} & .530 \\
+MLX & Gemma 3 4B & 47/64 & .583 & \best{.748} & .683 \\
+MLX & Ministral 3B & 53/64 & .590 & \best{.820} & .554 \\
+MLX & Mistral 7B & 54/64 & .487 & \best{.780} & .593 \\
+HIP & Mistral 24B & 52/64 & .731 & \best{.881} & .638 \\
+HIP & Gemma 31B & 57/64 & .792 & \best{.912} & .672 \\
+\midrule
+\multicolumn{2}{l}{Equal-model mean} & 336/448 & .583 & \best{.809} & .626 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{One shared controller recipe on all seven checkpoints. The trigger is
+note-free action entropy, the source selector combines public context and
+action logits, and the gate is the paired evidence-contrast model. ``Reads/
+used'' counts inspected cases and retained revisions. $\Delta I$ is the change
+from no guidance; $\Delta P$ is the real-evidence result minus the same schedule
+with token-matched neutral text. ``Context final'' replaces only the source
+selector with public context. The total is descriptive because the exact
+composition was harmonized after the MLX test was sealed.}
+\label{tab:joint-test-policy}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Backend & Model & Initial & Reads/used & Rec./harm & Final & $\Delta I$ & Neutral & $\Delta P$ & Context final \\
+\midrule
+MLX & Gemma 3 1B & 29 & 27/8 & 2/2 & 29 & 0 & 28 & $+1$ & 29 \\
+MLX & Gemma 2 2B & 44 & 0/0 & 0/0 & 44 & 0 & 44 & 0 & 44 \\
+MLX & Gemma 3 4B & 47 & 0/0 & 0/0 & 47 & 0 & 47 & 0 & 47 \\
+MLX & Ministral 3B & 53 & 12/9 & 3/0 & 56 & $+3$ & 56 & 0 & 55 \\
+MLX & Mistral 7B & 54 & 18/8 & 0/3 & 51 & $-3$ & 51 & 0 & 51 \\
+HIP & Mistral 24B & 52 & 12/4 & 0/0 & 52 & 0 & 52 & 0 & 52 \\
+HIP & Gemma 31B & 57 & 18/13 & 1/0 & 58 & $+1$ & 57 & $+1$ & 58 \\
+\midrule
+\multicolumn{2}{l}{All model--issue evaluations} & 336 & 87/42 & 6/5 & 337 & $+1$ & 335 & $+2$ & 336 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Action entropy exceeds CES-U on every checkpoint. Its equal-model AUROC is
+.809, compared with .583 for CES-U and .626 for public context. This is the
+most stable positive result in the study. It is also only a diagnostic result.
+The shared policy repairs six errors and harms five initially correct answers,
+ending at 337/448 instead of 336/448. Real evidence is two decisions better
+than matched neutral text. With the trigger and gate held fixed, adding action
+logits to the public-context source selector changes one final decision.
+
+We do not attach a pooled confirmatory interval to the 448-row total. The same
+64 issues recur across models, calibration remains model-specific, and the
+shared recipe was not the original prospective MLX composition. Platform-
+specific paired intervals and repository sensitivity appear below. The total
+is useful because it answers the practical question with one policy:
+the observed gain is one decision, not a robust improvement.
+
+\subsection{TEST question 1: error diagnosis on MLX}
+\label{sec:mac-test}
+
+The five MLX models begin with 227 of 320 correct file choices. Under the
+shared recipe they read 57 cases and retain 25 revisions. Five recoveries are
+exactly offset by five harms, so the block remains at 227/320. Real evidence
+finishes one decision above matched neutral text. Replacing the combined
+source selector with public context lowers the final count by one, from 227
+to 226. The equal-model uplift is 0.00 percentage points with a repository-
+stratified 95\% interval of [$-1.56$, 1.56]. The real-minus-neutral effect is
+0.31 points [0.00, 0.94]. These intervals describe a harmonized sensitivity,
+not the originally selected prospective MLX composition.
+
+\begin{table*}[t]
+\caption{Initial-error prediction on locked \TEST{}. Each model has the same
+64 issues. AUROC asks whether a score ranks an incorrect initial file choice
+above a correct one; average precision (AP) also reflects each model's error
+rate. Action entropy is measured before the free-form decision note. Context
+uses only public issue and candidate-file features. Bold marks the largest
+AUROC and AP in each row.}
+\label{tab:test-error-diagnosis}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{CES} & \multicolumn{2}{c}{Action entropy} &
+\multicolumn{2}{c}{Context} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Model & Initial & AUROC & AP & AUROC & AP & AUROC & AP \\
+\midrule
+Gemma 3 1B & 29/64 & .411 & .517 & \best{.748} & \best{.810} & .710 & .761 \\
+Gemma 2 2B & 44/64 & .490 & .352 & \best{.774} & \best{.536} & .530 & .371 \\
+Gemma 3 4B & 47/64 & .583 & .342 & \best{.748} & \best{.489} & .683 & .402 \\
+Ministral 3B & 53/64 & .590 & .219 & \best{.820} & \best{.546} & .554 & .210 \\
+Mistral 7B & 54/64 & .487 & .157 & \best{.780} & \best{.302} & .593 & .289 \\
+\midrule
+Equal-model mean & 227/320 & .512 & .318 & \best{.774} & \best{.537} & .614 & .406 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:test-error-diagnosis} reproduces the clearest development
+finding. Action entropy exceeds CES on every checkpoint, with mean AUROC .774
+instead of .512. It also exceeds the context model's .614. A learned
+logit-only reliability model reaches AUROC .721 and AP .550; combining context
+and logits reaches .737 and .566. These are useful warning signals. They do
+not yet say that an inspected file will repair the error.
+
+\begin{table*}[t]
+\caption{The shared controller recipe on the five-model MLX locked \TEST{}.
+``Reads/used'' counts opened files and revisions accepted by the post-read
+gate. $\Delta I$ is the change from the initial answer; $\Delta P$ is the
+real-evidence result minus token-matched neutral. The last column holds the
+trigger and gate fixed and replaces only the combined source selector with
+public context. All admitted cases remain in the denominator.}
+\label{tab:test-complete-policy}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Initial & Reads/used & Rec./harm & Final & $\Delta I$ & $\Delta P$ & Context final \\
+\midrule
+Gemma 3 1B & 29/64 & 27/8 & 2/2 & 29/64 & 0 & $+1$ & 29/64 \\
+Gemma 2 2B & 44/64 & 0/0 & 0/0 & 44/64 & 0 & 0 & 44/64 \\
+Gemma 3 4B & 47/64 & 0/0 & 0/0 & 47/64 & 0 & 0 & 47/64 \\
+Ministral 3B & 53/64 & 12/9 & 3/0 & 56/64 & $+3$ & 0 & 55/64 \\
+Mistral 7B & 54/64 & 18/8 & 0/3 & 51/64 & $-3$ & 0 & 51/64 \\
+\midrule
+All models & 227/320 & 57/25 & 5/5 & 227/320 & 0 & $+1$ & 226/320 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The shared policy's equal-model uplift is 0.00 percentage points, with a
+repository-stratified 95\% interval of [$-1.56$, 1.56]. Its real-minus-neutral
+effect is 0.31 points [0.00, 0.94]. Relative to the same policy with the
+public-context source selector, it is also 0.31 points [0.00, 0.94]. The
+one-decision source difference comes from one discordant Ministral issue; its
+two-sided paired randomization $p$-value is 1.0. Three
+Ministral recoveries are offset by two Gemma~3~1B harms and three Mistral~7B
+harms elsewhere in the block.
 
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
-  group style={group size=2 by 1,horizontal sep=1.2cm},
-  width=0.45\textwidth,height=5.2cm,
+  group style={group size=2 by 1,horizontal sep=1.1cm},
+  width=0.45\textwidth,height=5.5cm,
   ybar,
+  symbolic x coords={G3-1B,G2-2B,G3-4B,Min-3B,M7B,M24B,G31B},xtick=data,
   tick label style={font=\scriptsize},
-  label style={font=\small},
-  title style={font=\small\bfseries},
-  legend style={font=\scriptsize,draw=none,at={(0.5,-0.24)},anchor=north,
-    legend columns=2}]
+  x tick label style={rotate=18,anchor=east},
+  label style={font=\small},title style={font=\small\bfseries},
+  legend style={font=\scriptsize,draw=none,at={(0.5,-0.28)},anchor=north}]
 \nextgroupplot[
-  title={Initial-error discrimination},
-  ylabel={AUROC},ymin=.4,ymax=.95,
-  symbolic x coords={G3-1B,G2-2B,G3-4B,Min-3B,M7B},
-  xtick=data]
+  title={Predicting an initial error},ylabel={AUROC},ymin=.35,ymax=.9,
+  legend columns=3]
 \addplot[fill=gray!45,draw=gray!70] coordinates
-  {(G3-1B,.463) (G2-2B,.596) (G3-4B,.585) (Min-3B,.508) (M7B,.485)};
+  {(G3-1B,.411) (G2-2B,.490) (G3-4B,.583) (Min-3B,.590) (M7B,.487) (M24B,.731) (G31B,.792)};
 \addplot[fill=blue!55,draw=blue!75!black] coordinates
-  {(G3-1B,.677) (G2-2B,.854) (G3-4B,.773) (Min-3B,.844) (M7B,.768)};
-\legend{CES-U,Action entropy}
-\nextgroupplot[
-  title={Where the DEV gains occur},
-  ylabel={Net decisions (of 290)},ymin=-1,ymax=13,
-  symbolic x coords={Acquire,Accept,Policy},xtick=data,
-  ytick={0,3,6,9,12}]
-\addplot[fill=green!55,draw=green!50!black] coordinates
-  {(Acquire,12) (Accept,9) (Policy,0)};
+  {(G3-1B,.748) (G2-2B,.774) (G3-4B,.748) (Min-3B,.820) (M7B,.780) (M24B,.881) (G31B,.912)};
 \addplot[fill=orange!65,draw=orange!80!black] coordinates
-  {(Acquire,7) (Accept,5) (Policy,1)};
+  {(G3-1B,.710) (G2-2B,.530) (G3-4B,.683) (Min-3B,.554) (M7B,.593) (M24B,.638) (G31B,.672)};
+\legend{CES,Action H,Context}
+\nextgroupplot[
+  title={What the complete policy changed},ylabel={decisions (of 64)},
+  ymin=-3.5,ymax=3.5,ytick={-3,-2,-1,0,1,2,3},legend columns=2]
+\addplot[fill=green!55,draw=green!50!black] coordinates
+  {(G3-1B,0) (G2-2B,0) (G3-4B,0) (Min-3B,3) (M7B,-3) (M24B,0) (G31B,1)};
+\addplot[fill=purple!45,draw=purple!70!black] coordinates
+  {(G3-1B,1) (G2-2B,0) (G3-4B,0) (Min-3B,0) (M7B,0) (M24B,0) (G31B,1)};
+\addplot[black,dashed,sharp plot] coordinates
+  {(G3-1B,0) (G31B,0)};
 \legend{$\Delta I$,$\Delta P$}
 \end{groupplot}
 \end{tikzpicture}
-\caption{The two central findings. Left: action entropy before the decision
-note separates initial errors much better than CES on every checkpoint. Right:
-positive results occur in component tests---the context-plus-logit source
-selector and the selected post-read gate---but disappear when the frozen
-trigger, selector, and gate are composed. Acquisition and acceptance inspect
-all 290 cases in their component tests; the full policy inspects 48. The bar
-heights therefore locate the signal and should not be read as equal-cost
-deployment comparisons.}
-\label{fig:dev-headline}
+\caption{Seven-checkpoint locked \TEST{} headline. Action entropy consistently
+outperforms CES-U and public context for initial-error ranking (left). Under
+the shared policy (right), gains and harms largely cancel: the total is one
+decision above no guidance, and real evidence is two decisions above matched
+neutral text.}
+\label{fig:test-headline}
 \end{figure*}
 
-\subsection{DEV stage 1: predicting an initial error}
+\subsection{TEST questions 2 and 3: MLX components and policy}
+
+Table~\ref{tab:test-components} opens the complete policy into the same three
+questions used on development. A component row deliberately holds the other
+stages fixed. It is therefore a mechanism check, not another policy from
+which to choose after seeing test outcomes.
+
+\begin{table*}[t]
+\caption{Five-model MLX component checks for the shared policy over all 320
+model--issue decisions. The trigger-only row opens the initial top-ranked file
+and always uses the revision. The source-only row inspects the combined
+context-plus-action-logit selector's file on every issue and always uses the
+revision. The gate-only row always opens the initial top-ranked file.}
+\label{tab:test-components}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Reads & Used & Final & $\Delta I$ & $\Delta P$ & Rec./harm \\
+\midrule
+No guidance & 0 & 0 & 227/320 & 0 & 0 & 0/0 \\
+Action-entropy trigger only & 57 & 57 & 229/320 & $+2$ & $+1$ & 11/9 \\
+Context-plus-logit source only & 320 & 320 & 223/320 & $-4$ & $+2$ & 24/28 \\
+Paired logit gate only & 320 & 148 & 224/320 & $-3$ & $-1$ & 9/12 \\
+\addlinespace
+Shared complete policy & 57 & 25 & 227/320 & 0 & $+1$ & 5/5 \\
+Public-context source, same trigger/gate & 57 & 27 & 226/320 & $-1$ & 0 & 5/6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+No component supplies a stable agent gain. The action-entropy trigger alone
+adds two decisions, 0.63 percentage points with interval [$-1.88$, 3.13].
+Always using the combined selector's revision loses four decisions
+[$-5.00$, 2.81] points, and the paired gate alone loses three
+[$-3.13$, 1.25] points. Their composition is flat. With trigger and gate
+fixed, the combined source finishes one decision above public context, but
+that difference comes from one issue and has paired randomization $p=1.0$.
+
+For protocol transparency, the originally selected prospective MLX policy is
+also flat: it reads 48 cases, accepts 28 revisions, repairs two errors, harms
+two correct answers, and finishes at 227/320. Its real-evidence result is one
+decision below neutral text. Thus neither the original prospective recipe nor
+the harmonized recipe establishes an intervention gain; the latter is used in
+the cross-platform table solely because it applies the same controller to all
+seven checkpoints.
+
+\subsection{Why question 1 does not settle questions 2 and 3}
+
+Among the 93 initial errors, the file chosen by the shared context-plus-logit
+selector repairs 24. At least one of the five recorded real excerpts repairs
+36 errors, so source choice and revision control leave substantial headroom.
+However, 38 errors are also repaired by at least one neutral continuation.
+Another model call can therefore help even without repository content.
+
+\begin{table*}[t]
+\caption{Repairability among initially wrong decisions. ``Selected'' counts
+errors repaired by the shared context-plus-action-logit selector;
+``any real'' and ``any neutral'' are evaluator-informed best-of-five ceilings,
+not deployable policies. The final three columns give AUROC for ranking whether
+the selected real branch repairs the error. Their denominators are the errors
+in the second column, so small-model differences should be read cautiously.}
+\label{tab:test-repairability}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Errors & Selected & Any real & Any neutral & Action H & Logit ridge & Context + logits \\
+\midrule
+Gemma 3 1B & 35 & 10 & 15 & 18 & .560 & \best{.704} & .636 \\
+Gemma 2 2B & 20 & 4 & 4 & 5 & .141 & \best{.969} & .859 \\
+Gemma 3 4B & 17 & 3 & 7 & 6 & .452 & \best{.738} & \best{.738} \\
+Ministral 3B & 11 & 5 & 7 & 8 & .400 & \best{.533} & .367 \\
+Mistral 7B & 10 & 2 & 3 & 1 & .125 & .563 & \best{.938} \\
+\midrule
+Total / equal-model mean & 93 & 24 & 36 & 38 & .336 & .701 & \best{.708} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+This table resolves an apparent contradiction. Raw action entropy is a strong
+error detector, but among errors its mean repairability AUROC is only .336.
+It often identifies a wrong decision for which the selected file is not
+useful. A learned logit reliability score reaches .701, and adding public
+context reaches .708, compared with .443 for context alone. This descriptive
+result suggests that learned logits contain information about actionability,
+but the frozen threshold and gate did not convert that ranking into higher
+final accuracy.
+
+Across all 1,600 real branches, there are 114 error-repairing branches and
+146 branches that break an initially correct decision. The neutral branches
+contain 119 repairs and 183 harms. We do not treat those branches as 1,600
+independent observations: all five branches from an issue share the same
+initial state, and the bootstrap resamples issues within repositories. At the
+issue level, 36 of 93 initial errors have at least one repairing real branch,
+while 45 of 227 initially correct decisions have at least one harmful real
+branch.
+
+An evaluator-informed oracle that opens whichever real branch is known to
+repair an error would reach 263/320, a gain of 36 with no harms. It is labeled
+nondeployable because it uses the protected answer to choose both the source
+and whether to retain the initial decision. Its large gain shows that the
+recorded branches contain useful opportunities; it does not show that any
+tested score can identify them online.
+
+Finally, a changed answer is not automatically a better answer. On the
+initial top-ranked branches, the decision changes 70 times: 24 changes are
+correct and 46 are incorrect. Ministral is the one special case in which all
+five observed changes are correct. We therefore do not interpret a strong
+post-read ranking on that model as a general acceptance mechanism unless it
+also distinguishes beneficial from harmful changes elsewhere.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1,horizontal sep=1.1cm},
+  width=0.45\textwidth,height=5.5cm,
+  ybar,
+  symbolic x coords={G3-1B,G2-2B,G3-4B,Min-3B,M7B},xtick=data,
+  tick label style={font=\scriptsize},
+  x tick label style={rotate=18,anchor=east},
+  label style={font=\small},title style={font=\small\bfseries},
+  legend style={font=\scriptsize,draw=none,at={(0.5,-0.28)},anchor=north}]
+\nextgroupplot[
+  title={Among errors: predicting repairability},ylabel={AUROC},
+  ymin=0,ymax=1.05,legend columns=3]
+\addplot[fill=blue!55,draw=blue!75!black] coordinates
+  {(G3-1B,.560) (G2-2B,.141) (G3-4B,.452) (Min-3B,.400) (M7B,.125)};
+\addplot[fill=green!55,draw=green!50!black] coordinates
+  {(G3-1B,.704) (G2-2B,.969) (G3-4B,.738) (Min-3B,.533) (M7B,.563)};
+\addplot[fill=orange!65,draw=orange!80!black] coordinates
+  {(G3-1B,.636) (G2-2B,.859) (G3-4B,.738) (Min-3B,.367) (M7B,.938)};
+\legend{Action H,Logit ridge,Context + logits}
+\nextgroupplot[
+  title={How many initial errors can be repaired?},ylabel={errors},
+  ymin=0,ymax=20,ytick={0,5,10,15,20},legend columns=3]
+\addplot[fill=blue!55,draw=blue!75!black] coordinates
+  {(G3-1B,10) (G2-2B,4) (G3-4B,3) (Min-3B,5) (M7B,2)};
+\addplot[fill=green!55,draw=green!50!black] coordinates
+  {(G3-1B,15) (G2-2B,4) (G3-4B,7) (Min-3B,7) (M7B,3)};
+\addplot[fill=gray!45,draw=gray!70] coordinates
+  {(G3-1B,18) (G2-2B,5) (G3-4B,6) (Min-3B,8) (M7B,1)};
+\legend{Selected real,Any real,Any neutral}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Why error prediction is not enough. Among initially wrong decisions,
+raw action entropy is weak at identifying which selected file will repair the
+answer, while learned logits are more informative (left). The best-of-five
+bars on the right are evaluator-informed ceilings: they show available
+headroom, not a deployable source selector.}
+\label{fig:test-diagnostics}
+\end{figure*}
+
+Leaving out one repository at a time does not change the end-to-end
+conclusion. Complete-policy uplift ranges from $-0.78$ to $+0.36$ percentage
+points; the real-minus-neutral effect ranges from $-0.39$ to 0.00. The
+independent recomputation, which reads the sealed raw records without the main
+analysis loader or feature extractor, reproduces every frozen policy decision
+and count exactly.
+
+\subsection{HIP TEST: the same three questions at larger scale}
+\label{sec:amd-test}
+
+The 70 reserved issues yield the same 64 admitted public menus used by the
+MLX cohort; the six source or menu construction failures occur before any
+model call and are neither replaced nor filtered using outcomes. Both HIP
+models complete all 64 admitted issues, with a real and an exactly token-
+matched neutral continuation for each of five candidate files. Before opening
+the separate private answer archive, the AMD integrity check verifies 128 complete issue
+records, 640 file branches, 3,200 label rotations, unchanged source trees,
+and the pre-test method freeze. A second scoring path then recomputes every
+binary outcome and correct-file probability from the sealed decisions.
+
+Table~\ref{tab:amd-test-components} uses the same component definitions as
+the MLX analysis. Note-free action entropy ranks initial errors with AUROC
+.881 for Mistral and .912 for Gemma. CES-U is lower: .731 on 60 scoreable
+Mistral notes and .792 on all 64 Gemma notes. The four unscoreable Mistral
+notes remain in every policy denominator. Applying the \DEV{}-frozen
+action-entropy thresholds inspects 12 Mistral and 18 Gemma issues. With the
+initial top-ranked file and unconditional acceptance, it repairs two Gemma
+answers and no Mistral answers. That is a trigger component, not the complete
+policy.
+
+\begin{table*}[t]
+\caption{HIP \TEST{} component checks on 64 admitted issues per model. Source
+rows read one file on every issue and always use the revision. The gate row
+also reads every issue but fixes the initial top-ranked file. The trigger row
+fixes that same file and always accepts when triggered. Component effects
+cannot be added to obtain a policy effect.}
+\label{tab:amd-test-components}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{0.54\textwidth}cc}
+\toprule
+Quantity or fixed component & Mistral 24B Q8 & Gemma 31B Q8 \\
+\midrule
+Initial decision correct & 52/64 & 57/64 \\
+Initial-error AUROC: CES-U (scoreable notes) & .731 (60) & .792 (64) \\
+Initial-error AUROC: note-free action entropy & .881 (64) & .912 (64) \\
+Action-entropy trigger: reads; correct after top-file revision & 12; 52/64 & 18; 59/64 \\
+Always inspect, public-context file selector: correct & 56/64 & 60/64 \\
+Always inspect, context-plus-action-logit selector: correct & 57/64 & 60/64 \\
+Always inspect initial top file, paired acceptance gate: correct & 52/64 & 58/64 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The combined source selector adds one Mistral answer over public context under
+the always-inspect diagnostic (57 versus 56), while both Gemma selectors yield
+60. The selector is trained on change in answer correctness, not on predicting
+the benchmark patch file. This distinction matters for Gemma: the combined
+selector chooses the benchmark file on 26 issues versus 48 for public context,
+despite identical final-answer counts. Real evidence beats the matched neutral
+branch by three decisions for either Gemma selector. Source choice and final-
+answer correctness are therefore different measurements, and the always-read
+rows do not estimate the deployable policy.
+
+Table~\ref{tab:amd-test-policy} applies the shared recipe. The public-context
+row changes only the source selector; both rows use the same action-entropy
+trigger and paired post-read gate. Both selectors finish on exactly the same
+correct issues in each model. Mistral remains at 52/64. Gemma moves from 57/64
+to 58/64, and its one recovery is absent from the matched-neutral policy. The
+repository-stratified 95\% interval for either Gemma effect is [0, 4.69]
+percentage points. Omitting the 13 SymPy issues removes the gain. Mistral has
+no observed recovery or harm under the frozen policy; its within-benchmark
+bootstrap interval consequently collapses to zero, which does not bound its
+effect on new repositories.
+
+\begin{table*}[t]
+\caption{Shared policy on the HIP locked \TEST{}. Neutral applies the identical
+read and acceptance schedule to the matched neutral branch. $\Delta I$ is the
+change from no guidance; $\Delta P$ is the real-evidence result minus neutral.
+The two source rows hold the action-entropy trigger and paired gate fixed.}
+\label{tab:amd-test-policy}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Source selector or baseline & Reads & Accepted & Correct & Neutral &
+$\Delta I$ & $\Delta P$ \\
+\midrule
+Mistral 24B & No guidance & 0 & 0 & 52/64 & 52/64 & 0 & 0 \\
+ & Public context & 12 & 6 & 52/64 & 52/64 & 0 & 0 \\
+ & Context + action logits & 12 & 4 & 52/64 & 52/64 & 0 & 0 \\
+\midrule
+Gemma 31B & No guidance & 0 & 0 & 57/64 & 57/64 & 0 & 0 \\
+ & Public context & 18 & 12 & 58/64 & 57/64 & $+1$ & $+1$ \\
+ & Context + action logits & 18 & 13 & 58/64 & 57/64 & $+1$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The trigger filters most source-selector differences. Public context and the
+combined selector choose different files on four Mistral and 27 Gemma issues
+over the full set, but on only two and five inspected issues. The gate then
+accepts different revisions on two Mistral issues and one Gemma issue without
+changing final correctness. Thus action logits add no final decision beyond
+public context in this controlled acquisition comparison.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=4.5cm,ymin=0.5,ymax=1.0,
+  ybar,bar width=10pt,enlarge x limits=0.27,
+  symbolic x coords={Mistral,Gemma},xtick=data,
+  ylabel={Initial-error AUROC},
+  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=2},
+  tick label style={font=\small}]
+\addplot+[fill=blue!55,draw=blue!75!black]
+  coordinates {(Mistral,0.731) (Gemma,0.792)};
+\addplot+[fill=orange!70,draw=orange!80!black]
+  coordinates {(Mistral,0.881) (Gemma,0.912)};
+\legend{CES-U,Action entropy}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,height=4.5cm,ymin=0,ymax=4,
+  ybar,bar width=8pt,enlarge x limits=0.27,
+  symbolic x coords={Mistral,Gemma},xtick=data,
+  ytick={0,1,2,3,4},ylabel={Correct decisions gained over initial},
+  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=3},
+  tick label style={font=\small}]
+\addplot+[fill=gray!50,draw=gray!75!black]
+  coordinates {(Mistral,0) (Gemma,2)};
+\addplot+[fill=teal!55,draw=teal!75!black]
+  coordinates {(Mistral,0) (Gemma,1)};
+\addplot+[fill=orange!70,draw=orange!80!black]
+  coordinates {(Mistral,0) (Gemma,1)};
+\legend{Trigger only,Context source,Context + logits}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{The diagnostic--intervention gap on HIP \TEST{}. Action entropy ranks
+initial errors well (left). The trigger-only bar uses the initial top file and
+unconditional acceptance; the two complete-policy bars share the trigger and
+gate (right). Adding action logits to the source selector changes no final
+outcome.}
+\label{fig:amd-test-gap}
+\end{figure*}
+
+\paragraph{What the diagnostic signal identifies.}
+The flat Mistral policy does not mean that the five-file menu contains no
+useful evidence. Among its 12 initial errors, eight can be repaired by at least
+one recorded real-file branch, and seven have a real-branch correction that
+the matched neutral branch does not produce. Gemma has five hindsight-
+repairable errors among seven, all with such a factual contrast. An evaluator
+that knows the correct answer could retain initial successes and reach 60/64
+for Mistral and 62/64 for Gemma. This is an outcome-informed upper bound, not a
+deployable selector.
+
+Action entropy is therefore a credible error diagnostic, but its relation to
+repairability is much weaker. The initial top file repairs none of Mistral's
+12 errors. For Gemma it repairs three of seven; within those seven errors,
+action entropy ranks the three repairable cases with AUROC .25. Similarly, a
+frozen post-read score perfectly ranks Gemma's three top-file recoveries, but
+these are exactly its three changed top-file answers and no observed change is
+harmful. A simple change flag gives the same ranking, so this split cannot
+show that the gate distinguishes a good revision from a bad one.
+
+Across Mistral's 320 correlated real-file branches, there are 11 recoveries
+and 13 harms; the frozen paired gate accepts two recoveries and no harms.
+Across Gemma's branches there are seven recoveries and one harm; the gate
+accepts two recoveries and that harm. These are descriptive counterfactual
+counts, not 640 independent observations. They locate the bottleneck more
+precisely: logits reveal uncertainty, while choosing a repairable source and
+retaining its benefit safely remain unresolved. Full prespecified trigger,
+selector, and gate tables appear in Appendix~\ref{app:amd-test-methods}.
+
+Collecting the five-source counterfactual record averages 236 seconds per
+Mistral issue and 396 seconds per Gemma issue on the serial HIP server. These
+times include ten real or neutral continuations per issue and are not the
+latency of a deployed one-read policy. The paired acceptance signal also
+requires an extra neutral scoring pass; the study supports an outcome
+comparison rather than a deployment-speed claim.
+
+\FloatBarrier
+\section{Related Work}
+
+\paragraph{Uncertainty and hallucination detection.}
+Token probabilities, sequence likelihoods, sampling disagreement, and semantic
+entropy are widely used to identify unreliable language-model generations
+\cite{malinin2021uncertainty} \cite{kadavath2022know}
+\cite{semanticentropy} \cite{farquhar2024detecting}. CES belongs to this family but calibrates token entropy
+against a model-specific reference distribution \cite{ces}. ProbeCal and
+related work study how uncertainty can be made more comparable or useful
+without equating raw confidence with correctness \cite{probecal,
+guo2017calibration}. Our question begins one step later: after an unreliable
+decision is detected, can the uncertainty signal choose an action that repairs
+it?
+
+\paragraph{Uncertainty-aware agents.}
+UALA uses uncertainty to decide when an answer should be accepted or referred
+to external help; KnowNo forms calibrated sets of plausible robot actions and
+asks for help when the choice remains ambiguous \cite{uala,knowno}. These are
+agent-control results, not merely error-detection studies. EGB directs search
+to uncertain branches in long-horizon tool use, whereas SAUP propagates
+uncertainty across a sequence of decisions \cite{egb,saup}. Our one-read task
+tests a narrower question: given a fixed menu and one possible observation,
+can a logit-derived rule improve the final action and exceed a matched neutral
+extra call? The present traces cannot reproduce multi-step branching or
+uncertainty propagation.
+
+\paragraph{Adaptive retrieval.}
+FLARE and DRAGIN use generation-time signals to decide when retrieval is
+needed; FLARE also constructs a query from an anticipated sentence and
+regenerates low-confidence text \cite{flare,dragin}. Self-RAG learns retrieve
+and critique decisions \cite{selfrag}. TARG uses a short retrieval-free draft
+to gate retrieval from prefix-logit uncertainty \cite{targ}. These papers
+address the first decision in our loop directly. Our additional tests concern
+which of five unopened files to read and whether the resulting answer should
+replace the initial one. The token-matched neutral branch supplies a paired
+control for the second model call. We compare reconstructible signals from
+the published methods, not their full retrieval systems or reported task
+performance.
+
+\paragraph{Selective escalation and model routing.}
+Model cascades allocate expensive calls using predictions of relative model
+quality \cite{dekoninck2025cascade}. Recent step-level agent handoff and
+escalation-signal evaluations make the same practical distinction between
+detecting a weak answer and predicting that a stronger model will improve it
+\cite{younesi2026stepgate,pishehvar2026escalation}. Our measured intervention
+is different: the agent obtains one repository observation and may revise its
+own bounded file choice. The matched neutral continuation tests whether that
+observation helps beyond another call. We do not infer a model-handoff gain
+from the error-ranking results; a routed agent would require its own paired,
+cost-aware evaluation.
+
+\paragraph{Decision models and agent harnesses.}
+ReAct and Toolformer establish the broader pattern of interleaving model
+predictions with environment actions \cite{react,toolformer}. Jev and related
+decision models expose probabilities over a bounded action menu, making them a
+natural interface between a language model and a harness
+\cite{typesafejev} \cite{innerjev} \cite{jevharness}. Our results support that
+interface for error diagnosis: action probabilities are often more informative
+than entropy over an explanation. The Jev-style row here uses confidence
+derived from our models' bounded choices; we do not evaluate a separately
+trained decision model. Confidence over the current actions does not itself
+estimate the value of a new observation, which is the additional target in
+our controller.
+
+\section{Discussion}
+
+\subsection{What the CES result means}
+
+CES was designed to recognize a generation whose entropy pattern differs from
+a reference set. That remains a sensible hallucination-detection question. In
+our agent loop, however, the target is not ``is this note unusual?'' but ``will
+this particular observation improve the next decision?'' The two targets can
+diverge. A low-CES note may still encode a confidently wrong file choice, and
+a high-CES note may have no useful file available. This explains why reversing
+the CES direction occasionally looked helpful in early analyses: the score was
+correlated with some task states, but it did not identify the measured value
+of the fixed observation.
+
+The correct conclusion is not that CES is implemented incorrectly or has no
+use. Equation~\ref{eq:ces} is computed separately for every model from the
+saved full-vocabulary entropies, and reference fitting is kept distinct from
+threshold selection. On five-model \DEV{}, canonical CES has mean error AUROC
+.528; on the five-model locked \TEST{} it has .512. Action entropy reaches
+.783 and .774 on the same splits. The two HIP checkpoints repeat the gap:
+CES-U reaches .731 and .792, while action entropy reaches .881 and .912.
+Across all seven locked-test rows, the equal-model means are .583 and .809.
+The test therefore confirms that CES-U is not the best initial-error signal
+for this bounded repository decision. On the five-model block, CES is somewhat
+more informative than raw action entropy for ranking repairability among
+errors (.537 versus .336 mean AUROC), but a learned logit model is stronger
+(.701). CES-Faithful may improve hallucination ranking once independent
+faithfulness labels are available, but no reference construction can by
+itself make an irrelevant file useful or decide whether the model can use it.
+
+\subsection{What logits can already do for an agent harness}
+
+The diagnostic result is operationally useful even though the tested reading
+policy is flat. Action entropy is computed from bounded decision logits and
+requires no sampled ensemble, second judge, or generated explanation. Our
+label-balanced implementation uses $K$ short next-token scoring passes for a
+$K$-action menu, so the signal is not computationally free; once those action
+scores exist, however, the entropy itself adds negligible cost. It exceeds
+the public-context error model on all seven checkpoints, by .183 AUROC on the
+equal-model mean. That consistency supports evaluating it as a risk signal
+for selective logging, human review, escalation to a stronger model, or
+allocation of an independent verification tool. These uses require their own
+downstream evaluation, but they ask the score to do what the present evidence
+shows it can do: rank likely errors.
+
+The result does not justify treating entropy as a universal stop rule. Two MLX
+models have no admissible \DEV{} threshold under the deployment constraints,
+and AUROC does not determine a threshold or an acceptable harm rate. The
+practical object to export is therefore a model-specific risk score with an
+explicit fail-closed action, not a claim that one entropy cutoff transfers
+across checkpoints. Calibrating this diagnostic needs labeled initial
+decisions, but not the exhaustive real--neutral branch collection required by
+the source selector and acceptance gate.
+
+\subsection{Pre- and post-inspection logits have different jobs}
+
+The motivating intuition is sound: if the model is uncertain given its
+current facts, the agent should consider obtaining a fact that resolves the
+uncertainty. The missing phrase is ``that resolves it.'' Before inspection,
+the model has no evidence-conditioned logits. Its probabilities can reveal
+which actions are in competition, but the acquisition policy must still infer
+which available memory, document, or tool output is likely to distinguish
+them. The appropriate target is the expected value of inspecting each source,
+not uncertainty by itself.
+
+After inspection, the decision changes. The agent has already paid for one
+observation and now has a new action distribution. The useful signal is no
+longer simply that the original state was uncertain. It is whether the
+distribution changed in a way that has predicted better decisions during
+calibration, and whether that change is stronger for real evidence than for a
+matched neutral prompt. This is why the acceptance model uses post-read
+features and a different target from the acquisition model.
+
+Development suggested that both stages might work: in the MLX block a
+context-plus-logit source selector added 12 decisions, and the selected
+post-read gate added nine. Locked test does not reproduce those gains. On the
+five MLX models, always using the shared selector's revision loses four
+decisions and the paired gate alone loses three. On HIP test, the combined
+selector adds one Mistral answer over context under always-read evaluation but
+adds none under the complete policy. Across the shared seven-model policy,
+replacing public-context selection with context-plus-action-logit selection
+changes one of 448 final decisions. The conceptual division is still
+necessary, but the tested estimators are not reliable enough to support an
+intervention claim.
+
+The division of labor extends beyond files. Before a shell command, the
+alternatives might be inspect, test, edit, or finish; pre-inspection logits can
+help value which result to obtain. After the command returns, post-inspection
+logits can help decide whether the result supports a different action. Memory
+is not replaced by logits. Rather, logits help govern which memory is requested
+and whether its contents should alter the decision. In a multi-turn agent,
+both calculations must be repeated because each observation changes the state,
+the action menu, and the value of later facts.
+
+\subsection{Why the neutral branch changes the interpretation}
+
+Without a neutral branch, every correction after evidence looks like a success
+for retrieval. On five-model \DEV{}, always using the post-read answer gains
+seven decisions but causes 15 harms, and only one net decision separates real
+evidence from neutral text. The selected paired gate improves the total by
+nine and the factual contrast by five. Even there, the factual interval
+includes zero. The model often benefits from another prompt, and the neutral
+comparison prevents that reconsideration effect from being credited
+automatically to repository evidence.
+
+Test makes that warning stronger. In the MLX block, 36 of 93 errors can be
+repaired by at least one real excerpt, but 38 can be repaired by at least one
+neutral continuation. In the HIP block, at least one real branch can repair
+13 of 19 errors, yet the shared policy recovers only one. Across the common
+policy, real evidence finishes two decisions above neutral text over 448
+model--issue evaluations. This small positive contrast does not imply that
+repository evidence is useless or sufficient: it shows that the controller
+captures very little of the available hindsight headroom.
+
+\subsection{What the locked evidence supports}
+
+The distinction between a warning and a useful action is the main empirical
+result. Action entropy is a strong and repeatable error diagnostic on all
+seven checkpoints. On the five-model block it does not identify
+repairability: among errors, its mean AUROC for whether the selected file
+repairs the decision is .336. Learned logits and context-plus-logit features
+rank that narrower target better, at .701 and .708, but the shared trigger and
+gate do not turn those rankings into a material gain. The common policy moves
+from 336/448 to 337/448; its incremental source-logit effect over public
+context is also one decision.
+
+The locked evidence therefore supports a diagnostic claim but not a useful
+intervention claim for this controller. Error risk, source value, and revision
+value are different random variables. A method may estimate the first well
+while failing on the latter two. Reporting only AUROC would hide that failure;
+reporting only the nearly flat policy would hide the useful warning signal.
+
+A natural follow-up for the two HIP checkpoints is a different harness and
+outcome: full software repair with a sequential coding agent. A risk score
+could decide when to request an independent check or another model, but its
+target would be the \emph{incremental benefit of that specific escalation},
+not merely initial error. Free-form shell commands have no natural five-file
+action menu, so the decision score and its cost would need to be defined and
+validated anew. Calibration, budget selection, and final evaluation would
+require distinct issues, with accuracy--cost and risk--coverage curves that
+include the scoring overhead. The present \TEST{} labels have been opened;
+another analysis of these issues could only be exploratory.
+
+\section{Limitations}
+
+The task isolates file localization rather than full software repair. The
+correct file is placed in a five-file matched candidate set, so the benchmark
+does not measure open-world retrieval coverage or whether the agent can write
+a correct patch. Correctness is determined from the accepted developer patch;
+another file might still be reasonable to inspect. Every issue permits only
+one read, and an agent cannot search again after an unhelpful excerpt. Results
+may not transfer to web research, embodied agents, or long conversations.
+
+The issues and repositories are public, and we do not have a reliable record
+of which examples or repository snapshots appeared in each checkpoint's
+pretraining or instruction-tuning data. Memorization could affect absolute
+localization accuracy. The within-issue uncertainty and real--neutral
+comparisons reduce neither that possibility nor the need for a later
+replication on newly created tasks.
+
+The five primary models are small, instruction-tuned, and quantized for local
+MLX inference. The 24B and 31B Q8 Windows HIP models extend the size range,
+and all seven locked tests are complete. Model family, quantization, and
+backend change with size, so these results cannot isolate a scaling effect.
+Quantization can also change logit calibration even when the top action is
+unchanged; we calibrate each served checkpoint separately but do not provide a
+full-precision replication.
+The HIP models begin test at 52/64 and 57/64; the latter leaves only seven
+errors to repair. Its one-decision gain disappears when the 13 SymPy issues
+are omitted. A larger test set and tasks with more plausible source choices
+would improve external validity.
+
+The proposed method was developed after patterns from the earlier selected-
+file experiment were visible. In addition, the all-candidate acquisition code
+initially composed a probability-mass target even though the manuscript and
+analysis plan specified $E_r-I$. We corrected that implementation after the
+expanded \DEV{} outcomes were available, using only the already fixed feature
+sets, ridge penalty, and sealed \FIT{} branches. The probability-mass result is
+retained as a sensitivity analysis. This timing means that even the corrected
+positive acquisition result is method-development evidence. The locked
+\TEST{} result does not reproduce it.
+
+Matched neutral text controls prompt length and another chance to answer, but
+its semantics and fluency differ from source code. A real-minus-neutral gain
+therefore measures the effect of this specific excerpt replacement, not an
+isolated effect of factual correctness. Scoring both real and neutral branches
+also adds computation. A deployed system could later distill the paired model
+into a single-pass predictor, but the present paper evaluates the measurable
+paired quantity first.
+
+The fitted source and acceptance models also require labeled calibration
+issues with every candidate branch opened under both real and neutral
+conditions. That cost is appropriate for a mechanism study but would be high
+for a new deployment domain. The simpler diagnostic result has a lower
+calibration burden because it needs only initial decisions and their outcome
+labels. We have not yet measured how many such labels are sufficient for a
+stable action-entropy threshold.
+
+Finally, intervention benefits are sparse. A model that is already correct on
+most issues has little room to improve, while a weak model may not use the
+right evidence even when it receives it. The present samples can distinguish
+large effects but give wide uncertainty around one- or two-decision gains. We
+therefore report counts and paired controls rather than presenting small
+percentage changes as settled conclusions. A wider candidate menu or a
+sequential task with more than one inspection would test whether the same
+decision signals matter when errors and useful observations are more common;
+those are new experiments, not conclusions from this benchmark.
+
+\section{Conclusion}
+
+The three questions have different answers in this one-read localization
+task. First, note-free action entropy ranks initial errors well on all seven
+checkpoints, exceeding CES-U and public context. Second, the promising
+development result for choosing a file does not replicate as a reliable
+locked-test gain: adding action logits to the public-context selector changes
+one final decision across 448 evaluations. Third, the development gain from
+the post-read acceptance gate does not produce a consistent test benefit.
+The shared complete controller reads 87 cases, accepts 42 revisions, and
+finishes at 337/448 correct, one decision above no guidance and two above
+its matched-neutral continuation.
+
+Native action logits can therefore warn that the current decision is
+unreliable. The tested policy does not show that this warning identifies a
+useful observation or a safe revision. An agent controller must estimate the
+value of an available intervention and demonstrate a gain over both public-
+context control and another model call without the evidence.
+
+\appendix
+
+\section{Study Coverage and Experimental Lineage}
+
+\begin{table*}[t]
+\caption{The three completed experiment streams. Earlier data are retained
+only when they answer a distinct question; reused initial states are never
+counted as independent replications.}
+\label{tab:study-coverage}
+\centering
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.13\textwidth}p{0.23\textwidth}p{0.34\textwidth}}
+\toprule
+Experiment & Checkpoints & Splits per model & Scientific role \\
+\midrule
+Selected-file study & Four MLX & 90 \FIT{}, 58 \DEV{} & Earlier held-out
+test of whether logits can accept or reject a fixed observation; reported in
+Appendix~\ref{sec:earlier-fixed-source}. \\
+All-candidate study & Five MLX & 90 \FIT{}, 58 \DEV{}, 64 admitted \TEST{} &
+Primary small-model comparison of error diagnosis, source selection,
+acceptance, and the prospectively selected MLX policy. \\
+Large-model extension & Two HIP & 90 \FIT{}, 58 \DEV{}, 64 admitted \TEST{} &
+Independent calibration and prospective evaluation of the same stages at
+24B and 31B; its frozen recipe also defines the seven-model harmonized
+sensitivity. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All \FIT{}, \DEV{}, and locked \TEST{} blocks are complete. Both platform
+analyses were sealed before their numerical outcomes were exchanged. The
+seven-model shared-policy result is a no-refit harmonization: it applies the
+HIP-frozen recipe to the sealed MLX records and does not replace the original
+prospective MLX analysis. Six of the 70 reserved test issues failed the
+public construction rules before model inference; they were reported without
+replacement, leaving the same 64 admitted issues for every checkpoint.
+
+\section{Development analyses and method selection}
+\label{sec:dev-details}
+
+The five MLX checkpoints share 58 \DEV{} issues, yielding 290 initial
+decisions, 1,450 candidate-file branches, and 2,900 real or neutral
+continuations. They begin at 199/290 correct. These held-out-from-\FIT{}
+records were used to choose methods and thresholds, so their selected-policy
+intervals are descriptive rather than selection-adjusted. The favorable
+source and acceptance components below are retained to explain the design;
+the locked-test results in Section~\ref{sec:joint-test} determine the claim.
+
+\subsection{DEV question 1: predicting an initial error}
 
 Table~\ref{tab:dev-error-auroc} compares canonical CES with three simple
 action-level scores on held-out \DEV{}. The same 58 issues are used for every
@@ -1379,7 +2267,7 @@ flagging an error even when every available observation is irrelevant or the
 model cannot use the correct observation. The next analysis therefore applies
 each score as an actual inspection policy.
 
-\subsection{DEV stage 1: deciding whether to inspect}
+\subsection{DEV question 2: deciding whether to inspect}
 
 Table~\ref{tab:dev-common-budget} gives representative methods the same batch
 budget: each opens the initial top-ranked file for the 15 highest-scoring
@@ -1470,7 +2358,7 @@ $\Delta P=0$. The equal-budget and calibrated views therefore agree on the
 main CES conclusion: CES is neither the best error detector nor a useful
 standalone trigger in this study.
 
-\subsection{DEV stage 2: choosing which source to inspect}
+\subsection{DEV question 2: choosing a source}
 \label{sec:acquisition-results}
 
 The source-selection component opens one candidate on every issue and always
@@ -1553,7 +2441,7 @@ redistributes probability. Because the implementation was aligned after
 for locked \TEST{}, not a final claim. Section~\ref{sec:mac-test} shows that
 the test result does not confirm it.
 
-\subsection{DEV stage 3: deciding whether to use the revision}
+\subsection{DEV question 3: accepting a revision}
 
 The acceptance component fixes the source to the initial top-ranked file and
 opens it on every issue. Each gate then either adopts the post-read answer or
@@ -1684,424 +2572,13 @@ the current controller improves agents. It claims that logits have distinct,
 measurable roles at the error, acquisition, and acceptance stages, and that a
 good score at one stage is insufficient for end-to-end control.
 
-\subsection{From DEV selection to one shared TEST policy}
+\section{Large-model calibration and development}
+\label{sec:amd-fit-dev}
 
-The two compute platforms originally made their \DEV{} choices independently.
-The prospective MLX composition used emitted-token NLL as its trigger,
-action logits as its source selector, and a paired logit gate. The HIP study
-instead froze a note-free action-entropy trigger, a context-plus-action-logit
-source selector, and the same paired evidence-contrast gate. Comparing those
-two recipes as though they were one intervention would be misleading.
-
-We therefore use the HIP recipe for the headline cross-platform comparison:
-note-free action entropy decides whether to inspect, the FIT-fitted
-context-plus-action-logit model selects one file, and the paired
-real-versus-neutral logit model decides whether to keep the revision. The
-formula is identical for all seven checkpoints. Numerical thresholds and
-coefficients remain model-specific, as required by calibration; if \DEV{}
-found no admissible action-entropy threshold, the model performs no read. The
-public-context ablation changes only the source selector while holding the
-trigger and gate fixed.
-
-This harmonization has an important evidential boundary. The recipe was
-sealed before HIP \TEST{}, but it was not the originally selected MLX
-composition. Applying it to the already sealed MLX records is therefore a
-no-refit cross-platform sensitivity, not a second prospective Mac test. We
-retain the original prospective MLX policy result for protocol transparency,
-but it is not mixed into the shared-policy headline numbers.
-
-The locked collection followed this freeze. Of the 70 primary \TEST{}
-issues, 64 satisfy the rank-matched candidate-set requirements before any
-model is run. Six fail the prespecified public-retrieval rank cap. They remain
-reported as construction failures and are neither replaced by reserve issues
-nor removed after observing model behavior. For every admitted issue, the
-harness first saved the initial state for all five models, then sealed every
-trigger and source-selection schedule, and only afterward generated the real
-and token-matched neutral branches. Protected correct-file labels are opened
-only after branch collection is complete. Before label opening, an
-outcome-blind integrity check re-extracted every source excerpt and verified 320 initial
-records, 320 policies, 320 branch bundles, 1,600 candidate branches, and
-16,000 rotation-scoring records. It found no missing pair or partial branch.
-The analysis implementation and software versions were then sealed; the
-protected evaluator was run once.
-
-The evaluation asks the same three questions on each platform. Does the shared
-composition improve on no guidance? Is any gain larger for real evidence than
-for matched neutral text? And, with trigger and gate fixed, does adding action
-logits to the public-context source selector change final correctness? The
-answer is not allowed to rely on AUROC or on a favorable component table when
-the complete policy is flat.
-
-\subsection{Locked TEST across seven checkpoints}
-\label{sec:joint-test}
-
-The common result is easy to state. Note-free action entropy is a strong error
-score on both backends, but the shared controller produces only a one-decision
-gain over 448 model--issue evaluations. Tables~\ref{tab:joint-test-diagnostic}
-and~\ref{tab:joint-test-policy} put the two platforms under the same
-definitions and denominators.
-
-\begin{table*}[t]
-\caption{Initial-error ranking on the common locked \TEST{} issues. Every row
-has 64 issues. CES-U uses the model-specific \FIT{} entropy reference; Mistral
-24B has 60 scoreable decision notes, while the policy denominator remains 64.
-Action entropy is computed before the free-form note. Context uses only public
-issue and candidate-menu features. The final row is an equal-model descriptive
-mean, not a pooled significance test. Bold marks the largest AUROC in each row.}
-\label{tab:joint-test-diagnostic}
-\centering
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{llrrrr}
-\toprule
-Backend & Model & Initial & CES-U & Action $H$ & Context \\
-\midrule
-MLX & Gemma 3 1B & 29/64 & .411 & \best{.748} & .710 \\
-MLX & Gemma 2 2B & 44/64 & .490 & \best{.774} & .530 \\
-MLX & Gemma 3 4B & 47/64 & .583 & \best{.748} & .683 \\
-MLX & Ministral 3B & 53/64 & .590 & \best{.820} & .554 \\
-MLX & Mistral 7B & 54/64 & .487 & \best{.780} & .593 \\
-HIP & Mistral 24B & 52/64 & .731 & \best{.881} & .638 \\
-HIP & Gemma 31B & 57/64 & .792 & \best{.912} & .672 \\
-\midrule
-\multicolumn{2}{l}{Equal-model mean} & 336/448 & .583 & \best{.809} & .626 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}[t]
-\caption{One shared controller recipe on all seven checkpoints. The trigger is
-note-free action entropy, the source selector combines public context and
-action logits, and the gate is the paired evidence-contrast model. ``Reads/
-used'' counts inspected cases and retained revisions. $\Delta I$ is the change
-from no guidance; $\Delta P$ is the real-evidence result minus the same schedule
-with token-matched neutral text. ``Context final'' replaces only the source
-selector with public context. The total is descriptive because the exact
-composition was harmonized after the MLX test was sealed.}
-\label{tab:joint-test-policy}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrrrrrrr}
-\toprule
-Backend & Model & Initial & Reads/used & Rec./harm & Final & $\Delta I$ & Neutral & $\Delta P$ & Context final \\
-\midrule
-MLX & Gemma 3 1B & 29 & 27/8 & 2/2 & 29 & 0 & 28 & $+1$ & 29 \\
-MLX & Gemma 2 2B & 44 & 0/0 & 0/0 & 44 & 0 & 44 & 0 & 44 \\
-MLX & Gemma 3 4B & 47 & 0/0 & 0/0 & 47 & 0 & 47 & 0 & 47 \\
-MLX & Ministral 3B & 53 & 12/9 & 3/0 & 56 & $+3$ & 56 & 0 & 55 \\
-MLX & Mistral 7B & 54 & 18/8 & 0/3 & 51 & $-3$ & 51 & 0 & 51 \\
-HIP & Mistral 24B & 52 & 12/4 & 0/0 & 52 & 0 & 52 & 0 & 52 \\
-HIP & Gemma 31B & 57 & 18/13 & 1/0 & 58 & $+1$ & 57 & $+1$ & 58 \\
-\midrule
-\multicolumn{2}{l}{All model--issue evaluations} & 336 & 87/42 & 6/5 & 337 & $+1$ & 335 & $+2$ & 336 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Action entropy exceeds CES-U on every checkpoint. Its equal-model AUROC is
-.809, compared with .583 for CES-U and .626 for public context. This is the
-most stable positive result in the study. It is also only a diagnostic result.
-The shared policy repairs six errors and harms five initially correct answers,
-ending at 337/448 instead of 336/448. Real evidence is two decisions better
-than matched neutral text. With the trigger and gate held fixed, adding action
-logits to the public-context source selector changes one final decision.
-
-We do not attach a pooled confirmatory interval to the 448-row total. The same
-64 issues recur across models, calibration remains model-specific, and the
-shared recipe was not the original prospective MLX composition. Platform-
-specific paired intervals and repository sensitivity appear below. The total
-is useful because it answers the practical question with one policy:
-the observed gain is one decision, not a robust improvement.
-
-\subsection{Five-model MLX TEST: error diagnosis replicates}
-\label{sec:mac-test}
-
-The five MLX models begin with 227 of 320 correct file choices. Under the
-shared recipe they read 57 cases and retain 25 revisions. Five recoveries are
-exactly offset by five harms, so the block remains at 227/320. Real evidence
-finishes one decision above matched neutral text. Replacing the combined
-source selector with public context lowers the final count by one, from 227
-to 226. The equal-model uplift is 0.00 percentage points with a repository-
-stratified 95\% interval of [$-1.56$, 1.56]. The real-minus-neutral effect is
-0.31 points [0.00, 0.94]. These intervals describe a harmonized sensitivity,
-not the originally selected prospective MLX composition.
-
-\begin{table*}[t]
-\caption{Initial-error prediction on locked \TEST{}. Each model has the same
-64 issues. AUROC asks whether a score ranks an incorrect initial file choice
-above a correct one; average precision (AP) also reflects each model's error
-rate. Action entropy is measured before the free-form decision note. Context
-uses only public issue and candidate-file features. Bold marks the largest
-AUROC and AP in each row.}
-\label{tab:test-error-diagnosis}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-& & \multicolumn{2}{c}{CES} & \multicolumn{2}{c}{Action entropy} &
-\multicolumn{2}{c}{Context} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-Model & Initial & AUROC & AP & AUROC & AP & AUROC & AP \\
-\midrule
-Gemma 3 1B & 29/64 & .411 & .517 & \best{.748} & \best{.810} & .710 & .761 \\
-Gemma 2 2B & 44/64 & .490 & .352 & \best{.774} & \best{.536} & .530 & .371 \\
-Gemma 3 4B & 47/64 & .583 & .342 & \best{.748} & \best{.489} & .683 & .402 \\
-Ministral 3B & 53/64 & .590 & .219 & \best{.820} & \best{.546} & .554 & .210 \\
-Mistral 7B & 54/64 & .487 & .157 & \best{.780} & \best{.302} & .593 & .289 \\
-\midrule
-Equal-model mean & 227/320 & .512 & .318 & \best{.774} & \best{.537} & .614 & .406 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Table~\ref{tab:test-error-diagnosis} reproduces the clearest development
-finding. Action entropy exceeds CES on every checkpoint, with mean AUROC .774
-instead of .512. It also exceeds the context model's .614. A learned
-logit-only reliability model reaches AUROC .721 and AP .550; combining context
-and logits reaches .737 and .566. These are useful warning signals. They do
-not yet say that an inspected file will repair the error.
-
-\begin{table*}[t]
-\caption{The shared controller recipe on the five-model MLX locked \TEST{}.
-``Reads/used'' counts opened files and revisions accepted by the post-read
-gate. $\Delta I$ is the change from the initial answer; $\Delta P$ is the
-real-evidence result minus token-matched neutral. The last column holds the
-trigger and gate fixed and replaces only the combined source selector with
-public context. All admitted cases remain in the denominator.}
-\label{tab:test-complete-policy}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-Model & Initial & Reads/used & Rec./harm & Final & $\Delta I$ & $\Delta P$ & Context final \\
-\midrule
-Gemma 3 1B & 29/64 & 27/8 & 2/2 & 29/64 & 0 & $+1$ & 29/64 \\
-Gemma 2 2B & 44/64 & 0/0 & 0/0 & 44/64 & 0 & 0 & 44/64 \\
-Gemma 3 4B & 47/64 & 0/0 & 0/0 & 47/64 & 0 & 0 & 47/64 \\
-Ministral 3B & 53/64 & 12/9 & 3/0 & 56/64 & $+3$ & 0 & 55/64 \\
-Mistral 7B & 54/64 & 18/8 & 0/3 & 51/64 & $-3$ & 0 & 51/64 \\
-\midrule
-All models & 227/320 & 57/25 & 5/5 & 227/320 & 0 & $+1$ & 226/320 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The shared policy's equal-model uplift is 0.00 percentage points, with a
-repository-stratified 95\% interval of [$-1.56$, 1.56]. Its real-minus-neutral
-effect is 0.31 points [0.00, 0.94]. Relative to the same policy with the
-public-context source selector, it is also 0.31 points [0.00, 0.94]. The
-one-decision source difference comes from one discordant Ministral issue; its
-two-sided paired randomization $p$-value is 1.0. Three
-Ministral recoveries are offset by two Gemma~3~1B harms and three Mistral~7B
-harms elsewhere in the block.
-
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}
-\begin{groupplot}[
-  group style={group size=2 by 1,horizontal sep=1.1cm},
-  width=0.45\textwidth,height=5.5cm,
-  ybar,
-  symbolic x coords={G3-1B,G2-2B,G3-4B,Min-3B,M7B,M24B,G31B},xtick=data,
-  tick label style={font=\scriptsize},
-  x tick label style={rotate=18,anchor=east},
-  label style={font=\small},title style={font=\small\bfseries},
-  legend style={font=\scriptsize,draw=none,at={(0.5,-0.28)},anchor=north}]
-\nextgroupplot[
-  title={Predicting an initial error},ylabel={AUROC},ymin=.35,ymax=.9,
-  legend columns=3]
-\addplot[fill=gray!45,draw=gray!70] coordinates
-  {(G3-1B,.411) (G2-2B,.490) (G3-4B,.583) (Min-3B,.590) (M7B,.487) (M24B,.731) (G31B,.792)};
-\addplot[fill=blue!55,draw=blue!75!black] coordinates
-  {(G3-1B,.748) (G2-2B,.774) (G3-4B,.748) (Min-3B,.820) (M7B,.780) (M24B,.881) (G31B,.912)};
-\addplot[fill=orange!65,draw=orange!80!black] coordinates
-  {(G3-1B,.710) (G2-2B,.530) (G3-4B,.683) (Min-3B,.554) (M7B,.593) (M24B,.638) (G31B,.672)};
-\legend{CES,Action H,Context}
-\nextgroupplot[
-  title={What the complete policy changed},ylabel={decisions (of 64)},
-  ymin=-3.5,ymax=3.5,ytick={-3,-2,-1,0,1,2,3},legend columns=2]
-\addplot[fill=green!55,draw=green!50!black] coordinates
-  {(G3-1B,0) (G2-2B,0) (G3-4B,0) (Min-3B,3) (M7B,-3) (M24B,0) (G31B,1)};
-\addplot[fill=purple!45,draw=purple!70!black] coordinates
-  {(G3-1B,1) (G2-2B,0) (G3-4B,0) (Min-3B,0) (M7B,0) (M24B,0) (G31B,1)};
-\addplot[black,dashed,sharp plot] coordinates
-  {(G3-1B,0) (G31B,0)};
-\legend{$\Delta I$,$\Delta P$}
-\end{groupplot}
-\end{tikzpicture}
-\caption{Seven-checkpoint locked \TEST{} headline. Action entropy consistently
-outperforms CES-U and public context for initial-error ranking (left). Under
-the shared policy (right), gains and harms largely cancel: the total is one
-decision above no guidance, and real evidence is two decisions above matched
-neutral text.}
-\label{fig:test-headline}
-\end{figure*}
-
-\subsection{Shared-policy components and prospective sensitivity}
-
-Table~\ref{tab:test-components} opens the complete policy into the same three
-questions used on development. A component row deliberately holds the other
-stages fixed. It is therefore a mechanism check, not another policy from
-which to choose after seeing test outcomes.
-
-\begin{table*}[t]
-\caption{Five-model MLX component checks for the shared policy over all 320
-model--issue decisions. The trigger-only row opens the initial top-ranked file
-and always uses the revision. The source-only row inspects the combined
-context-plus-action-logit selector's file on every issue and always uses the
-revision. The gate-only row always opens the initial top-ranked file.}
-\label{tab:test-components}
-\centering
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Method & Reads & Used & Final & $\Delta I$ & $\Delta P$ & Rec./harm \\
-\midrule
-No guidance & 0 & 0 & 227/320 & 0 & 0 & 0/0 \\
-Action-entropy trigger only & 57 & 57 & 229/320 & $+2$ & $+1$ & 11/9 \\
-Context-plus-logit source only & 320 & 320 & 223/320 & $-4$ & $+2$ & 24/28 \\
-Paired logit gate only & 320 & 148 & 224/320 & $-3$ & $-1$ & 9/12 \\
-\addlinespace
-Shared complete policy & 57 & 25 & 227/320 & 0 & $+1$ & 5/5 \\
-Public-context source, same trigger/gate & 57 & 27 & 226/320 & $-1$ & 0 & 5/6 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-No component supplies a stable agent gain. The action-entropy trigger alone
-adds two decisions, 0.63 percentage points with interval [$-1.88$, 3.13].
-Always using the combined selector's revision loses four decisions
-[$-5.00$, 2.81] points, and the paired gate alone loses three
-[$-3.13$, 1.25] points. Their composition is flat. With trigger and gate
-fixed, the combined source finishes one decision above public context, but
-that difference comes from one issue and has paired randomization $p=1.0$.
-
-For protocol transparency, the originally selected prospective MLX policy is
-also flat: it reads 48 cases, accepts 28 revisions, repairs two errors, harms
-two correct answers, and finishes at 227/320. Its real-evidence result is one
-decision below neutral text. Thus neither the original prospective recipe nor
-the harmonized recipe establishes an intervention gain; the latter is used in
-the cross-platform table solely because it applies the same controller to all
-seven checkpoints.
-
-\subsection{Why a good error score is not yet a useful reading policy}
-
-Among the 93 initial errors, the file chosen by the shared context-plus-logit
-selector repairs 24. At least one of the five recorded real excerpts repairs
-36 errors, so source choice and revision control leave substantial headroom.
-However, 38 errors are also repaired by at least one neutral continuation.
-Another model call can therefore help even without repository content.
-
-\begin{table*}[t]
-\caption{Repairability among initially wrong decisions. ``Selected'' counts
-errors repaired by the shared context-plus-action-logit selector;
-``any real'' and ``any neutral'' are evaluator-informed best-of-five ceilings,
-not deployable policies. The final three columns give AUROC for ranking whether
-the selected real branch repairs the error. Their denominators are the errors
-in the second column, so small-model differences should be read cautiously.}
-\label{tab:test-repairability}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-Model & Errors & Selected & Any real & Any neutral & Action H & Logit ridge & Context + logits \\
-\midrule
-Gemma 3 1B & 35 & 10 & 15 & 18 & .560 & \best{.704} & .636 \\
-Gemma 2 2B & 20 & 4 & 4 & 5 & .141 & \best{.969} & .859 \\
-Gemma 3 4B & 17 & 3 & 7 & 6 & .452 & \best{.738} & \best{.738} \\
-Ministral 3B & 11 & 5 & 7 & 8 & .400 & \best{.533} & .367 \\
-Mistral 7B & 10 & 2 & 3 & 1 & .125 & .563 & \best{.938} \\
-\midrule
-Total / equal-model mean & 93 & 24 & 36 & 38 & .336 & .701 & \best{.708} \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-This table resolves an apparent contradiction. Raw action entropy is a strong
-error detector, but among errors its mean repairability AUROC is only .336.
-It often identifies a wrong decision for which the selected file is not
-useful. A learned logit reliability score reaches .701, and adding public
-context reaches .708, compared with .443 for context alone. This descriptive
-result suggests that learned logits contain information about actionability,
-but the frozen threshold and gate did not convert that ranking into higher
-final accuracy.
-
-Across all 1,600 real branches, there are 114 error-repairing branches and
-146 branches that break an initially correct decision. The neutral branches
-contain 119 repairs and 183 harms. We do not treat those branches as 1,600
-independent observations: all five branches from an issue share the same
-initial state, and the bootstrap resamples issues within repositories. At the
-issue level, 36 of 93 initial errors have at least one repairing real branch,
-while 45 of 227 initially correct decisions have at least one harmful real
-branch.
-
-An evaluator-informed oracle that opens whichever real branch is known to
-repair an error would reach 263/320, a gain of 36 with no harms. It is labeled
-nondeployable because it uses the protected answer to choose both the source
-and whether to retain the initial decision. Its large gain shows that the
-recorded branches contain useful opportunities; it does not show that any
-tested score can identify them online.
-
-Finally, a changed answer is not automatically a better answer. On the
-initial top-ranked branches, the decision changes 70 times: 24 changes are
-correct and 46 are incorrect. Ministral is the one special case in which all
-five observed changes are correct. We therefore do not interpret a strong
-post-read ranking on that model as a general acceptance mechanism unless it
-also distinguishes beneficial from harmful changes elsewhere.
-
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}
-\begin{groupplot}[
-  group style={group size=2 by 1,horizontal sep=1.1cm},
-  width=0.45\textwidth,height=5.5cm,
-  ybar,
-  symbolic x coords={G3-1B,G2-2B,G3-4B,Min-3B,M7B},xtick=data,
-  tick label style={font=\scriptsize},
-  x tick label style={rotate=18,anchor=east},
-  label style={font=\small},title style={font=\small\bfseries},
-  legend style={font=\scriptsize,draw=none,at={(0.5,-0.28)},anchor=north}]
-\nextgroupplot[
-  title={Among errors: predicting repairability},ylabel={AUROC},
-  ymin=0,ymax=1.05,legend columns=3]
-\addplot[fill=blue!55,draw=blue!75!black] coordinates
-  {(G3-1B,.560) (G2-2B,.141) (G3-4B,.452) (Min-3B,.400) (M7B,.125)};
-\addplot[fill=green!55,draw=green!50!black] coordinates
-  {(G3-1B,.704) (G2-2B,.969) (G3-4B,.738) (Min-3B,.533) (M7B,.563)};
-\addplot[fill=orange!65,draw=orange!80!black] coordinates
-  {(G3-1B,.636) (G2-2B,.859) (G3-4B,.738) (Min-3B,.367) (M7B,.938)};
-\legend{Action H,Logit ridge,Context + logits}
-\nextgroupplot[
-  title={How many initial errors can be repaired?},ylabel={errors},
-  ymin=0,ymax=20,ytick={0,5,10,15,20},legend columns=3]
-\addplot[fill=blue!55,draw=blue!75!black] coordinates
-  {(G3-1B,10) (G2-2B,4) (G3-4B,3) (Min-3B,5) (M7B,2)};
-\addplot[fill=green!55,draw=green!50!black] coordinates
-  {(G3-1B,15) (G2-2B,4) (G3-4B,7) (Min-3B,7) (M7B,3)};
-\addplot[fill=gray!45,draw=gray!70] coordinates
-  {(G3-1B,18) (G2-2B,5) (G3-4B,6) (Min-3B,8) (M7B,1)};
-\legend{Selected real,Any real,Any neutral}
-\end{groupplot}
-\end{tikzpicture}
-\caption{Why error prediction is not enough. Among initially wrong decisions,
-raw action entropy is weak at identifying which selected file will repair the
-answer, while learned logits are more informative (left). The best-of-five
-bars on the right are evaluator-informed ceilings: they show available
-headroom, not a deployable source selector.}
-\label{fig:test-diagnostics}
-\end{figure*}
-
-Leaving out one repository at a time does not change the end-to-end
-conclusion. Complete-policy uplift ranges from $-0.78$ to $+0.36$ percentage
-points; the real-minus-neutral effect ranges from $-0.39$ to 0.00. The
-independent recomputation, which reads the sealed raw records without the main
-analysis loader or feature extractor, reproduces every frozen policy decision
-and count exactly.
+Mistral 24B and Gemma 31B received independent \FIT{} calibration and
+\DEV{} selection under their Windows HIP serving regime. These analyses
+explain the frozen large-model policy, while its held-out effects are reported
+in Section~\ref{sec:amd-test}.
 
 \subsection{Large-model extension: FIT calibration on Windows HIP}
 \label{sec:amd-fit}
@@ -2409,1093 +2886,6 @@ complete large-model development result does not yet show a net benefit
 from repository facts themselves. Mistral remains at its initial accuracy.
 The locked test below evaluates both the final-answer gain and the
 real-minus-neutral contrast under these sealed choices.
-
-\subsection{Two-model HIP TEST: one recovery, no source-logit increment}
-\label{sec:amd-test}
-
-The 70 reserved issues yield the same 64 admitted public menus used by the
-MLX cohort; the six source or menu construction failures occur before any
-model call and are neither replaced nor filtered using outcomes. Both HIP
-models complete all 64 admitted issues, with a real and an exactly token-
-matched neutral continuation for each of five candidate files. Before opening
-the separate private answer archive, the AMD integrity check verifies 128 complete issue
-records, 640 file branches, 3,200 label rotations, unchanged source trees,
-and the pre-test method freeze. A second scoring path then recomputes every
-binary outcome and correct-file probability from the sealed decisions.
-
-Table~\ref{tab:amd-test-components} uses the same component definitions as
-the MLX analysis. Note-free action entropy ranks initial errors with AUROC
-.881 for Mistral and .912 for Gemma. CES-U is lower: .731 on 60 scoreable
-Mistral notes and .792 on all 64 Gemma notes. The four unscoreable Mistral
-notes remain in every policy denominator. Applying the \DEV{}-frozen
-action-entropy thresholds inspects 12 Mistral and 18 Gemma issues. With the
-initial top-ranked file and unconditional acceptance, it repairs two Gemma
-answers and no Mistral answers. That is a trigger component, not the complete
-policy.
-
-\begin{table*}[t]
-\caption{HIP \TEST{} component checks on 64 admitted issues per model. Source
-rows read one file on every issue and always use the revision. The gate row
-also reads every issue but fixes the initial top-ranked file. The trigger row
-fixes that same file and always accepts when triggered. Component effects
-cannot be added to obtain a policy effect.}
-\label{tab:amd-test-components}
-\centering
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{p{0.54\textwidth}cc}
-\toprule
-Quantity or fixed component & Mistral 24B Q8 & Gemma 31B Q8 \\
-\midrule
-Initial decision correct & 52/64 & 57/64 \\
-Initial-error AUROC: CES-U (scoreable notes) & .731 (60) & .792 (64) \\
-Initial-error AUROC: note-free action entropy & .881 (64) & .912 (64) \\
-Action-entropy trigger: reads; correct after top-file revision & 12; 52/64 & 18; 59/64 \\
-Always inspect, public-context file selector: correct & 56/64 & 60/64 \\
-Always inspect, context-plus-action-logit selector: correct & 57/64 & 60/64 \\
-Always inspect initial top file, paired acceptance gate: correct & 52/64 & 58/64 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The combined source selector adds one Mistral answer over public context under
-the always-inspect diagnostic (57 versus 56), while both Gemma selectors yield
-60. The selector is trained on change in answer correctness, not on predicting
-the benchmark patch file. This distinction matters for Gemma: the combined
-selector chooses the benchmark file on 26 issues versus 48 for public context,
-despite identical final-answer counts. Real evidence beats the matched neutral
-branch by three decisions for either Gemma selector. Source choice and final-
-answer correctness are therefore different measurements, and the always-read
-rows do not estimate the deployable policy.
-
-Table~\ref{tab:amd-test-policy} applies the shared recipe. The public-context
-row changes only the source selector; both rows use the same action-entropy
-trigger and paired post-read gate. Both selectors finish on exactly the same
-correct issues in each model. Mistral remains at 52/64. Gemma moves from 57/64
-to 58/64, and its one recovery is absent from the matched-neutral policy. The
-repository-stratified 95\% interval for either Gemma effect is [0, 4.69]
-percentage points. Omitting the 13 SymPy issues removes the gain. Mistral has
-no observed recovery or harm under the frozen policy; its within-benchmark
-bootstrap interval consequently collapses to zero, which does not bound its
-effect on new repositories.
-
-\begin{table*}[t]
-\caption{Shared policy on the HIP locked \TEST{}. Neutral applies the identical
-read and acceptance schedule to the matched neutral branch. $\Delta I$ is the
-change from no guidance; $\Delta P$ is the real-evidence result minus neutral.
-The two source rows hold the action-entropy trigger and paired gate fixed.}
-\label{tab:amd-test-policy}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrrrrr}
-\toprule
-Model & Source selector or baseline & Reads & Accepted & Correct & Neutral &
-$\Delta I$ & $\Delta P$ \\
-\midrule
-Mistral 24B & No guidance & 0 & 0 & 52/64 & 52/64 & 0 & 0 \\
- & Public context & 12 & 6 & 52/64 & 52/64 & 0 & 0 \\
- & Context + action logits & 12 & 4 & 52/64 & 52/64 & 0 & 0 \\
-\midrule
-Gemma 31B & No guidance & 0 & 0 & 57/64 & 57/64 & 0 & 0 \\
- & Public context & 18 & 12 & 58/64 & 57/64 & $+1$ & $+1$ \\
- & Context + action logits & 18 & 13 & 58/64 & 57/64 & $+1$ & $+1$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The trigger filters most source-selector differences. Public context and the
-combined selector choose different files on four Mistral and 27 Gemma issues
-over the full set, but on only two and five inspected issues. The gate then
-accepts different revisions on two Mistral issues and one Gemma issue without
-changing final correctness. Thus action logits add no final decision beyond
-public context in this controlled acquisition comparison.
-
-\begin{figure*}[t]
-\centering
-\begin{minipage}{0.47\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\linewidth,height=4.5cm,ymin=0.5,ymax=1.0,
-  ybar,bar width=10pt,enlarge x limits=0.27,
-  symbolic x coords={Mistral,Gemma},xtick=data,
-  ylabel={Initial-error AUROC},
-  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=2},
-  tick label style={font=\small}]
-\addplot+[fill=blue!55,draw=blue!75!black]
-  coordinates {(Mistral,0.731) (Gemma,0.792)};
-\addplot+[fill=orange!70,draw=orange!80!black]
-  coordinates {(Mistral,0.881) (Gemma,0.912)};
-\legend{CES-U,Action entropy}
-\end{axis}
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}{0.47\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\linewidth,height=4.5cm,ymin=0,ymax=4,
-  ybar,bar width=8pt,enlarge x limits=0.27,
-  symbolic x coords={Mistral,Gemma},xtick=data,
-  ytick={0,1,2,3,4},ylabel={Correct decisions gained over initial},
-  legend style={font=\scriptsize,at={(0.5,-0.22)},anchor=north,legend columns=3},
-  tick label style={font=\small}]
-\addplot+[fill=gray!50,draw=gray!75!black]
-  coordinates {(Mistral,0) (Gemma,2)};
-\addplot+[fill=teal!55,draw=teal!75!black]
-  coordinates {(Mistral,0) (Gemma,1)};
-\addplot+[fill=orange!70,draw=orange!80!black]
-  coordinates {(Mistral,0) (Gemma,1)};
-\legend{Trigger only,Context source,Context + logits}
-\end{axis}
-\end{tikzpicture}
-\end{minipage}
-\caption{The diagnostic--intervention gap on HIP \TEST{}. Action entropy ranks
-initial errors well (left). The trigger-only bar uses the initial top file and
-unconditional acceptance; the two complete-policy bars share the trigger and
-gate (right). Adding action logits to the source selector changes no final
-outcome.}
-\label{fig:amd-test-gap}
-\end{figure*}
-
-\paragraph{What the diagnostic signal identifies.}
-The flat Mistral policy does not mean that the five-file menu contains no
-useful evidence. Among its 12 initial errors, eight can be repaired by at least
-one recorded real-file branch, and seven have a real-branch correction that
-the matched neutral branch does not produce. Gemma has five hindsight-
-repairable errors among seven, all with such a factual contrast. An evaluator
-that knows the correct answer could retain initial successes and reach 60/64
-for Mistral and 62/64 for Gemma. This is an outcome-informed upper bound, not a
-deployable selector.
-
-Action entropy is therefore a credible error diagnostic, but its relation to
-repairability is much weaker. The initial top file repairs none of Mistral's
-12 errors. For Gemma it repairs three of seven; within those seven errors,
-action entropy ranks the three repairable cases with AUROC .25. Similarly, a
-frozen post-read score perfectly ranks Gemma's three top-file recoveries, but
-these are exactly its three changed top-file answers and no observed change is
-harmful. A simple change flag gives the same ranking, so this split cannot
-show that the gate distinguishes a good revision from a bad one.
-
-Across Mistral's 320 correlated real-file branches, there are 11 recoveries
-and 13 harms; the frozen paired gate accepts two recoveries and no harms.
-Across Gemma's branches there are seven recoveries and one harm; the gate
-accepts two recoveries and that harm. These are descriptive counterfactual
-counts, not 640 independent observations. They locate the bottleneck more
-precisely: logits reveal uncertainty, while choosing a repairable source and
-retaining its benefit safely remain unresolved. Full prespecified trigger,
-selector, and gate tables appear in Appendix~\ref{app:amd-test-methods}.
-
-Collecting the five-source counterfactual record averages 236 seconds per
-Mistral issue and 396 seconds per Gemma issue on the serial HIP server. These
-times include ten real or neutral continuations per issue and are not the
-latency of a deployed one-read policy. The paired acceptance signal also
-requires an extra neutral scoring pass; the study supports an outcome
-comparison rather than a deployment-speed claim.
-
-% The earlier one-model Results draft is retained below, excluded from the
-% compiled manuscript, until the TEST section is finalized. Its substantive
-% selected-file results remain available in the appendix.
-\iffalse
-
-The results follow the order in which a controller would act. Before reading
-a file, it must first recognize that the current decision may be wrong and
-then choose a useful source. After reading that source, it must decide whether
-the evidence justifies changing the answer. These are three distinct tests;
-success on an earlier test does not imply success on a later one.
-
-Table~\ref{tab:results-map} states both the current finding and the strength
-of evidence behind it. The main text reports the completed five-model,
-all-candidate \FIT{} experiment and the first completed expanded \DEV{} model
-block. The \FIT{} data calibrate the candidate signals. The 58 Gemma~3~1B
-development issues provide the first held-out estimate for those frozen
-models, but they are also used for policy selection and cannot support a
-five-model or final claim. The other four model blocks are running, and the
-unopened \TEST{} split will provide the final estimate.
-
-\begin{table*}[t]
-\caption{Map of the empirical claims in this section. ``Calibration'' means
-that the result is computed on the 90-issue \FIT{} split and cannot be read
-as held-out agent improvement. One of five expanded \DEV{} blocks is now
-complete; no cross-model or \TEST{} conclusion is available.}
-\label{tab:results-map}
-\centering
-\small
-\begin{tabular}{@{}p{0.25\textwidth}p{0.39\textwidth}p{0.23\textwidth}@{}}
-\toprule
-Question & Current five-model finding & Evidence status \\
-\midrule
-Can logits identify a likely error? & Decision-level action logits rank
-initial errors better than token-level CES on all five models, although the
-best score differs by model. & Completed \FIT{} calibration diagnostic \\
-Can logits choose what to inspect? & Pre-inspection logits do not
-consistently improve source choice over public repository features. &
-Completed \FIT{} calibration diagnostic \\
-Can logits decide whether to use what was read? & The evidence-aware gate
-removes several placebo gains, but the remaining factual gains are small and
-model-specific. & Completed exploratory \FIT{} analysis \\
-What happens on held-out expanded \DEV{}? & On Gemma~3~1B, no trigger passes
-all deployment guards. A context value selector and several post-read logit
-gates improve component outcomes, but the complete controller is not yet
-deployable. & One of five model blocks complete; global selection and
-\TEST{} pending \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\paragraph{Where the four-model tables went.}
-The earlier selected-file experiment covered Gemma~3~1B, Gemma~2~2B,
-Gemma~3~4B, and Ministral~3~3B; Mistral~7B was not run under that design. It
-answers the narrower question of whether to accept a revision after the
-model's initially chosen file has already been fixed. Because it cannot test
-source selection and reuses some initial states from the current experiment,
-we do not mix it with the five-model results or count it as a replication.
-Its full tables, controls, and model-by-model analysis are retained in
-Appendix~\ref{sec:earlier-fixed-source}.
-
-\subsection{Initial error detection: decision logits outperform token uncertainty}
-
-\begin{table*}[t]
-\caption{\FIT{} calibration diagnostic comparing prior logit-based agent
-methods on initial-error ranking. Values are AUROC on the same 90 calibration
-issues per model; values above .5 rank wrong initial answers above correct
-ones. Fixed scalar scores are evaluated directly, whereas fitted rows use
-leave-one-repository-out predictions. The mean is descriptive because models
-share issues. These values compare candidate signals; they are not held-out
-performance estimates. Literature rows are the trace-compatible adaptations in
-Table~\ref{tab:prior-method-coverage}. The dagger marks a CES reference below
-its prespecified 3,000-token deployment minimum. Bold marks the largest value
-in each model column and in the mean column.}
-\label{tab:error-auroc}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrr}
-\toprule
-Score & Gemma 3 1B & Gemma 2 2B & Gemma 3 4B & Ministral 3 3B & Mistral 7B & Mean \\
-\midrule
-\multicolumn{7}{l}{\emph{Token-level scores and prior-method adaptations}} \\
-CES-U & $.431^{\dagger}$ & .548 & .472 & .574 & .520 & .509 \\
-Mean token entropy & .425 & .524 & .470 & .586 & .540 & .509 \\
-Maximum token entropy & .428 & .604 & .502 & .540 & .426 & .500 \\
-Mean emitted-token NLL & .424 & .577 & .428 & .530 & .504 & .493 \\
-TARG prefix entropy & .401 & .558 & .517 & .545 & .547 & .513 \\
-TARG prefix margin & .418 & .616 & .611 & .598 & .582 & .565 \\
-UALA minimum & .449 & .589 & .454 & .487 & .535 & .503 \\
-UALA positional entropy & .451 & .447 & .419 & .534 & .580 & .486 \\
-UALA positional log-sum & .448 & .463 & .411 & .542 & .574 & .488 \\
-FLARE least-token confidence & .451 & .620 & .508 & .463 & .490 & .506 \\
-\addlinespace
-\multicolumn{7}{l}{\emph{Decision-level logit scores}} \\
-EGB-style action entropy & .535 & .783 & .704 & .757 & .720 & .700 \\
-Action-margin uncertainty & \best{.573} & .793 & .709 & .767 & .736 & .716 \\
-Action entropy before the note & .526 & .759 & .804 & .854 & .738 & .736 \\
-Decision-note influence & .499 & \best{.864} & \best{.838} & \best{.888} & .754 & \best{.768} \\
-Learned action-logit score & .520 & .846 & .590 & .762 & .721 & .688 \\
-\addlinespace
-\multicolumn{7}{l}{\emph{Non-logit and combined controls}} \\
-Note length, no logits & .449 & .450 & .414 & .527 & .573 & .483 \\
-Context only, no logits & .437 & .537 & .583 & .595 & .692 & .569 \\
-Context + action logits & .463 & .666 & .591 & .802 & \best{.768} & .658 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The broad comparison gives a sharper answer than CES alone. The token-level
-scores have mean AUROCs from .486 to .565. They are mostly near chance, and
-none is consistently useful across the five models. TARG's prefix margin is
-the strongest member of this group, but its mean AUROC is still only .565.
-In contrast, the simple decision-level scores average .700 to .768.
-Action-margin uncertainty is the best score on Gemma~3~1B, and
-decision-note influence is the best score on Gemma~2~2B, Gemma~3~4B, and
-Ministral~3~3B. On Mistral~7B, the combined context-plus-logit model is best.
-
-Decision-note influence deserves a cautious interpretation. It measures how
-much the model's own generated note moves its action distribution; it is an
-instability score, not a calibrated probability that the answer is wrong.
-Its strong ranking result is therefore useful evidence about where the signal
-lives, but it does not by itself define a safe controller. Similarly, the
-learned action-logit score is strong on Gemma~2~2B but is not the universal
-winner. The data support a family-level conclusion---decision-aligned logits
-are more informative than generic token uncertainty---rather than a claim
-that one scalar dominates every model.
-
-Adding action logits to the context-only model raises its point AUROC on all
-five checkpoints, although the increase is negligible on Gemma~3~4B and
-modest on Gemma~3~1B. The largest increases occur on Ministral~3~3B (.595 to
-.802) and Mistral~7B (.692 to .768). Repository-cluster bootstrap intervals
-and all out-of-fold scores are stored with the archived analysis files; this
-table is a method-development comparison, not a held-out generalization
-claim.
-
-The gap is conceptually sensible. CES summarizes the uncertainty of a
-free-form decision note. Action entropy and the learned score instead measure
-competition among the files the agent must choose between. The result supports
-using action logits as a diagnostic signal. It does not show that any available
-file contains the fact needed to repair the error.
-
-The result is useful but limited. AUROC rewards ranking errors, even if the
-available file contains nothing that can fix them. Error prediction is
-therefore a diagnostic result, not evidence that a logit-triggered agent will
-be more accurate.
-
-KnowNo and the Jev-style gate do not appear as additional AUROC rows for
-different reasons. KnowNo produces a conformal set and is evaluated as a
-stop/read policy. The public Jev confidence is a monotone rescaling of the
-largest action probability, so adding it as another ranking row would count
-the same signal twice. Both are retained for the downstream policy comparison.
-For every continuous score, expanded \DEV{} reports both its calibrated
-threshold and an equal inspection budget, together with $\dAgent$ and
-$\dFact$. Section~\ref{sec:first-expanded-dev} gives the first such
-comparison; the same frozen analysis will be applied to the other four
-checkpoints. This is the comparison that can determine whether better error
-ranking actually improves the agent.
-
-\subsection{Source selection: logits do not consistently choose better files}
-\label{sec:acquisition-results}
-
-The fixed-file experiment cannot answer this question because it always opens
-the model's initially preferred file. The all-candidate data remove that
-restriction by recording the result of inspecting every offered path from the
-same initial state. A deployable acquisition policy still has to rank those
-paths using only the initial logits and public file features; it cannot see a
-file's contents or counterfactual outcome before choosing it.
-
-\begin{table*}[t]
-\caption{Source selection and downstream value on the 90 all-candidate
-\FIT{} issues. ``Gold found'' counts how often the selected path is the file
-modified by the accepted patch. The two selectors are trained on the gold-file
-target with leave-one-repository-out predictions. ``Always use'' replaces the
-initial answer with the answer after reading that file. ``Gated'' applies the
-fitted post-read cross gate. For each model, bold marks the largest gold-file
-count and the largest $\Delta I$ across the three policies; ties are all bold.
-A positive gated $\Delta P$ is also bold because it is the only
-evidence-specific comparison in the row.}
-\label{tab:fit-acquisition}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{lrrrrrrr}
-\toprule
-& \multicolumn{3}{c}{Gold file found (of 90)} &
-  \multicolumn{2}{c}{Always-use $\Delta I$} &
-  \multicolumn{2}{c}{Gated} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-Model & Initial top & Context & Context+logits & Context & Context+logits & $\Delta I$ & $\Delta P$ \\
-\midrule
-Gemma 3 1B & 40 & \best{70} & 62 & $-9$ & $-8$ & \best{$+1$} & \best{$+1$} \\
-Gemma 2 2B & 65 & \best{70} & 64 & \best{$-1$} & $-2$ & \best{$-1$} & $-1$ \\
-Gemma 3 4B & 65 & \best{70} & 65 & \best{$+1$} & $-1$ & $0$ & $0$ \\
-Ministral 3 3B & \best{71} & 70 & \best{71} & \best{$+6$} & $+2$ & $+2$ & \best{$+1$} \\
-Mistral 7B & 71 & 70 & \best{72} & $-2$ & \best{$0$} & \best{$0$} & $0$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Table~\ref{tab:fit-acquisition} gives two different answers that should not be
-collapsed. First, pre-inspection logits do not consistently improve source
-selection over public context. Adding them lowers the gold-file count on the
-three Gemma checkpoints and raises it by only one or two files on the two
-Mistral-family checkpoints. Second, even selecting the benchmark's gold patch
-file does not guarantee a better next decision. The context selector finds it
-70 times for Gemma~3~1B, yet always using the resulting answer loses nine
-correct decisions. The model can misread a useful file, focus on an irrelevant
-excerpt from it, or revise a correct initial answer incorrectly.
-
-The post-read gate reduces this damage but does not solve the problem
-uniformly. It leaves small gains for Gemma~3~1B and Ministral~3~3B, is flat on
-Gemma~3~4B and Mistral~7B, and loses one decision on Gemma~2~2B. We therefore
-carry the context, action-logit, and combined selectors into expanded \DEV{}
-instead of declaring a \FIT{} winner. At present, the evidence supports action
-logits for error prediction, but not a general claim that they choose better
-sources than ordinary repository features.
-
-\subsection{Revision acceptance: factual gains are small and model-specific}
-
-\begin{table*}[t]
-\caption{Post-inspection acceptance on the five-model, all-candidate \FIT{}
-data. ``Initial'' is accuracy with no inspection. ``Accepted'' is the number
-of revisions used by the evidence-aware gate. $\Delta I$ is the change in
-correct answers relative to the initial decision. $\Delta P$ compares the
-same policy under real evidence and token-matched neutral text. Predictions
-are leave-one-repository-out within \FIT{} and remain exploratory. Bold marks
-the largest positive $\Delta I$ and $\Delta P$; ties are all bold. Initial
-accuracy and the number accepted are descriptive rather than optimization
-targets.}
-\label{tab:gate-headline}
-\centering
-\small
-\setlength{\tabcolsep}{7pt}
-\begin{tabular}{lrrrr}
-\toprule
-Model & Initial & Accepted & $\Delta I$ & $\Delta P$ \\
-\midrule
-Gemma 3 1B & 40/90 & 22 & \best{+2} & \best{+1} \\
-Gemma 2 2B & 65/90 & 34 & 0 & 0 \\
-Gemma 3 4B & 65/90 & 37 & 0 & 0 \\
-Ministral 3 3B & 71/90 & 34 & \best{+2} & \best{+1} \\
-Mistral 7B & 71/90 & 20 & +1 & 0 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}
-\begin{groupplot}[
-  group style={group size=2 by 1,horizontal sep=1.2cm},
-  width=0.45\textwidth,height=5.1cm,
-  ybar,
-  symbolic x coords={G3-1B,G2-2B,G3-4B,Min-3B,M7B},
-  xtick=data,
-  xticklabel style={font=\scriptsize},
-  tick label style={font=\scriptsize},
-  label style={font=\small},
-  title style={font=\small\bfseries},
-  legend style={font=\scriptsize,draw=none,at={(0.5,-0.24)},anchor=north,
-    legend columns=3}]
-\nextgroupplot[
-  title={Initial-error prediction},
-  ylabel={AUROC},ymin=.4,ymax=1.0,
-  ytick={.4,.5,.6,.7,.8,.9,1.0}]
-\addplot[fill=gray!45,draw=gray!70] coordinates
-  {(G3-1B,.431) (G2-2B,.548) (G3-4B,.472) (Min-3B,.574) (M7B,.520)};
-\addplot[fill=blue!55,draw=blue!75!black] coordinates
-  {(G3-1B,.535) (G2-2B,.783) (G3-4B,.704) (Min-3B,.757) (M7B,.720)};
-\addplot[fill=purple!55,draw=purple!75!black] coordinates
-  {(G3-1B,.520) (G2-2B,.846) (G3-4B,.590) (Min-3B,.762) (M7B,.721)};
-\legend{CES-U,Action entropy,Learned logit score}
-\nextgroupplot[
-  title={One-read acceptance},
-  ylabel={Net decisions},ymin=-.5,ymax=2.5,
-  ytick={0,1,2}]
-\addplot[fill=green!55,draw=green!50!black] coordinates
-  {(G3-1B,2) (G2-2B,0) (G3-4B,0) (Min-3B,2) (M7B,1)};
-\addplot[fill=orange!65,draw=orange!80!black] coordinates
-  {(G3-1B,1) (G2-2B,0) (G3-4B,0) (Min-3B,1) (M7B,0)};
-\legend{$\Delta I$,$\Delta P$}
-\end{groupplot}
-\end{tikzpicture}
-\caption{Five-model, leave-one-repository-out \FIT{} summary. Action-level
-logits predict initial errors better than CES-U, but the one-read acceptance
-gain is small. The right panel separates the change in correct decisions
-($\Delta I$) from the stricter real-versus-neutral factual contrast
-($\Delta P$). These are method-development results, not expanded \DEV{}.}
-\label{fig:headline}
-\end{figure*}
-
-The matched neutral branch is essential to this result. A simpler controller
-fitted only to the post-read real-evidence logits gives
-$\Delta I=(+2,+1,+1,+2,+1)$ across the five models, but its $\Delta P$ is
-zero for every model. In plain language, its entire apparent benefit can be
-reproduced by replacing the file with neutral text and asking the model to
-decide again. This is a reconsideration effect, not evidence use.
-
-The evidence-aware gate gives
-$\Delta I=(+2,0,0,+2,+1)$ and $\Delta P=(+1,0,0,+1,0)$ in the model order of
-Table~\ref{tab:gate-headline}. The Mistral~7B gain is therefore a generic
-revision gain under this control, not evidence-specific. Only Gemma~3~1B and
-Ministral~3~3B retain one net decision that succeeds with the real excerpt but
-not its token-matched neutral counterpart.
-
-This distinction changes the interpretation. A positive $\Delta I$ alone says
-that another pass through the model improved some decisions. It does not show
-that the file supplied the reason for the improvement. The stricter
-$\Delta P$ contrast removes the apparent gains for Gemma~2~2B and
-Gemma~3~4B, and it shows that Mistral~7B's one-decision gain is also reproduced
-by neutral text. The remaining factual effects are encouraging but small,
-model-specific, and measured on \FIT{}. The completed five-model \DEV{}
-analysis below tests whether these patterns transfer beyond calibration.
-
-\subsection{First held-out all-candidate development result}
-\label{sec:first-expanded-dev}
-
-We begin the completed five-model \DEV{} analysis with Gemma~3~1B. All 58
-issues and all 290 real/neutral candidate branches passed the structural and
-protected-evaluation checks. The calculations below use only the references,
-coefficients, feature directions, and candidate thresholds frozen from the 90
-\FIT{} issues. No \DEV{} outcome was used to change a score formula. Because
-\DEV{} is also the policy-selection split, these results are held out with
-respect to fitting but are not final confirmation. The other four completed
-model blocks are reported below; \TEST{} outcomes remain unopened.
-
-The no-guidance model is correct on 19 of 58 issues. We report two changes
-from that baseline. As above, $\Delta I$ is the number of additional correct
-decisions under real evidence. $\Delta P$ compares the same schedule under
-real evidence and exact-token neutral text. A positive $\Delta I$ can arise
-from useful evidence or from another chance to answer; a positive $\Delta P$
-is the stricter evidence-specific result.
-
-\paragraph{Inspection triggers.}
-Table~\ref{tab:expanded-dev-trigger} gives every available pre-inspection
-score at a common 15-of-58 budget. This table answers two questions in the
-same rows but keeps their columns separate: AUROC and average precision (AP)
-measure error ranking, while final accuracy and $\Delta I/\Delta P$ measure
-what happens when the selected issues actually receive the initial top-ranked
-file. The error prevalence is 39/58, so AP should be read against a .672
-prevalence baseline rather than against zero.
-
-\begin{table*}[t]
-\caption{First expanded \DEV{} trigger comparison on Gemma~3~1B. Except for
-the three policy controls and the source-native KnowNo row, every score opens
-the initial top-ranked file on exactly 15 of 58 issues. ``Correct'' is final
-real-evidence accuracy; Rec./harm counts wrong initial decisions repaired and
-correct initial decisions broken. ``FIT gate'' says whether the score's
-reference and construction passed the frozen pre-\DEV{} minimums; it does not
-mean that its \DEV{} policy passed deployment guards. The dagger marks
-diagnostics that failed that FIT gate. Choice-H and EGB action entropy are one
-algebraic ranking and are shown once. The superscript N marks KnowNo's native
-set-size policy, which opens 55 issues and is not an equal-budget row. Bold
-marks the best value among the 15-read rows in each quantitative column; ties
-are all bold.}
-\label{tab:expanded-dev-trigger}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}p{0.265\textwidth}rrrrrrr c@{}}
-\toprule
-Trigger score & AUROC & AP & Reads & Correct & $\Delta I$ & $\Delta P$ & Rec./harm & FIT gate \\
-\midrule
-\multicolumn{9}{l}{\emph{Policy controls}} \\
-No guidance & -- & -- & 0 & 19/58 & 0 & 0 & 0/0 & -- \\
-Hash-random trigger & -- & -- & 15 & 19/58 & 0 & $-2$ & 3/3 & -- \\
-Always read initial top file & -- & -- & 58 & 22/58 & $+3$ & $-2$ & 14/11 & -- \\
-\addlinespace
-\multicolumn{9}{l}{\emph{CES, token-level scores, and prior-method adaptations}} \\
-CES-U$^{\dagger}$ & .463 & .686 & 15 & 19/58 & 0 & $-1$ & 5/5 & No \\
-CES-Action$^{\dagger}$ & .460 & .685 & 15 & 19/58 & 0 & $-1$ & 5/5 & No \\
-Inverse CES$^{\dagger}$ (ablation) & .537 & .667 & 15 & 20/58 & $+1$ & 0 & 3/2 & No \\
-Mean token entropy & .467 & .690 & 15 & 18/58 & $-1$ & $-2$ & 4/5 & Yes \\
-Maximum token entropy & .499 & .709 & 15 & 20/58 & $+1$ & 0 & 5/4 & Yes \\
-Mean emitted-token NLL & .472 & .687 & 15 & 17/58 & $-2$ & $-3$ & 4/6 & Yes \\
-TARG prefix entropy & .493 & .678 & 15 & 18/58 & $-1$ & $-3$ & 3/4 & Yes \\
-TARG prefix margin & .514 & .716 & 15 & 19/58 & 0 & $-1$ & 4/4 & Yes \\
-UALA minimum & .536 & .698 & 15 & 21/58 & $+2$ & $-2$ & 5/3 & Yes \\
-UALA positional entropy & .565 & .769 & 15 & 20/58 & $+1$ & $-5$ & 4/3 & Yes \\
-UALA positional log-sum & .567 & .770 & 15 & \best{22/58} & \best{$+3$} & $-3$ & 5/2 & Yes \\
-FLARE least-token confidence & .472 & .665 & 15 & 16/58 & $-3$ & $-2$ & 4/7 & Yes \\
-\addlinespace
-\multicolumn{9}{l}{\emph{Decision-level logits and fitted controls}} \\
-Choice-H / EGB action entropy & .583 & .747 & 15 & 19/58 & 0 & $-1$ & 3/3 & Yes \\
-Action entropy before the note & \best{.677} & .786 & 15 & 18/58 & $-1$ & $-4$ & 3/4 & Yes \\
-One minus action margin & .652 & .797 & 15 & 20/58 & $+1$ & $+1$ & 5/4 & Yes \\
-Action-space logit margin & .666 & \best{.804} & 15 & 20/58 & $+1$ & $+2$ & 5/4 & Yes \\
-Label-rotation instability & .505 & .673 & 15 & 18/58 & $-1$ & 0 & 4/5 & Yes \\
-Decision-note influence & .379 & .659 & 15 & 21/58 & $+2$ & \best{$+4$} & 6/4 & Yes \\
-Jev-style inverse max probability & .613 & .772 & 15 & 20/58 & $+1$ & $+1$ & 4/3 & Yes \\
-Learned logit score$^{\dagger}$ & .487 & .660 & 15 & 19/58 & 0 & $-1$ & 4/4 & No \\
-Learned logit score without CES & .511 & .694 & 15 & 20/58 & $+1$ & 0 & 5/4 & Yes \\
-Context only, no logits & .571 & .784 & 15 & \best{22/58} & \best{$+3$} & 0 & 5/2 & Yes \\
-Context + logits$^{\dagger}$ & .517 & .713 & 15 & 19/58 & 0 & $-1$ & 4/4 & No \\
-Note length (non-logit control) & .566 & .765 & 15 & 21/58 & $+2$ & $-4$ & 5/3 & No \\
-KnowNo conformal set$^{\mathrm{N}}$ & -- & -- & 55 & 22/58 & $+3$ & $-1$ & 13/10 & Yes \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Three points matter. First, CES-U has error AUROC .463 and produces no net
-accuracy gain at equal budget; its real-evidence policy is one decision worse
-than its neutral counterpart. Gemma~3~1B's CES reference is also below the
-frozen 3,000-token construction minimum, so this is a reported diagnostic,
-not an eligible deployment result. Second, the best error-ranking score is
-not the best intervention score. Action entropy before the note has AUROC
-.677 yet loses one decision and has $\Delta P=-4$. Decision-note influence
-has AUROC .379 yet gains two decisions and has $\Delta P=+4$. Error ranking
-and evidence value are empirically different targets.
-
-Third, the positive point estimates are still uncertain. The 15-read
-decision-note-influence policy has $\Delta I=+2$ (3.4 percentage points; 95\%
-repository-stratified interval $[-6.9,13.8]$) and $\Delta P=+4$ (6.9 points;
-$[0.0,15.5]$). The context-only trigger gains three decisions but has
-$\Delta P=0$. None of the eligible calibrated threshold rules passes every
-frozen deployment guard, principally because the small set of exposed
-initially correct decisions is harmed too often. The fail-closed deployment
-choice for this checkpoint is therefore no inspection. We do not select a
-global logit trigger until the other four model blocks finish.
-
-\paragraph{Which file to inspect.}
-The expanded branches also let us test source choice directly. The three
-learned selectors use the same pre-inspection feature families but different
-\FIT{} targets. The patch-file target predicts whether a candidate is the file
-modified by the accepted patch. The agent-value target predicts which
-candidate produces the largest relative increase in probability assigned to
-the correct file after a real read. The evidence-value target instead predicts
-the corresponding real-minus-neutral increase. These targets were fitted on
-\FIT{} and are all reported; none is chosen after seeing \DEV{}.
-
-\begin{table*}[t]
-\caption{Held-out source selection on the 58 Gemma~3~1B expanded \DEV{}
-issues. Every row opens one candidate on every issue and always uses the
-resulting direct revision, so the table isolates source selection rather than
-a complete controller. ``Patch file'' counts selections of the file modified
-by the accepted benchmark patch. The learned target names are defined in the
-text. Bold marks the largest patch-file count, final correct count,
-$\Delta I$, and $\Delta P$; ties are all bold.}
-\label{tab:expanded-dev-acquisition}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{0.30\textwidth}p{0.16\textwidth}rrrrr@{}}
-\toprule
-Selector & \FIT{} target & Patch file & Correct & $\Delta I$ & $\Delta P$ & Rec./harm \\
-\midrule
-Initial top-ranked file & Fixed & 19 & 22/58 & $+3$ & $-2$ & 14/11 \\
-Hash-random file & Fixed & 18 & 20/58 & $+1$ & $-8$ & 11/10 \\
-Runner-up action logit & Fixed & 20 & 21/58 & $+2$ & $-4$ & 12/10 \\
-Least-likely action (control) & Fixed & 6 & 22/58 & $+3$ & 0 & 12/9 \\
-\addlinespace
-Pre-action logits & Patch file & 19 & 22/58 & $+3$ & $-2$ & 14/11 \\
-Public context & Patch file & \best{47} & 20/58 & $+1$ & $-3$ & 12/11 \\
-Context + action logits & Patch file & 46 & 22/58 & $+3$ & 0 & 14/11 \\
-\addlinespace
-Pre-action logits & Agent value & 14 & 23/58 & $+4$ & $+1$ & 13/9 \\
-Public context & Agent value & 3 & \best{28/58} & \best{$+9$} & \best{$+5$} & 16/7 \\
-Context + action logits & Agent value & 7 & \best{28/58} & \best{$+9$} & $+4$ & 17/8 \\
-\addlinespace
-Pre-action logits & Evidence value & 7 & 22/58 & $+3$ & $-1$ & 12/9 \\
-Public context & Evidence value & 2 & 20/58 & $+1$ & $+1$ & 13/12 \\
-Context + action logits & Evidence value & 2 & 20/58 & $+1$ & \best{$+5$} & 12/11 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The target matters more than the presence of logits on this model. The public
-context selector trained to find the patch file finds it on 47/58 issues, yet
-final accuracy is only 20/58. The same feature family trained on agent value
-selects the patch file only three times but reaches 28/58, a gain of nine
-decisions. This does not imply that the benchmark patch file is irrelevant.
-It shows that another offered file can contain enough related information to
-change the localization decision, and that ``found the patch file'' is not a
-sufficient proxy for intervention value.
-
-The context-only and context-plus-logit agent-value selectors both reach
-28/58. Their $\Delta I$ is 15.5 percentage points with a 95\% interval of
-$[1.7,29.3]$. Their information-specific gains are five and four decisions,
-respectively, but both intervals include zero. Pre-action logits alone reach
-23/58. Thus this first held-out block supports training the acquisition target
-on downstream value, but it does not show that logits improve source choice
-beyond ordinary repository context.
-
-\paragraph{Whether to use the post-read decision.}
-Finally, Table~\ref{tab:expanded-dev-acceptance} fixes the source to the
-initial top-ranked file and opens it on every issue. Each fitted gate then
-chooses whether to use the post-read decision or retain the initial one. The
-zero threshold has its natural interpretation: accept only when the
-\FIT{}-trained model predicts positive value. This is the stage at which the
-held-out logit results are strongest.
-
-\begin{table*}[t]
-\caption{Held-out post-inspection acceptance on the first expanded \DEV{}
-model block. Every method reads the initial top-ranked file on all 58 issues;
-``Accepted'' counts revisions used. The paired gates require both the real and
-token-matched neutral action distributions. Bold marks the largest final
-correct count, $\Delta I$, and $\Delta P$; ties are all bold.}
-\label{tab:expanded-dev-acceptance}
-\centering
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{0.43\textwidth}rrrrr@{}}
-\toprule
-Acceptance rule & Accepted & Correct & $\Delta I$ & $\Delta P$ & Rec./harm \\
-\midrule
-Always use the post-read decision & 58 & 22/58 & $+3$ & $-2$ & 14/11 \\
-Post-read logits & 26 & 23/58 & $+4$ & $+3$ & 7/3 \\
-Real--neutral logit contrast & 12 & \best{27/58} & \best{$+8$} & $+3$ & 8/0 \\
-Paired switch-value score & 1 & 18/58 & $-1$ & 0 & 0/1 \\
-Combined logit features & 23 & 23/58 & $+4$ & $+1$ & 7/3 \\
-Public context only & 16 & 20/58 & $+1$ & $+3$ & 4/3 \\
-Context + combined logits & 22 & 23/58 & $+4$ & \best{$+4$} & 7/3 \\
-Post-read value AND paired evidence gate & 10 & 24/58 & $+5$ & $+3$ & 5/0 \\
-Combined value AND paired evidence gate & 11 & 25/58 & $+6$ & $+2$ & 6/0 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Always accepting the post-read answer adds three correct decisions, but real
-evidence is two decisions worse than neutral text on the same schedule. The
-paired real--neutral logit model is more selective: it accepts 12 revisions,
-recovers eight errors, causes no harms, and reaches 27/58. Its $\Delta I=+8$
-is 13.8 percentage points with a 95\% interval of $[6.9,22.4]$. The stricter
-factual contrast is $\Delta P=+3$, or 5.2 points with interval $[0.0,10.3]$.
-The two-score gates also cause no observed harms, reaching 24/58 and 25/58.
-
-This is positive evidence for the post-inspection hypothesis, but it is a
-component result, not an end-to-end policy. The paired model requires an extra
-neutral scoring branch, every issue was inspected, and Gemma~3~1B still lacks
-an admissible pre-inspection trigger. The result therefore supports a specific
-claim: changes in the action logits after reading can identify useful
-revisions better than accepting every revision. It does not yet show that a
-logit-only agent knows when to read or which file to choose. The same frozen
-tables will receive the other four model blocks as they finish; cross-model
-selection waits for those results.
-
-\subsection{What the completed results do---and do not---show}
-
-The completed runs now support three claims at different levels of evidence.
-First, \FIT{} shows that logits over a bounded action menu can predict when a
-small agent is wrong, often better than CES over generated text. Second, the
-first held-out block confirms that error prediction and intervention value
-are not the same ranking problem. Third, after one file is read, frozen
-post-read logit changes can identify a subset of revisions that improves this
-model. The paired acceptance rule's eight recoveries and zero harms are the
-strongest positive held-out result in the paper so far.
-
-The results do not yet support a complete logit controller. The best held-out
-source selector is context based, adding action logits does not improve its
-accuracy, and no pre-inspection trigger passes every deployment guard. The
-positive acceptance result is also available for only one checkpoint and its
-information-specific effect is three decisions, smaller than its total gain
-of eight. These conclusions may strengthen, weaken, or reverse when the other
-four model blocks finish. The calibration-size ablation in
-Table~\ref{tab:calibration-size} shows that CES rankings are numerically
-stable with fewer issues, but that is a cost result rather than evidence of
-agent improvement.
-
-The prospective comparison is deliberately broader than the proposed gate.
-On the remaining expanded \DEV{} blocks and on \TEST{}, the same issues are
-used to compare CES,
-the trace-compatible TARG, UALA, FLARE, EGB, KnowNo, and Jev-style baselines,
-the standalone token- and action-logit scores, the learned logit-only monitor,
-context-only and context-plus-logit controls, and non-logit intervention
-baselines. Each eligible continuous method will be shown with its calibrated
-threshold and at a common inspection budget. A method with no admissible
-threshold remains visible as nondeployable rather than disappearing. The
-Gemma~3~1B table already follows this rule: CES remains visible, even though
-its reference is too small for deployment and its held-out point result is
-not favorable. Only after the five-model \DEV{} choices are frozen will
-\TEST{} be opened once.
-
-\FloatBarrier
-\fi
-
-\FloatBarrier
-\section{Related Work}
-
-\paragraph{Uncertainty and hallucination detection.}
-Token probabilities, sequence likelihoods, sampling disagreement, and semantic
-entropy are widely used to identify unreliable language-model generations
-\cite{malinin2021uncertainty} \cite{kadavath2022know}
-\cite{semanticentropy} \cite{farquhar2024detecting}. CES belongs to this family but calibrates token entropy
-against a model-specific reference distribution \cite{ces}. ProbeCal and
-related work study how uncertainty can be made more comparable or useful
-without equating raw confidence with correctness \cite{probecal,
-guo2017calibration}. Our question begins one step later: after an unreliable
-decision is detected, can the uncertainty signal choose an action that repairs
-it?
-
-\paragraph{Uncertainty-aware agents.}
-UALA uses uncertainty to decide when an answer should be accepted or referred
-to external help; KnowNo forms calibrated sets of plausible robot actions and
-asks for help when the choice remains ambiguous \cite{uala,knowno}. These are
-agent-control results, not merely error-detection studies. EGB directs search
-to uncertain branches in long-horizon tool use, whereas SAUP propagates
-uncertainty across a sequence of decisions \cite{egb,saup}. Our one-read task
-tests a narrower question: given a fixed menu and one possible observation,
-can a logit-derived rule improve the final action and exceed a matched neutral
-extra call? The present traces cannot reproduce multi-step branching or
-uncertainty propagation.
-
-\paragraph{Adaptive retrieval.}
-FLARE and DRAGIN use generation-time signals to decide when retrieval is
-needed; FLARE also constructs a query from an anticipated sentence and
-regenerates low-confidence text \cite{flare,dragin}. Self-RAG learns retrieve
-and critique decisions \cite{selfrag}. TARG uses a short retrieval-free draft
-to gate retrieval from prefix-logit uncertainty \cite{targ}. These papers
-address the first decision in our loop directly. Our additional tests concern
-which of five unopened files to read and whether the resulting answer should
-replace the initial one. The token-matched neutral branch supplies a paired
-control for the second model call. We compare reconstructible signals from
-the published methods, not their full retrieval systems or reported task
-performance.
-
-\paragraph{Selective escalation and model routing.}
-Model cascades allocate expensive calls using predictions of relative model
-quality \cite{dekoninck2025cascade}. Recent step-level agent handoff and
-escalation-signal evaluations make the same practical distinction between
-detecting a weak answer and predicting that a stronger model will improve it
-\cite{younesi2026stepgate,pishehvar2026escalation}. Our measured intervention
-is different: the agent obtains one repository observation and may revise its
-own bounded file choice. The matched neutral continuation tests whether that
-observation helps beyond another call. We do not infer a model-handoff gain
-from the error-ranking results; a routed agent would require its own paired,
-cost-aware evaluation.
-
-\paragraph{Decision models and agent harnesses.}
-ReAct and Toolformer establish the broader pattern of interleaving model
-predictions with environment actions \cite{react,toolformer}. Jev and related
-decision models expose probabilities over a bounded action menu, making them a
-natural interface between a language model and a harness
-\cite{typesafejev} \cite{innerjev} \cite{jevharness}. Our results support that
-interface for error diagnosis: action probabilities are often more informative
-than entropy over an explanation. The Jev-style row here uses confidence
-derived from our models' bounded choices; we do not evaluate a separately
-trained decision model. Confidence over the current actions does not itself
-estimate the value of a new observation, which is the additional target in
-our controller.
-
-\section{Discussion}
-
-\subsection{What the CES result means}
-
-CES was designed to recognize a generation whose entropy pattern differs from
-a reference set. That remains a sensible hallucination-detection question. In
-our agent loop, however, the target is not ``is this note unusual?'' but ``will
-this particular observation improve the next decision?'' The two targets can
-diverge. A low-CES note may still encode a confidently wrong file choice, and
-a high-CES note may have no useful file available. This explains why reversing
-the CES direction occasionally looked helpful in early analyses: the score was
-correlated with some task states, but it did not identify the measured value
-of the fixed observation.
-
-The correct conclusion is not that CES is implemented incorrectly or has no
-use. Equation~\ref{eq:ces} is computed separately for every model from the
-saved full-vocabulary entropies, and reference fitting is kept distinct from
-threshold selection. On five-model \DEV{}, canonical CES has mean error AUROC
-.528; on the five-model locked \TEST{} it has .512. Action entropy reaches
-.783 and .774 on the same splits. The two HIP checkpoints repeat the gap:
-CES-U reaches .731 and .792, while action entropy reaches .881 and .912.
-Across all seven locked-test rows, the equal-model means are .583 and .809.
-The test therefore confirms that CES-U is not the best initial-error signal
-for this bounded repository decision. On the five-model block, CES is somewhat
-more informative than raw action entropy for ranking repairability among
-errors (.537 versus .336 mean AUROC), but a learned logit model is stronger
-(.701). CES-Faithful may improve hallucination ranking once independent
-faithfulness labels are available, but no reference construction can by
-itself make an irrelevant file useful or decide whether the model can use it.
-
-\subsection{What logits can already do for an agent harness}
-
-The diagnostic result is operationally useful even though the tested reading
-policy is flat. Action entropy is computed from bounded decision logits and
-requires no sampled ensemble, second judge, or generated explanation. Our
-label-balanced implementation uses $K$ short next-token scoring passes for a
-$K$-action menu, so the signal is not computationally free; once those action
-scores exist, however, the entropy itself adds negligible cost. It exceeds
-the public-context error model on all seven checkpoints, by .183 AUROC on the
-equal-model mean. That consistency supports evaluating it as a risk signal
-for selective logging, human review, escalation to a stronger model, or
-allocation of an independent verification tool. These uses require their own
-downstream evaluation, but they ask the score to do what the present evidence
-shows it can do: rank likely errors.
-
-The result does not justify treating entropy as a universal stop rule. Two MLX
-models have no admissible \DEV{} threshold under the deployment constraints,
-and AUROC does not determine a threshold or an acceptable harm rate. The
-practical object to export is therefore a model-specific risk score with an
-explicit fail-closed action, not a claim that one entropy cutoff transfers
-across checkpoints. Calibrating this diagnostic needs labeled initial
-decisions, but not the exhaustive real--neutral branch collection required by
-the source selector and acceptance gate.
-
-\subsection{Pre- and post-inspection logits have different jobs}
-
-The motivating intuition is sound: if the model is uncertain given its
-current facts, the agent should consider obtaining a fact that resolves the
-uncertainty. The missing phrase is ``that resolves it.'' Before inspection,
-the model has no evidence-conditioned logits. Its probabilities can reveal
-which actions are in competition, but the acquisition policy must still infer
-which available memory, document, or tool output is likely to distinguish
-them. The appropriate target is the expected value of inspecting each source,
-not uncertainty by itself.
-
-After inspection, the decision changes. The agent has already paid for one
-observation and now has a new action distribution. The useful signal is no
-longer simply that the original state was uncertain. It is whether the
-distribution changed in a way that has predicted better decisions during
-calibration, and whether that change is stronger for real evidence than for a
-matched neutral prompt. This is why the acceptance model uses post-read
-features and a different target from the acquisition model.
-
-Development suggested that both stages might work: in the MLX block a
-context-plus-logit source selector added 12 decisions, and the selected
-post-read gate added nine. Locked test does not reproduce those gains. On the
-five MLX models, always using the shared selector's revision loses four
-decisions and the paired gate alone loses three. On HIP test, the combined
-selector adds one Mistral answer over context under always-read evaluation but
-adds none under the complete policy. Across the shared seven-model policy,
-replacing public-context selection with context-plus-action-logit selection
-changes one of 448 final decisions. The conceptual division is still
-necessary, but the tested estimators are not reliable enough to support an
-intervention claim.
-
-The division of labor extends beyond files. Before a shell command, the
-alternatives might be inspect, test, edit, or finish; pre-inspection logits can
-help value which result to obtain. After the command returns, post-inspection
-logits can help decide whether the result supports a different action. Memory
-is not replaced by logits. Rather, logits help govern which memory is requested
-and whether its contents should alter the decision. In a multi-turn agent,
-both calculations must be repeated because each observation changes the state,
-the action menu, and the value of later facts.
-
-\subsection{Why the neutral branch changes the interpretation}
-
-Without a neutral branch, every correction after evidence looks like a success
-for retrieval. On five-model \DEV{}, always using the post-read answer gains
-seven decisions but causes 15 harms, and only one net decision separates real
-evidence from neutral text. The selected paired gate improves the total by
-nine and the factual contrast by five. Even there, the factual interval
-includes zero. The model often benefits from another prompt, and the neutral
-comparison prevents that reconsideration effect from being credited
-automatically to repository evidence.
-
-Test makes that warning stronger. In the MLX block, 36 of 93 errors can be
-repaired by at least one real excerpt, but 38 can be repaired by at least one
-neutral continuation. In the HIP block, at least one real branch can repair
-13 of 19 errors, yet the shared policy recovers only one. Across the common
-policy, real evidence finishes two decisions above neutral text over 448
-model--issue evaluations. This small positive contrast does not imply that
-repository evidence is useless or sufficient: it shows that the controller
-captures very little of the available hindsight headroom.
-
-\subsection{What the locked evidence supports}
-
-The distinction between a warning and a useful action is the main empirical
-result. Action entropy is a strong and repeatable error diagnostic on all
-seven checkpoints. On the five-model block it does not identify
-repairability: among errors, its mean AUROC for whether the selected file
-repairs the decision is .336. Learned logits and context-plus-logit features
-rank that narrower target better, at .701 and .708, but the shared trigger and
-gate do not turn those rankings into a material gain. The common policy moves
-from 336/448 to 337/448; its incremental source-logit effect over public
-context is also one decision.
-
-The locked evidence therefore supports a diagnostic claim but not a useful
-intervention claim for this controller. Error risk, source value, and revision
-value are different random variables. A method may estimate the first well
-while failing on the latter two. Reporting only AUROC would hide that failure;
-reporting only the nearly flat policy would hide the useful warning signal.
-
-A natural follow-up for the two HIP checkpoints is a different harness and
-outcome: full software repair with a sequential coding agent. A risk score
-could decide when to request an independent check or another model, but its
-target would be the \emph{incremental benefit of that specific escalation},
-not merely initial error. Free-form shell commands have no natural five-file
-action menu, so the decision score and its cost would need to be defined and
-validated anew. Calibration, budget selection, and final evaluation would
-require distinct issues, with accuracy--cost and risk--coverage curves that
-include the scoring overhead. The present \TEST{} labels have been opened;
-another analysis of these issues could only be exploratory.
-
-\section{Limitations}
-
-The task isolates file localization rather than full software repair. The
-correct file is placed in a five-file matched candidate set, so the benchmark
-does not measure open-world retrieval coverage or whether the agent can write
-a correct patch. Correctness is determined from the accepted developer patch;
-another file might still be reasonable to inspect. Every issue permits only
-one read, and an agent cannot search again after an unhelpful excerpt. Results
-may not transfer to web research, embodied agents, or long conversations.
-
-The issues and repositories are public, and we do not have a reliable record
-of which examples or repository snapshots appeared in each checkpoint's
-pretraining or instruction-tuning data. Memorization could affect absolute
-localization accuracy. The within-issue uncertainty and real--neutral
-comparisons reduce neither that possibility nor the need for a later
-replication on newly created tasks.
-
-The five primary models are small, instruction-tuned, and quantized for local
-MLX inference. The 24B and 31B Q8 Windows HIP models extend the size range,
-and all seven locked tests are complete. Model family, quantization, and
-backend change with size, so these results cannot isolate a scaling effect.
-Quantization can also change logit calibration even when the top action is
-unchanged; we calibrate each served checkpoint separately but do not provide a
-full-precision replication.
-The HIP models begin test at 52/64 and 57/64; the latter leaves only seven
-errors to repair. Its one-decision gain disappears when the 13 SymPy issues
-are omitted. A larger test set and tasks with more plausible source choices
-would improve external validity.
-
-The proposed method was developed after patterns from the earlier selected-
-file experiment were visible. In addition, the all-candidate acquisition code
-initially composed a probability-mass target even though the manuscript and
-analysis plan specified $E_r-I$. We corrected that implementation after the
-expanded \DEV{} outcomes were available, using only the already fixed feature
-sets, ridge penalty, and sealed \FIT{} branches. The probability-mass result is
-retained as a sensitivity analysis. This timing means that even the corrected
-positive acquisition result is method-development evidence. The locked
-\TEST{} result does not reproduce it.
-
-Matched neutral text controls prompt length and another chance to answer, but
-its semantics and fluency differ from source code. A real-minus-neutral gain
-therefore measures the effect of this specific excerpt replacement, not an
-isolated effect of factual correctness. Scoring both real and neutral branches
-also adds computation. A deployed system could later distill the paired model
-into a single-pass predictor, but the present paper evaluates the measurable
-paired quantity first.
-
-The fitted source and acceptance models also require labeled calibration
-issues with every candidate branch opened under both real and neutral
-conditions. That cost is appropriate for a mechanism study but would be high
-for a new deployment domain. The simpler diagnostic result has a lower
-calibration burden because it needs only initial decisions and their outcome
-labels. We have not yet measured how many such labels are sufficient for a
-stable action-entropy threshold.
-
-Finally, intervention benefits are sparse. A model that is already correct on
-most issues has little room to improve, while a weak model may not use the
-right evidence even when it receives it. The present samples can distinguish
-large effects but give wide uncertainty around one- or two-decision gains. We
-therefore report counts and paired controls rather than presenting small
-percentage changes as settled conclusions. A wider candidate menu or a
-sequential task with more than one inspection would test whether the same
-decision signals matter when errors and useful observations are more common;
-those are new experiments, not conclusions from this benchmark.
-
-\section{Conclusion}
-
-In this one-read localization task, native logits answer different questions
-with different reliability. Action entropy ranks initial errors well across
-seven checkpoints, and learned logit features contain some information about
-whether a selected file can repair an error. The positive development results
-for source selection and revision acceptance do not replicate as a material
-agent gain. One shared controller reads 87 cases, accepts 42 revisions, and
-finishes at 337/448 correct, one decision above no guidance. Adding action
-logits to the public-context source selector also changes only one decision.
-
-The practical conclusion is narrow but important. Logits can warn an agent
-that its present decision is unreliable; our current method does not show
-that they can choose a useful fact and use it safely. A successful controller
-must estimate the value of the available observation, not confidence alone,
-and it must beat both public-context control and a matched neutral call by more
-than the one- and two-decision differences observed here.
-
-\appendix
-
-\section{Study Coverage and Experimental Lineage}
-
-\begin{table*}[t]
-\caption{The three completed experiment streams. Earlier data are retained
-only when they answer a distinct question; reused initial states are never
-counted as independent replications.}
-\label{tab:study-coverage}
-\centering
-\small
-\begin{tabular}{p{0.20\textwidth}p{0.13\textwidth}p{0.23\textwidth}p{0.34\textwidth}}
-\toprule
-Experiment & Checkpoints & Splits per model & Scientific role \\
-\midrule
-Selected-file study & Four MLX & 90 \FIT{}, 58 \DEV{} & Earlier held-out
-test of whether logits can accept or reject a fixed observation; reported in
-Appendix~\ref{sec:earlier-fixed-source}. \\
-All-candidate study & Five MLX & 90 \FIT{}, 58 \DEV{}, 64 admitted \TEST{} &
-Primary small-model comparison of error diagnosis, source selection,
-acceptance, and the prospectively selected MLX policy. \\
-Large-model extension & Two HIP & 90 \FIT{}, 58 \DEV{}, 64 admitted \TEST{} &
-Independent calibration and prospective evaluation of the same stages at
-24B and 31B; its frozen recipe also defines the seven-model harmonized
-sensitivity. \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-All \FIT{}, \DEV{}, and locked \TEST{} blocks are complete. Both platform
-analyses were sealed before their numerical outcomes were exchanged. The
-seven-model shared-policy result is a no-refit harmonization: it applies the
-HIP-frozen recipe to the sealed MLX records and does not replace the original
-prospective MLX analysis. Six of the 70 reserved test issues failed the
-public construction rules before model inference; they were reported without
-replacement, leaving the same 64 admitted issues for every checkpoint.
 
 \section{Complete Windows HIP Locked-Test Comparisons}
 \label{app:amd-test-methods}
